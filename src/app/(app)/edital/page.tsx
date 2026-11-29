@@ -14,7 +14,10 @@ export default function EditalPage() {
 }
 
 async function Edital() {
-  const { exam, parts, topics, sessions, cards } = await getEdital();
+  const { supabase, exam, parts, topics, sessions, cards } = await getEdital();
+  const { data: docs } = exam.exam_id
+    ? await supabase.from("exam_documents").select("label, kind, url, first_seen_at").eq("exam_id", exam.exam_id).order("first_seen_at")
+    : { data: null };
   const acc = accuracyByTopic(sessions);
   const cardsByTopic = new Map<string, number>();
   cards.forEach((c) => cardsByTopic.set(c.user_topic_id, (cardsByTopic.get(c.user_topic_id) ?? 0) + 1));
@@ -31,6 +34,22 @@ async function Edital() {
         </p>
         <p className="text-sm text-muted">Toque num assunto para abrir o caderno e os cards.</p>
       </header>
+
+      {!!docs?.length && (
+        <details className="paper-card text-sm">
+          <summary className="cursor-pointer font-bold">📄 Documentos oficiais do concurso ({docs.length})</summary>
+          <ul className="mt-2 flex flex-col gap-1">
+            {docs.map((d) => (
+              <li key={d.url}>
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-ink underline">
+                  {d.label}
+                </a>
+                {d.kind === "retificacao" && <span className="ml-1 rounded bg-marker px-1 text-xs text-black">retificação</span>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {parts.length === 0 && (
         <p className="paper-card">Seu edital ainda está vazio. Comece criando as partes da prova (ex.: Língua Portuguesa).</p>
