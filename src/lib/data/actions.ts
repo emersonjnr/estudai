@@ -12,6 +12,15 @@ import { sanitizeNotes } from "@/lib/sanitize";
 import { log } from "@/lib/log";
 import { reviewCard } from "@/domain/srs";
 import { todayISO } from "@/domain/study";
+import { blockedReason } from "./access";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** Bloqueia criação/edição no modo leitura (período grátis acabou e não assinou). Apagar continua liberado. */
+async function gate(supabase: SupabaseClient, userId: string): Promise<{ ok: false; message: string } | null> {
+  const reason = await blockedReason(supabase, userId, "estudar");
+  if (reason) log.info("paywall.blocked", { user: userId, feature: "estudar" });
+  return reason ? { ok: false, message: reason } : null;
+}
 
 export type ActionResult = { ok: true; message?: string } | { ok: false; message: string };
 const FAIL: ActionResult = { ok: false, message: "Não consegui salvar agora. Já registramos o problema; tente de novo em instantes." };
@@ -38,6 +47,8 @@ export async function startExam(_prev: ActionResult | null, form: FormData): Pro
   const parsed = startSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { ok: false, message: "Confira os campos: falta escolher o concurso ou as horas por dia." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const p = parsed.data;
 
   if (p.mode === "catalogo") {
@@ -60,6 +71,8 @@ export async function addPart(examId: string, name: string): Promise<ActionResul
   const v = z.object({ examId: uuid, name: text(120) }).safeParse({ examId, name });
   if (!v.success) return { ok: false, message: "Escreva o nome da parte." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { count } = await supabase.from("user_parts").select("id", { count: "exact", head: true }).eq("user_exam_id", examId);
   const colors = ["blue", "purple", "green", "orange", "teal", "pink"];
   const { error } = await supabase
@@ -74,6 +87,8 @@ export async function renamePart(partId: string, name: string): Promise<ActionRe
   const v = z.object({ partId: uuid, name: text(120) }).safeParse({ partId, name });
   if (!v.success) return { ok: false, message: "Escreva o nome da parte." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { error } = await supabase.from("user_parts").update({ name: v.data.name }).eq("id", partId);
   if (error) return fail("edital.rename_part", userId, error);
   revalidatePath("/edital");
@@ -94,6 +109,8 @@ export async function addTopic(partId: string, title: string): Promise<ActionRes
   const v = z.object({ partId: uuid, title: text(200) }).safeParse({ partId, title });
   if (!v.success) return { ok: false, message: "Escreva o assunto." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { error } = await supabase.from("user_topics").insert({ user_part_id: partId, title: v.data.title });
   if (error) return fail("edital.add_topic", userId, error);
   revalidatePath("/edital");
@@ -124,6 +141,8 @@ export async function updateTopic(topicId: string, patch: z.input<typeof topicPa
   const v = topicPatch.safeParse(patch);
   if (!uuid.safeParse(topicId).success || !v.success) return FAIL;
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { error } = await supabase.from("user_topics").update(v.data).eq("id", topicId);
   if (error) return fail("edital.update_topic", userId, error);
   revalidatePath(`/edital/${topicId}`);
@@ -135,6 +154,8 @@ export async function updateTopic(topicId: string, patch: z.input<typeof topicPa
 export async function saveNotes(topicId: string, html: string): Promise<ActionResult> {
   if (!uuid.safeParse(topicId).success || typeof html !== "string") return FAIL;
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const clean = sanitizeNotes(html);
   const { error } = await supabase
     .from("notes")
@@ -162,6 +183,8 @@ export async function createCard(input: z.input<typeof cardSchema>): Promise<Act
   const c = v.data;
   if (c.type === "mc" && c.correctIndex >= c.options.length) return { ok: false, message: "Marque qual alternativa é a certa." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { error } = await supabase.from("cards").insert(
     c.type === "flash"
       ? { user_topic_id: c.topicId, type: "flash", question: c.question, answer: c.answer }
@@ -191,6 +214,8 @@ export async function deleteCard(cardId: string, topicId: string): Promise<Actio
 export async function gradeCard(cardId: string, grade: "errei" | "quase" | "acertei", typedAnswer?: string) {
   if (!uuid.safeParse(cardId).success || !["errei", "quase", "acertei"].includes(grade)) return { ok: false as const };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const { data: card, error } = await supabase.from("cards").select("srs").eq("id", cardId).maybeSingle<{ srs: unknown }>();
   if (error || !card) {
     log.error("treino.grade_load", { user: userId, code: error?.code ?? "not_found" });
@@ -223,6 +248,8 @@ export async function finishSession(input: z.input<typeof sessionSchema>): Promi
   const s = v.data;
   if (s.correct > s.questions) return { ok: false, message: "Os acertos não podem passar do número de questões." };
   const { supabase, userId } = await requireUser();
+  const blocked = await gate(supabase, userId);
+  if (blocked) return blocked;
   const today = todayISO();
   const { error } = await supabase.from("study_sessions").insert({
     user_topic_id: s.topicId,

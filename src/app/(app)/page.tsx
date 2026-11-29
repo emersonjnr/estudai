@@ -139,6 +139,11 @@ async function Inicio() {
           Abrir Meu Edital
         </Link>
       </section>
+      <p className="text-center text-sm">
+        <Link href="/assinatura" className="text-ink underline">
+          Minha assinatura
+        </Link>
+      </p>
     </>
   );
 }
