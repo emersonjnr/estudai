@@ -2,6 +2,8 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: Fase 1 — onboarding em 3 passos; Meu Edital (catálogo Santos 79/2026 com 57 assuntos ou edital manual; partes e assuntos editáveis; status, prioridade, carimbos 24h/7d/30d, % de acerto e alerta de ponto fraco); caderno com salvamento automático e "Virar card"; cards de pergunta/resposta e múltipla escolha; Treinar com FSRS (Errei/Quase/Acertei, errado volta no fim); Início com indicadores, contagem regressiva, Método Reverso com cronômetros e progresso por parte. Migração 0004.
+- 2026-11-29: login por código de 6 dígitos (além do link) — funciona no celular mesmo quando o link abre em outro navegador. Guia em docs/operacao/login-email.md.
 - 2026-11-29: modo dev da IA no Groq (grátis); modelos pagos só com AI_MODE=prod ou AI_ALLOW_PAID=1; checagem de alternativas com numeração romana.
 - 2026-11-29: hub de carreiras na tela de entrada (Professores disponível; Bancários/BB em desenvolvimento; outras em breve) — ADR 005, migração 0003.
 - 2026-11-29: camada de IA via Microsoft Foundry (Claude Sonnet 5.5 + GPT-6 Luna) com saída estruturada (zod), logs JSON sem dados do aluno e registro de tokens/custo/latência em ai_usage (migração 0002).
