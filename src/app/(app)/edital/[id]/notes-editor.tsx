@@ -31,7 +31,11 @@ export function NotesEditor({ topicId, initialHtml }: { topicId: string; initial
   async function flush() {
     if (timer.current) clearTimeout(timer.current);
     const html = ref.current?.innerHTML ?? "";
-    if (html === lastSaved.current) return;
+    if (html === lastSaved.current) {
+      // Nada mudou (ex.: digitou e apagou): não fica preso em "Salvando…".
+      setSave((cur) => (cur === "saving" ? "ok" : cur));
+      return;
+    }
     setSave("saving");
     const r = await saveNotes(topicId, html);
     if (r.ok) lastSaved.current = html;
