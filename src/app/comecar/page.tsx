@@ -34,7 +34,7 @@ async function Catalog() {
   const { data, error } = await supabase
     .from("exams")
     .select(
-      "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, note, exam_boards(name), positions!inner(name, careers!inner(slug))",
+      "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name), positions!inner(name, careers!inner(slug))",
     )
     .eq("positions.careers.slug", "educacao")
     .neq("situation", "cancelado");
@@ -50,6 +50,7 @@ async function Catalog() {
       vacancies: (e.vacancies as number | null) ?? null,
       salaryCents: (e.salary_cents as number | null) ?? null,
       provisional: e.structure_status === "provisoria",
+      structure: ((e.exam_parts as unknown as { count: number }[] | null)?.[0]?.count ?? 0) > 0 ? ("propria" as const) : e.template_exam_id ? ("modelo" as const) : ("nenhuma" as const),
       note: (e.note as string | null) ?? null,
       board: (e.exam_boards as unknown as { name: string } | null)?.name ?? null,
     }))

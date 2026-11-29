@@ -12,6 +12,8 @@ export interface CatalogExam {
   vacancies: number | null;
   salaryCents: number | null;
   provisional: boolean;
+  /** propria = edital cadastrado; modelo = copia de outro edital da banca; nenhuma = aluno monta. */
+  structure: "propria" | "modelo" | "nenhuma";
   note: string | null;
   board: string | null;
 }
@@ -77,7 +79,9 @@ export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadErro
                   .filter(Boolean)
                   .join(" · ")}
               </span>
-              {e.provisional ? (
+              {e.structure === "nenhuma" ? (
+                <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você começa com o edital vazio e escreve as partes e os assuntos.</span>
+              ) : e.structure === "modelo" || e.provisional ? (
                 <span className="text-xs font-semibold text-bad">⚠️ Assuntos provisórios (modelo IBAM de Santos). Confira no edital oficial.</span>
               ) : (
                 <span className="text-xs text-muted">Edital pronto, com assuntos e prioridades.</span>
