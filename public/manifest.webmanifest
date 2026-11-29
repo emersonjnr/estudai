@@ -1,0 +1,10 @@
+{
+  "name": "Caderno de Estudos",
+  "short_name": "Caderno",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "background_color": "#FBF8F0",
+  "theme_color": "#1F4FD1",
+  "icons": []
+}

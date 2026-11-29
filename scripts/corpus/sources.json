@@ -1,0 +1,67 @@
+{
+  "$comment": "Fontes PÚBLICAS de provas (uso interno, não redistribuir). Ver docs/fontes-provas.md. Nunca adicione conteúdo de plataformas pagas com login.",
+  "items": [
+    {
+      "id": "guaruja-2025-peb1",
+      "organization": "prefeitura-guaruja",
+      "board": "ibam",
+      "position": "peb-i",
+      "year": 2025,
+      "title": "Guarujá 2025 — PEB I",
+      "kind": "prova",
+      "url": null,
+      "page": "https://colaboraconcursos.com.br/peb-i-de-guaruja-2025-prova-e-gabarito/",
+      "note": "Página lista prova e gabarito: preencher 'url' com o link direto do PDF."
+    },
+    {
+      "id": "cubatao-2024-pei-gabarito",
+      "organization": "prefeitura-cubatao",
+      "board": "ibam",
+      "position": "professor-educacao-infantil-i",
+      "year": 2024,
+      "title": "Cubatão 001/2024 — Prof. Educação Infantil I (gabarito)",
+      "kind": "gabarito",
+      "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/125742/ibam-2024-prefeitura-de-cubatao-sp-professor-de-educacao-infantil-i-gabarito.pdf"
+    },
+    {
+      "id": "santos-2026-edital-79",
+      "organization": "prefeitura-santos",
+      "board": "ibam",
+      "position": "professor-adjunto-i",
+      "year": 2026,
+      "title": "Santos — Edital 79/2026 (retificado)",
+      "kind": "edital",
+      "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-prefeitura-santos-edital-79-2026-versao-retificada.pdf"
+    },
+    {
+      "id": "santos-2026-edital-79-anexos",
+      "organization": "prefeitura-santos",
+      "board": "ibam",
+      "position": "professor-adjunto-i",
+      "year": 2026,
+      "title": "Santos — Edital 79/2026 (anexos: conteúdo e bibliografia)",
+      "kind": "edital",
+      "url": "https://www.agrobase.com.br/concursos/wp-content/uploads/sites/4/2026/08/anexos-edital-79-2026-da-prefeitura-de-santos-sp.pdf"
+    },
+    {
+      "id": "guararapes-2025-peb1-vunesp",
+      "organization": "prefeitura-guararapes",
+      "board": "vunesp",
+      "position": "peb-i",
+      "year": 2025,
+      "title": "Guararapes 2025 — PEB I (VUNESP) — estilo de banca",
+      "kind": "prova",
+      "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/136900/vunesp-2025-prefeitura-de-guararapes-sp-professor-de-educacao-basica-peb-i-prova.pdf"
+    },
+    {
+      "id": "santana-parnaiba-2022-adjunto-mais",
+      "organization": "prefeitura-santana-de-parnaiba",
+      "board": "instituto-mais",
+      "position": "professor-adjunto",
+      "year": 2022,
+      "title": "Santana de Parnaíba 2022 — Professor Adjunto (Instituto Mais) — estilo de banca",
+      "kind": "prova",
+      "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/104662/instituto-mais-2022-prefeitura-de-santana-de-parnaiba-sp-professor-adjunto-prova.pdf"
+    }
+  ]
+}

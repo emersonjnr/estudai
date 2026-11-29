@@ -1,0 +1,13 @@
+# Changelog
+
+## [Não lançado]
+### Adicionado
+- 2026-11-29: projeto Next.js 16 + TypeScript + Tailwind 4; login por link mágico (Supabase); abas Início, Meu Edital e Treinar com o visual de caderno.
+- 2026-11-29: migração inicial do banco (catálogo, base regional, dados do aluno) com RLS em todas as tabelas e buckets privados `uploads` e `corpus`.
+- 2026-11-29: regras críticas testadas: FSRS com Errei/Quase/Acertei, nota com pesos do edital, distribuição das 15 questões do dia e sorteio da posição da resposta certa.
+- 2026-11-29: pipeline da base regional, etapa 1 (lista de fontes públicas + download com hash para o bucket privado).
+- 2026-11-29: CI no GitHub Actions (lint, tipos, testes, build).
+- 2026-11-29: documento de arquitetura, ADRs 001–004 e levantamento das fontes de provas.
+
+### Alterado
+- ADR 001: Drizzle descartado (ignora a RLS); acesso via supabase-js + SQL versionado.

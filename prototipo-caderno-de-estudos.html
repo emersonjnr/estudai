@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Estudos da Gabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Caderno de professora: papel pautado, caneta azul, marca-texto amarelo. Uma coluna, abas embaixo no celular. */
+  --paper:#F6F4EE; --card:#FFFFFF; --ink:#1E2740; --muted:#5B6580; --rule:#DDE4F1; --accent:#2B59D1; --accent-ink:#FFFFFF;
+  --marker:#FFE36B; --marker-ink:#3A3000; --pink:#D9417E;
+  --good:#1F8A4C; --good-bg:#DDF3E5; --warn:#B05E08; --warn-bg:#FCEBD5; --bad:#C23B3B; --bad-bg:#FBE1E1;
+  --blue:#2B59D1; --blue-bg:#E3EAFB; --purple:#7A4CC2; --purple-bg:#EEE6FA; --orange:#B95C0C; --orange-bg:#FCEBD8;
+  --green:#1F8A4C; --green-bg:#DDF3E5; --yellow:#8A6D00; --yellow-bg:#FBF1C4; --teal:#0E7F82; --teal-bg:#D9F2F2; --pinkc:#C53A77; --pinkc-bg:#FBE2EE;
+  --shadow:0 1px 2px rgba(30,39,64,.06),0 6px 18px rgba(30,39,64,.06);
+  --font-display:"Fredoka","Nunito",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121826; --card:#1B2336; --ink:#E7ECF7; --muted:#9DA8C2; --rule:#2A3550; --accent:#86A6FF; --accent-ink:#0E1630;
+    --marker:#D9C055; --marker-ink:#221C00; --pink:#F07AA8;
+    --good:#6FD39A; --good-bg:#173726; --warn:#F2B35E; --warn-bg:#3A2A14; --bad:#F08A8A; --bad-bg:#3D1C1F;
+    --blue:#86A6FF; --blue-bg:#1E2B4D; --purple:#B898F0; --purple-bg:#2C2145; --orange:#F2A65E; --orange-bg:#3A2714;
+    --green:#6FD39A; --green-bg:#173726; --yellow:#E4C95A; --yellow-bg:#36300F; --teal:#5FD0D2; --teal-bg:#123536; --pinkc:#F07AA8; --pinkc-bg:#3B1B2B;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121826; --card:#1B2336; --ink:#E7ECF7; --muted:#9DA8C2; --rule:#2A3550; --accent:#86A6FF; --accent-ink:#0E1630;
+  --marker:#D9C055; --marker-ink:#221C00; --pink:#F07AA8;
+  --good:#6FD39A; --good-bg:#173726; --warn:#F2B35E; --warn-bg:#3A2A14; --bad:#F08A8A; --bad-bg:#3D1C1F;
+  --blue:#86A6FF; --blue-bg:#1E2B4D; --purple:#B898F0; --purple-bg:#2C2145; --orange:#F2A65E; --orange-bg:#3A2714;
+  --green:#6FD39A; --green-bg:#173726; --yellow:#E4C95A; --yellow-bg:#36300F; --teal:#5FD0D2; --teal-bg:#123536; --pinkc:#F07AA8; --pinkc-bg:#3B1B2B;
+  --shadow:0 1px 2px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  padding-bottom:84px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.6rem} h3{font-size:1.15rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--marker);color:var(--marker-ink);display:grid;place-items:center;font-size:20px;transform:rotate(-4deg)}
+.brand h1{font-size:1.15rem}
+.brand p{margin:0;font-size:.8rem;color:var(--muted)}
+.save{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.save.err{color:var(--bad)}
+main{display:flex;flex-direction:column;gap:16px;padding-top:18px;padding-bottom:24px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--rule)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;text-align:left}
+button.tile:hover{border-color:var(--accent)}
+.tile .n{font-family:var(--font-display);font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .n small{font-size:1rem;color:var(--muted)}
+.tile .l{font-size:.85rem;color:var(--muted);line-height:1.3}
+.tile .x{font-size:.75rem;color:var(--muted)}
+.btn{border:2px solid var(--rule);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.marker{background:var(--marker);border-color:var(--marker);color:var(--marker-ink)}
+.btn.danger{color:var(--bad);border-color:var(--bad-bg)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:.88rem;border-radius:10px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1 1 200px}
+input[type=text],input[type=number],select,textarea{width:100%;border:2px solid var(--rule);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9rem}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:2px dashed var(--rule)}
+.step.done{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.check{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:2px solid var(--rule);background:var(--card);font-size:20px;font-weight:800;color:transparent}
+.step.done .check{background:var(--good);border-color:var(--good);color:var(--card)}
+.step-txt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.step-txt span{font-size:.85rem;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;min-width:92px}
+.part{border-left:6px solid var(--pc);}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;background:var(--pc-bg);color:var(--pc);white-space:nowrap}
+.c-blue{--pc:var(--blue);--pc-bg:var(--blue-bg)} .c-purple{--pc:var(--purple);--pc-bg:var(--purple-bg)} .c-orange{--pc:var(--orange);--pc-bg:var(--orange-bg)}
+.c-green{--pc:var(--green);--pc-bg:var(--green-bg)} .c-yellow{--pc:var(--yellow);--pc-bg:var(--yellow-bg)} .c-teal{--pc:var(--teal);--pc-bg:var(--teal-bg)} .c-pink{--pc:var(--pinkc);--pc-bg:var(--pinkc-bg)}
+.st-nao{--pc:var(--muted);--pc-bg:var(--rule)} .st-est{--pc:var(--blue);--pc-bg:var(--blue-bg)} .st-rev{--pc:var(--warn);--pc-bg:var(--warn-bg)} .st-dom{--pc:var(--good);--pc-bg:var(--good-bg)}
+.pr-alta{--pc:var(--bad);--pc-bg:var(--bad-bg)} .pr-media{--pc:var(--warn);--pc-bg:var(--warn-bg)} .pr-baixa{--pc:var(--good);--pc-bg:var(--good-bg)}
+.subj-list{display:flex;flex-direction:column;gap:8px}
+.subj{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card);text-align:left;width:100%}
+.subj:hover{border-color:var(--pc,var(--accent))}
+.subj b{font-weight:700}
+.subj .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bar{height:10px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pc,var(--accent));border-radius:999px}
+.prog{display:flex;flex-direction:column;gap:12px}
+.prog-row{display:flex;flex-direction:column;gap:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:700;font-size:.9rem;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--pc-bg);border-color:var(--pc);color:var(--pc)}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stamp{border:2px dashed var(--rule);border-radius:14px;padding:10px 6px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700}
+.stamp small{font-weight:600;color:var(--muted);font-size:.75rem}
+.stamp[aria-pressed="true"]{border-style:solid;border-color:var(--pink);color:var(--pink);transform:rotate(-2deg)}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:62px;z-index:2;background:var(--card);padding:4px 0}
+.toolbar button{min-width:40px;min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--card);font-weight:800}
+#editor{min-height:220px;border:2px solid var(--rule);border-radius:14px;padding:12px 14px;line-height:32px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);background-position:0 11px;overflow-wrap:anywhere}
+#editor:focus{outline:none;border-color:var(--accent)}
+#editor p,#editor div{margin:0}
+#editor ul,#editor ol{margin:0;padding-left:1.4em}
+#editor span[style*="background"],#editor mark{color:var(--marker-ink)!important;background:var(--marker)!important;border-radius:3px}
+#editor:empty:before{content:attr(data-ph);color:var(--muted)}
+.cardlist{display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.ci .q{flex:1;font-size:.95rem}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.dots i.on{background:var(--good)}
+.x-btn{border:none;background:none;color:var(--muted);font-size:1.1rem;min-width:36px;min-height:36px;border-radius:8px}
+.x-btn:hover{color:var(--bad);background:var(--bad-bg)}
+.flash{min-height:220px;border-radius:20px;padding:22px;background:var(--card);border:2px solid var(--rule);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.flash .qtext{font-size:1.15rem;font-weight:700;line-height:1.45}
+.answer{background:var(--marker);color:var(--marker-ink);border-radius:14px;padding:14px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;border:2px solid var(--rule);background:var(--card);border-radius:12px;padding:10px 12px;width:100%}
+.opt b{font-family:var(--font-display);min-width:22px}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grade .btn{flex-direction:column;gap:0;font-size:.9rem}
+.grade .btn span{font-size:1.4rem}
+.explain{border-left:4px solid var(--accent);padding:8px 12px;background:var(--blue-bg);border-radius:0 12px 12px 0;white-space:pre-wrap}
+.progline{height:8px;border-radius:999px;background:var(--rule);overflow:hidden}
+.progline i{display:block;height:100%;background:var(--pink)}
+.big-emoji{font-size:3rem;line-height:1}
+.center{text-align:center;align-items:center}
+.note{border-radius:12px;padding:10px 12px;background:var(--warn-bg);color:var(--ink);font-size:.9rem}
+.note.info{background:var(--blue-bg)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px dashed var(--pc);color:var(--pc);background:transparent;border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700}
+.chip:hover{background:var(--pc-bg)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:6px;padding-bottom:6px}
+nav.tabs button{border:none;background:none;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:0;font-weight:700;font-size:.8rem;color:var(--muted);position:relative;min-height:52px}
+nav.tabs button .ic{font-size:1.3rem;line-height:1.2}
+nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--blue-bg)}
+.badge{position:absolute;top:2px;left:55%;background:var(--pink);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;min-width:18px}
+.overlay{position:fixed;inset:0;background:rgba(10,14,25,.55);z-index:20;display:grid;place-items:center;padding:16px}
+.dialog{background:var(--card);border-radius:18px;padding:20px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.back{align-self:flex-start}
+.title-in{font-family:var(--font-display);font-size:1.3rem;font-weight:600}
+.ring{flex:0 0 auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.stamp[aria-pressed="true"]{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="logo" aria-hidden="true">✏️</span><div><h1>Caderno de Estudos</h1><p>Concursos PEB I · Método Reverso</p></div></div>
+  <span id="savestate" class="save" aria-live="polite">Abrindo…</span>
+</div></header>
+<main id="app" class="wrap"><div class="loading">Abrindo o seu caderno…</div></main>
+<nav class="tabs" aria-label="Seções"><div class="wrap">
+  <button data-act="tab" data-v="inicio"><span class="ic" aria-hidden="true">🏠</span>Início</button>
+  <button data-act="tab" data-v="edital"><span class="ic" aria-hidden="true">📚</span>Meu Edital</button>
+  <button data-act="tab" data-v="treinar"><span class="ic" aria-hidden="true">🃏</span>Treinar<span id="due-badge"></span></button>
+</div></nav>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>fmt(new Date());
+const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return fmt(new Date(y,m-1,d+n));};
+const br=iso=>{if(!iso)return'';const [y,m,d]=iso.split('-');return d+'/'+m;};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LKEY='caderno-gabi-v1';
+const COLORS=['blue','purple','orange','green','yellow','teal','pink'];
+const STATUS={nao:['Não iniciado','🌱','st-nao'],estudando:['Estudando','📖','st-est'],revisar:['Revisar','🔁','st-rev'],dominado:['Dominado','🏆','st-dom']};
+const PRIO={alta:['Alta','pr-alta'],media:['Média','pr-media'],baixa:['Baixa','pr-baixa']};
+const INTERVALS=[1,2,4,7,15,30];
+const LETTERS=['A','B','C','D','E'];
+const SUGG={
+ 'Língua Portuguesa':['Interpretação de texto','Crase','Concordância verbal e nominal','Pontuação','Regência','Colocação pronominal','Ortografia e acentuação','Gêneros textuais'],
+ 'Conhecimentos Pedagógicos':['Planejamento e sequência didática','Avaliação da aprendizagem','Projeto Político-Pedagógico','Piaget','Vygotsky','Wallon','Paulo Freire','Emilia Ferreiro','Zabala','Luckesi','Tendências pedagógicas','Educação inclusiva'],
+ 'Legislação':['Constituição Federal arts. 205 a 214','LDB 9.394/96','ECA 8.069/90','PNE 13.005/2014','LBI 13.146/2015','Leis 10.639/03 e 11.645/08','DCN da Educação Infantil','Estatuto do Magistério municipal'],
+ 'Conhecimentos Específicos':['BNCC','Alfabetização e letramento','Psicogênese da língua escrita','Educação Infantil: campos de experiência','Ensino de Matemática nos anos iniciais','Leitura e produção de texto na escola'],
+ 'Conhecimentos Gerais / Atualidades':['Atualidades','Educação no Brasil hoje','Meio ambiente e sustentabilidade']
+};
+
+let S=null;
+const store={mode:'loading',db:null,uid:null};
+let sampleFn=null;
+const ui={view:'inicio',subj:null,addCard:false,train:null,modal:null,gen:false,openPartSugg:{},
+  session:loadDraft(),timer:null};
+
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem(LKEY+'-draft')||'null');if(d&&d.d===today())return d;}catch(e){}return {d:today(),s:'',steps:[false,false,false],q:'',ok:''};}
+function saveDraft(){try{localStorage.setItem(LKEY+'-draft',JSON.stringify(ui.session));}catch(e){}}
+
+function defaultState(){
+  const parts=[['Língua Portuguesa','blue'],['Conhecimentos Pedagógicos','purple'],['Legislação','orange'],['Conhecimentos Específicos','green'],['Conhecimentos Gerais / Atualidades','yellow']].map(([name,color])=>({id:uid(),name,color}));
+  const t=today(), sid=uid();
+  const ex={id:sid,part:parts[3].id,title:'BNCC (exemplo: pode renomear ou apagar)',priority:'alta',status:'nao',created:t,revs:{r1:false,r7:false,r30:false},
+    notes:'<p>Este assunto é um <b>exemplo</b>. Aqui fica o seu caderno: escreva o micro-resumo do que caiu nas questões.</p><ul><li>10 competências gerais</li><li>Educação Infantil: 6 direitos de aprendizagem e 5 campos de experiência</li><li>Código EF01LP02: Ensino Fundamental, 1º ano, Língua Portuguesa, habilidade 02</li></ul>',
+    cards:[
+      {id:uid(),type:'mc',q:'Segundo a BNCC, são direitos de aprendizagem e desenvolvimento na Educação Infantil:',options:['Ler, escrever, calcular, pesquisar, apresentar e avaliar.','Conviver, brincar, participar, explorar, expressar e conhecer-se.','Observar, registrar, comparar, classificar, medir e concluir.','Cuidar, educar, alimentar, proteger, brincar e descansar.','Ouvir, falar, desenhar, cantar, dançar e representar.'],correct:1,exp:'A BNCC define seis direitos na Educação Infantil: conviver, brincar, participar, explorar, expressar e conhecer-se.',box:0,due:t},
+      {id:uid(),type:'flash',q:'Quantos e quais são os campos de experiência da Educação Infantil na BNCC?',a:'São cinco: O eu, o outro e o nós; Corpo, gestos e movimentos; Traços, sons, cores e formas; Escuta, fala, pensamento e imaginação; Espaços, tempos, quantidades, relações e transformações.',box:0,due:t},
+      {id:uid(),type:'mc',q:'No código de habilidade EF01LP02 da BNCC, a sigla "LP" indica:',options:['o ano escolar.','a etapa de ensino.','o componente curricular Língua Portuguesa.','a posição da habilidade na lista.','o campo de atuação.'],correct:2,exp:'EF = Ensino Fundamental; 01 = 1º ano; LP = Língua Portuguesa; 02 = posição da habilidade na numeração.',box:0,due:t}
+    ]};
+  return {meta:{v:1,created:t,parts,log:[]},subjects:{[sid]:ex}};
+}
+
+/* ---------- guardar ---------- */
+const timers=new Map(), inflight=new Set(), again=new Set();
+function setSave(state){const el=$('#savestate');if(!el)return;el.className='save'+(state==='err'?' err':'');
+  el.textContent={saving:'Salvando…',ok:'☁️ Tudo salvo',local:'📱 Salvo neste aparelho',err:'⚠️ Não consegui salvar',loading:'Abrindo…'}[state]||'';}
+function save(key){
+  setSave('saving');
+  clearTimeout(timers.get(key));
+  timers.set(key,setTimeout(()=>flush(key),700));
+}
+async function flush(key,retry){
+  timers.delete(key);
+  if(store.mode!=='cloud'){try{localStorage.setItem(LKEY,JSON.stringify(S));setSave('local');}catch(e){setSave('err');}return;}
+  if(inflight.has(key)){again.add(key);return;}
+  inflight.add(key);
+  try{
+    const col=store.db.collection('data/users/'+store.uid);
+    if(key==='meta'){await col.doc('meta').set(clone(S.meta));}
+    else{const ref=col.doc('s_'+key); if(S.subjects[key]) await ref.set(clone(S.subjects[key])); else await ref.delete();}
+    if(!timers.size&&!again.size) setSave('ok');
+  }catch(e){
+    if(e&&e.code==='unavailable'&&!retry){inflight.delete(key);setTimeout(()=>flush(key,true),800+Math.random()*800);return;}
+    setSave('err');
+    toast(e&&e.code==='quota_exceeded'?'O espaço do caderno encheu. Apague cards ou anotações antigas.':'Não consegui salvar. Confira a internet e tente de novo.');
+  }finally{
+    inflight.delete(key);
+    if(again.has(key)){again.delete(key);flush(key);}
+  }
+}
+function saveAllNew(){save('meta');Object.keys(S.subjects).forEach(k=>save(k));}
+
+function useLocal(){
+  store.mode='local';
+  try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.meta)S=d;}catch(e){}
+  if(!S){S=defaultState();}
+  try{localStorage.setItem(LKEY,JSON.stringify(S));}catch(e){}
+  setSave('local');render();
+}
+async function initStore(){
+  const C=window.claude;
+  let done=false;
+  const t=setTimeout(()=>{if(!done){done=true;useLocal();toast('Não consegui abrir a nuvem. Por enquanto, salvo neste aparelho.');}},10000);
+  if(!C||typeof C.use!=='function'){clearTimeout(t);done=true;useLocal();return;}
+  C.use('sample').then(f=>{sampleFn=f||null;if(S)render();}).catch(()=>{});
+  try{
+    const db=await C.use('db'); const user=await C.use('user');
+    const id=user?await user.id():null;
+    if(!db||!id){if(!done){done=true;clearTimeout(t);useLocal();}return;}
+    const snap=await db.collection('data/users/'+id).get();
+    if(done)return; done=true; clearTimeout(t);
+    store.mode='cloud';store.db=db;store.uid=id;
+    const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data();});
+    if(docs.meta){
+      S={meta:clone(docs.meta),subjects:{}};
+      Object.keys(docs).forEach(k=>{if(k.startsWith('s_'))S.subjects[k.slice(2)]=clone(docs[k]);});
+      S.meta.log=S.meta.log||[];S.meta.parts=S.meta.parts||[];
+      setSave('ok');render();
+    }else{
+      let local=null;try{local=JSON.parse(localStorage.getItem(LKEY)||'null');}catch(e){}
+      S=(local&&local.meta)?local:defaultState();
+      render();saveAllNew();
+    }
+  }catch(e){if(!done){done=true;clearTimeout(t);useLocal();}}
+}
+
+/* ---------- utilidades ---------- */
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600);}
+function partOf(id){return S.meta.parts.find(p=>p.id===id);}
+function subjectsOf(pid){return Object.values(S.subjects).filter(s=>s.part===pid).sort((a,b)=>(a.created||'').localeCompare(b.created||'')||a.title.localeCompare(b.title));}
+function subjStats(id){let q=0,ok=0;S.meta.log.forEach(l=>{if(l.s===id){q+=+l.q||0;ok+=+l.ok||0;}});return {q,ok,p:q?ok/q:null};}
+function allCards(filter){const out=[];Object.values(S.subjects).forEach(s=>{if(filter&&!filter(s))return;(s.cards||[]).forEach(c=>out.push({sid:s.id,cid:c.id,due:c.due}));});return out;}
+function dueCards(filter){const t=today();return allCards(filter).filter(x=>!x.due||x.due<=t);}
+function streak(){const days=new Set(S.meta.log.map(l=>l.d));let d=today();if(!days.has(d))d=addDays(d,-1);let n=0;while(days.has(d)){n++;d=addDays(d,-1);}return n;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function dateLabel(){try{return new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return br(today());}}
+function stripHtml(h){const d=document.createElement('div');d.innerHTML=h||'';return (d.innerText||d.textContent||'').trim();}
+function sanitize(html){
+  const ok={B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,BR:1,P:1,DIV:1,SPAN:1,MARK:1,H3:1};
+  const doc=new DOMParser().parseFromString('<div>'+(html||'')+'</div>','text/html');
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===1){
+      if(!ok[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT)$/.test(c.tagName)){c.remove();return;}walk(c);c.replaceWith(...c.childNodes);return;}
+      const bg=c.style&&c.style.backgroundColor;
+      [...c.attributes].forEach(a=>c.removeAttribute(a.name));
+      if(bg&&c.tagName==='SPAN')c.setAttribute('style','background-color:#FFE36B');
+      walk(c);
+    }else if(c.nodeType!==3){c.remove();}
+  });};
+  const root=doc.body.firstChild;walk(root);return root.innerHTML;
+}
+function richText(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function dots(box){let h='<span class="dots" aria-label="nível '+(box||0)+' de 5">';for(let i=1;i<=5;i++)h+='<i class="'+(i<=(box||0)?'on':'')+'"></i>';return h+'</span>';}
+function ring(p){const r=16,c=2*Math.PI*r,off=c*(1-p/100);return `<svg class="ring" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--rule)" stroke-width="6"/><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--good)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 22 22)"/></svg>`;}
+function subjectOptions(sel){
+  return S.meta.parts.map(p=>{const subs=subjectsOf(p.id);if(!subs.length)return'';return `<optgroup label="${esc(p.name)}">${subs.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.title)}</option>`).join('')}</optgroup>`;}).join('');
+}
+
+/* ---------- telas ---------- */
+function syncEditor(){const ed=$('#editor');const s=ui.subj&&S.subjects[ui.subj];if(!ed||!s)return;clearTimeout(edT);const h=sanitize(ed.innerHTML);if(h!==s.notes){s.notes=h;save(s.id);}}
+function render(){
+  if(!S)return;
+  syncEditor();
+  const app=$('#app');
+  let h='';
+  if(ui.view==='inicio')h=vInicio();
+  else if(ui.view==='edital')h=ui.subj&&S.subjects[ui.subj]?vSubject(S.subjects[ui.subj]):vEdital();
+  else if(ui.view==='treinar')h=ui.train?vTrain():vTrainHome();
+  app.innerHTML=h;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===ui.view?'page':'false'));
+  const due=dueCards().length;$('#due-badge').innerHTML=due?`<span class="badge">${due}</span>`:'';
+  const ed=$('#editor');if(ed){ed.innerHTML=sanitize(S.subjects[ui.subj].notes||'');}
+  renderModal();
+}
+
+function vInicio(){
+  const subs=Object.values(S.subjects);
+  const dom=subs.filter(s=>s.status==='dominado').length;
+  const due=dueCards().length;
+  let q=0,ok=0;S.meta.log.forEach(l=>{q+=+l.q||0;ok+=+l.ok||0;});
+  const st=streak();
+  const pct=subs.length?Math.round(dom/subs.length*100):0;
+  return `
+  <section class="hello"><h2>Oi, Gabi! 👋</h2><p>${esc(dateLabel())}. Hoje são 2 horas: questões, análise dos erros e micro-resumo.</p></section>
+  <section class="tiles" aria-label="Resumo">
+    <div class="tile"><div class="row between"><span class="n">${dom}<small>/${subs.length}</small></span>${ring(pct)}</div><span class="l">assuntos dominados</span></div>
+    <button class="tile" data-act="tab" data-v="treinar"><span class="n">${due}</span><span class="l">cards para revisar hoje</span><span class="x">Toque para treinar</span></button>
+    <div class="tile"><span class="n">${st} 🔥</span><span class="l">${st===1?'dia seguido':'dias seguidos'} estudando</span></div>
+    <div class="tile"><span class="n">${q?Math.round(ok/q*100)+'%':'–'}</span><span class="l">de acerto nas questões</span><span class="x">${q?ok+' de '+q:'ainda sem questões'}</span></div>
+  </section>
+  ${vPlan()}
+  ${vSession()}
+  <section class="card"><h3>Progresso por parte do edital</h3><div class="prog">${S.meta.parts.map(p=>{const subs=subjectsOf(p.id);const d=subs.filter(s=>s.status==='dominado').length;const w=subs.length?d/subs.length*100:0;
+    return `<div class="prog-row c-${p.color}"><div class="row between"><b>${esc(p.name)}</b><span class="small muted">${subs.length?d+' de '+subs.length+' dominados':'nenhum assunto ainda'}</span></div><div class="bar"><i style="width:${w}%"></i></div></div>`;}).join('')}</div>
+  <button class="btn sm" data-act="tab" data-v="edital">Abrir Meu Edital</button></section>`;
+}
+
+const EXAM='2026-11-29';
+const PLAN=[
+ {d:'2026-11-18',w:'Qua 18/11',t:'Diagnóstico: prova IBAM de 2022',x:'Resolva as 40 objetivas em 2h, sem consultar. Marque "?" nas que chutar e mande as respostas para o Claude no chat (ex.: 1-B, 2-D…).'},
+ {d:'2026-11-19',w:'Qui 19/11',t:'Alfabetização e leitura',x:'É o que mais cai. Livros:\n📕 Emilia Ferreiro e Ana Teberosky – Psicogênese da língua escrita\n📕 Magda Soares – Alfaletrar: toda criança pode aprender a ler e a escrever\n📕 Delia Lerner – Ler e escrever na escola: o real, o possível e o necessário\n📕 Isabel Solé – Estratégias de leitura'},
+ {d:'2026-11-20',w:'Sex 20/11',t:'Educação Infantil',x:'Livros e documentos:\n📕 Zilma de Moraes Ramos de Oliveira – Educação Infantil: fundamentos e métodos\n📕 Maria Carmen Silveira Barbosa – Por amor e por força: rotinas na Educação Infantil\n📕 Tizuko Morchida Kishimoto – O jogo e a Educação Infantil\n📕 Sonia Kramer – A política do pré-escolar no Brasil: a arte do disfarce\n📕 Patrícia Corsino (org.) – Educação Infantil: cotidiano e políticas\n📄 BNCC – parte da Educação Infantil (direitos de aprendizagem e campos de experiência)\n📄 Diretrizes Curriculares Nacionais para a Educação Infantil (Res. CNE/CEB 5/2009)'},
+ {d:'2026-11-21',w:'Sáb 21 ou Dom 22',t:'Redação (1h, se der)',x:'Texto de 20 a 25 linhas sobre inclusão ou diversidade na escola. Mande para o Claude corrigir pelos critérios do edital.'},
+ {d:'2026-11-23',w:'Seg 23/11',t:'Matemática nos anos iniciais',x:'Livros e documentos:\n📕 Kátia Stocco Smole e Maria Ignez Diniz – Ler, escrever e resolver problemas: habilidades básicas para aprender matemática\n📕 Terezinha Nunes e Peter Bryant – Crianças fazendo matemática\n📄 BNCC – Matemática nos anos iniciais (inclui sistema de numeração decimal)'},
+ {d:'2026-11-24',w:'Ter 24/11',t:'Legislação federal e de Santos',x:'Federais:\n📄 Constituição Federal – arts. 5º, 37 e 205 a 214\n📄 LDB – Lei 9.394/1996\n📄 ECA – Lei 8.069/1990\n📄 Libras – Lei 10.436/2002 e Decreto 5.626/2005\n📄 Lei Brasileira de Inclusão – Lei 13.146/2015\n📄 Lei do autismo – Lei 12.764/2012\n📄 História e cultura afro-brasileira e indígena – Leis 10.639/2003 e 11.645/2008\nDe Santos:\n📄 Lei 4.623/1984 (Estatuto dos Funcionários Públicos de Santos)\n📄 Lei Complementar 752/2012 (Estatuto do Magistério de Santos)\n📄 Lei Orgânica do Município de Santos\n📄 Lei Municipal 3.914/2021'},
+ {d:'2026-11-25',w:'Qua 25/11',t:'Autores gerais',x:'Primeiro os que já caíram em Santos:\n📕 Paulo Freire – Pedagogia da autonomia: saberes necessários à prática educativa\n📕 Telma Weisz – O diálogo entre o ensino e a aprendizagem\n📕 José Manuel Moran, Marcos Masetto e Marilda Behrens – Novas tecnologias e mediação pedagógica\n📕 Antoni Zabala – A prática educativa: como ensinar\n📕 Jussara Hoffmann – Avaliar para promover: as setas do caminho\n📕 Maria Teresa Eglér Mantoan – Inclusão escolar: o que é? por quê? como fazer?'},
+ {d:'2026-11-26',w:'Qui 26/11',t:'BNCC do Ensino Fundamental e Currículo Santista',x:'📄 BNCC – anos iniciais: Língua Portuguesa, Arte, Ciências, História e Geografia\n📄 Currículo Santista\nSe der tempo, os outros livros do edital:\n📕 Philippe Perrenoud – Dez novas competências para ensinar\n📕 José Carlos Libâneo – Didática\n📕 Antoni Zabala e Laia Arnau – Como aprender e ensinar competências\n📕 Edilene Ropoli e outros – A educação especial na perspectiva da inclusão escolar: a escola comum inclusiva\n📕 António Nóvoa – Professores: proteger, transformar e valorizar\n📕 Grant Wiggins e Jay McTighe – Planejamento para a compreensão'},
+ {d:'2026-11-27',w:'Sex 27/11',t:'Simulado de 40 questões',x:'Peça ao Claude o simulado inédito no estilo IBAM, com o mesmo número de questões e pesos da prova.'},
+ {d:'2026-11-28',w:'Sáb 28/11',t:'Revisão leve e descanso',x:'Só os cards de hoje e o caderno de erros. Separe documento, caneta azul ou preta e veja o local da prova.'},
+ {d:'2026-11-29',w:'Dom 29/11',t:'Dia da prova! 🍀',x:'Leia com calma, elimine as alternativas tradicionais e mecânicas, e cuide do tempo da redação.'}
+];
+function planKey(p){return p.d;}
+function vPlan(){
+  const t=today();if(t>EXAM)return'';
+  const [y,m,d]=EXAM.split('-').map(Number),[ty,tm,td]=t.split('-').map(Number);
+  const left=Math.round((new Date(y,m-1,d)-new Date(ty,tm-1,td))/86400000);
+  const done=S.meta.planDone||{};
+  const nDone=PLAN.filter(p=>done[planKey(p)]).length;
+  return `<section class="card" aria-labelledby="plan-t" style="border:2px solid var(--marker)">
+    <div class="row between"><div><h3 id="plan-t">Reta final: prova de Santos</h3><span class="small muted">${nDone} de ${PLAN.length} etapas feitas</span></div>
+      <div class="tile" style="padding:8px 12px;box-shadow:none;text-align:center"><span class="n" style="font-size:1.5rem">${left===0?'Hoje!':left}</span><span class="l">${left===0?'é a prova':left===1?'dia para a prova':'dias para a prova'}</span></div></div>
+    <div class="subj-list">${PLAN.map(p=>{const isToday=p.d===t||(p.d==='2026-11-21'&&t==='2026-11-22');const ok=!!done[planKey(p)];const past=p.d<t&&!isToday;
+      return `<div class="step ${ok?'done':''}" style="${isToday&&!ok?'border-style:solid;border-color:var(--accent);background:var(--blue-bg)':''}${past&&!ok?';opacity:.75':''}">
+        <button class="check" data-act="plan-done" data-k="${p.d}" aria-pressed="${ok}" aria-label="Marcar ${esc(p.w)} como feito">✓</button>
+        <div class="step-txt"><b>${esc(p.w)}${isToday?' · HOJE':''} — ${esc(p.t)}</b><span>${esc(p.x).replace(/\n/g,'<br>')}</span></div></div>`;}).join('')}</div>
+  </section>`;
+}
+
+function vSession(){
+  const s=ui.session;const hasSubs=Object.keys(S.subjects).length>0;
+  const steps=[['① Questões','Resolva de 10 a 15 questões do assunto, sem consultar nada.',50],['② Análise dos erros','Corrija e entenda o porquê de cada erro.',40],['③ Micro-resumo','Escreva no caderno do assunto só o que caiu nas questões.',30]];
+  const todays=S.meta.log.filter(l=>l.d===today());
+  return `<section class="card" aria-labelledby="ses-t">
+    <div><h3 id="ses-t">Estudo de hoje</h3><p class="small muted" style="margin:4px 0 0">Escolha o assunto, faça as 3 etapas e marque cada uma.</p></div>
+    ${hasSubs?`<label class="f" for="ses-s">Assunto do dia<select id="ses-s" data-in="ses-s"><option value="">Escolha um assunto…</option>${subjectOptions(s.s)}</select></label>`
+      :`<div class="note info">Primeiro escreva os assuntos do seu edital em <b>Meu Edital</b>.</div>`}
+    <div class="steps">${steps.map((st,i)=>`<div class="step ${s.steps[i]?'done':''}">
+      <button class="check" data-act="step" data-i="${i}" aria-pressed="${s.steps[i]}" aria-label="Marcar ${esc(st[0])} como feita">✓</button>
+      <div class="step-txt"><b>${st[0]} · ${st[2]} min</b><span>${st[1]}</span></div>
+      <button class="btn sm timer" data-act="timer" data-i="${i}" id="timer-${i}">${timerLabel(i,st[2])}</button></div>`).join('')}</div>
+    <div class="row">
+      <label class="f grow" for="ses-q">Questões feitas<input id="ses-q" type="number" inputmode="numeric" min="0" data-in="ses-q" value="${esc(s.q)}" placeholder="ex.: 12"></label>
+      <label class="f grow" for="ses-ok">Acertos<input id="ses-ok" type="number" inputmode="numeric" min="0" data-in="ses-ok" value="${esc(s.ok)}" placeholder="ex.: 9"></label>
+    </div>
+    <div class="row">
+      <button class="btn primary grow" data-act="finish">Concluir sessão</button>
+      ${s.s&&S.subjects[s.s]?`<button class="btn grow" data-act="open" data-id="${s.s}">Abrir caderno do assunto</button>`:''}
+    </div>
+    ${todays.length?`<div class="small"><b>Já feito hoje:</b> ${todays.map(l=>esc((S.subjects[l.s]||{}).title||'assunto apagado')+(l.q?` (${l.ok}/${l.q})`:'')).join(' · ')}</div>`:''}
+  </section>`;
+}
+function timerLabel(i,min){const t=ui.timer;if(t&&t.i===i){const left=Math.max(0,Math.round((t.end-Date.now())/1000));return left?`⏸ ${Math.floor(left/60)}:${pad(left%60)}`:'⏰ Acabou!';}return `▶ ${min}:00`;}
+function tick(){const t=ui.timer;if(!t)return;const el=$('#timer-'+t.i);const left=Math.round((t.end-Date.now())/1000);
+  if(left<=0){clearInterval(t.h);ui.timer=null;if(el)el.textContent='⏰ Acabou!';toast('Tempo da etapa acabou! Marque como feita ✓');return;}
+  if(el)el.textContent=`⏸ ${Math.floor(left/60)}:${pad(left%60)}`;}
+
+const SANTOS=[
+ {name:'Santos · Língua Portuguesa (5 questões, peso 1)',color:'blue',subs:[
+  ['Interpretação de texto: tema, finalidade, inferência','alta'],['Coesão, coerência e reescrita mantendo o sentido','media'],
+  ['Concordância, regência, crase e pontuação','media'],['Ortografia, acentuação, pronomes e colocação pronominal','baixa'],
+  ['Variação linguística e oralidade x escrita','baixa'],['Gêneros escolares e administrativos (avisos, relatórios)','baixa'],
+  ['Redação: texto de 20 a 25 linhas','alta']]},
+ {name:'Santos · Conhecimentos Gerais (10 questões, peso 2)',color:'purple',subs:[
+  ['Constituição Federal: arts. 5º, 37 e 205 a 214','alta'],['LDB 9.394/96','alta'],['ECA 8.069/90','alta'],
+  ['BNCC e Currículo Santista','alta'],['DCNs: Res. CNE 5/2009, 7/2010, 4/2009 e CNE/CP 1/2004','media'],
+  ['PNE e Plano Municipal de Educação de Santos','baixa'],
+  ['Inclusão: Leis 12.764/12, 13.146/15, 10.436/02, 14.191/21 e Dec. 5.626/05','alta'],
+  ['Diversidade: Leis 10.639/03, 11.645/08 e 13.185/15 (bullying)','media'],
+  ['Lei 14.533/2023 (Educação Digital) e Lei 15.388/2026','baixa'],
+  ['Legislação de Santos: Lei Orgânica, Lei 4.623/84, LC 752/2012, Lei 3.914/2021','media'],
+  ['Planejamento, sequências didáticas, projetos e metodologias ativas','media'],
+  ['Avaliação: diagnóstica, formativa e somativa; recuperação contínua','alta'],
+  ['PPP, gestão democrática e gestão da sala de aula','media'],['Ética profissional e proteção à criança','baixa'],
+  ['Infância, cuidar e educar, transição EI–EF e EJA (Adjunto I)','media'],
+  ['Freire – Pedagogia da autonomia','alta'],['Libâneo – Didática','media'],['Hoffmann – Avaliar para promover','alta'],
+  ['Zabala – A prática educativa','alta'],['Zabala e Arnau – Como aprender e ensinar competências','media'],
+  ['Perrenoud – Dez novas competências para ensinar','media'],['Lerner – Ler e escrever na escola','alta'],
+  ['Magda Soares – Alfaletrar','alta'],['Solé – Estratégias de leitura','media'],['Weisz – O diálogo entre o ensino e a aprendizagem','media'],
+  ['Mantoan – Inclusão escolar','alta'],['Ropoli e outros – A escola comum inclusiva','media'],
+  ['Moran, Masetto e Behrens – Novas tecnologias e mediação pedagógica','baixa'],['Nóvoa – Professores: proteger, transformar e valorizar','baixa'],
+  ['Wiggins e McTighe – Planejamento para a compreensão','media']]},
+ {name:'Santos · Conhecimentos Específicos (25 questões, peso 3)',color:'green',subs:[
+  ['Educação Infantil: desenvolvimento, brincar, arte, música, literatura, oralidade','alta'],
+  ['Direitos de aprendizagem e campos de experiência; avaliação e documentação na EI','alta'],
+  ['Alfabetização: psicogênese, consciência fonológica, leitura e escrita','alta'],
+  ['Matemática nos anos iniciais','alta'],['Ciências nos anos iniciais','media'],
+  ['Ciências Humanas nos anos iniciais e Santos como território educativo','media'],['Arte, corpo e movimento','media'],
+  ['Planejamento interdisciplinar e replanejamento','media'],['Inclusão na prática: acessibilidade, CAA, tecnologia assistiva','alta'],
+  ['Relação escola–família–comunidade','baixa'],
+  ['Maria Carmen Barbosa – Por amor e por força: rotinas na EI','alta'],['Corsino (org.) – Educação Infantil: cotidiano e políticas','media'],
+  ['Ferreiro e Teberosky – Psicogênese da língua escrita','alta'],['Kishimoto – O jogo e a Educação Infantil','alta'],
+  ['Kramer – A política do pré-escolar no Brasil','media'],['Zilma de Oliveira – Educação Infantil: fundamentos e métodos','alta'],
+  ['Smole e Diniz – Ler, escrever e resolver problemas','alta'],['Nunes e Bryant – Crianças fazendo matemática','media'],
+  ['DCN da Educação Infantil (Res. CNE/CEB 5/2009)','alta'],['Currículo Santista','alta']]}
+];
+function importSantos(){
+  const t=today();let n=0;
+  // tira as partes vazias que vieram de modelo
+  S.meta.parts=S.meta.parts.filter(p=>subjectsOf(p.id).length>0);
+  SANTOS.forEach((P,pi)=>{
+    let part=S.meta.parts.find(p=>p.name===P.name);
+    if(!part){part={id:uid(),name:P.name,color:P.color};S.meta.parts.splice(pi,0,part);}
+    const have=subjectsOf(part.id).map(s=>s.title.toLowerCase());
+    P.subs.forEach(([title,prio],i)=>{if(have.includes(title.toLowerCase()))return;
+      const s={id:uid(),part:part.id,title,priority:prio,status:'nao',created:t+'T'+String(i).padStart(3,'0'),revs:{r1:false,r7:false,r30:false},notes:'',cards:[]};
+      S.subjects[s.id]=s;save(s.id);n++;});
+  });
+  save('meta');return n;
+}
+function vEdital(){
+  const hasSantos=S.meta.parts.some(p=>p.name.startsWith('Santos ·'));
+  return `<section class="hello"><h2>Meu Edital</h2><p>Escreva os assuntos do seu edital dentro de cada parte. Toque num assunto para abrir o caderno, os cards e as revisões.</p></section>
+  ${hasSantos?'':`<section class="card" style="border:2px solid var(--marker)"><div><h3>Prova de Santos em 29/11</h3><p class="small muted" style="margin:4px 0 0">Coloca de uma vez todos os assuntos e livros do edital nº 79/2026 para Professor Adjunto I, já com prioridade.</p></div><button class="btn marker" data-act="import-santos">📥 Carregar o edital de Santos</button></section>`}
+  ${S.meta.parts.map(p=>{const subs=subjectsOf(p.id);const d=subs.filter(s=>s.status==='dominado').length;const sug=(SUGG[p.name]||[]).filter(x=>!subs.some(s=>s.title.toLowerCase()===x.toLowerCase()));
+   return `<section class="card part c-${p.color}" aria-label="${esc(p.name)}">
+    <div class="row between"><div><h3>${esc(p.name)}</h3><span class="small muted">${subs.length?`${subs.length} ${subs.length===1?'assunto':'assuntos'} · ${d} ${d===1?'dominado':'dominados'}`:'Nenhum assunto ainda'}</span></div>
+      <div class="row"><button class="btn sm" data-act="rename-part" data-id="${p.id}">Renomear</button><button class="btn sm danger" data-act="del-part" data-id="${p.id}">Apagar</button></div></div>
+    ${subs.length?`<div class="subj-list">${subs.map(s=>{const stt=STATUS[s.status]||STATUS.nao;const pr=PRIO[s.priority];const n=(s.cards||[]).length;
+      return `<button class="subj" data-act="open" data-id="${s.id}"><b>${esc(s.title)}</b><span class="meta">${pr?`<span class="pill ${pr[1]}">${pr[0]}</span>`:''}<span class="pill ${stt[2]}">${stt[1]} ${stt[0]}</span>${n?`<span class="pill c-${p.color}">🃏 ${n}</span>`:''}</span></button>`;}).join('')}</div>`:''}
+    <form class="row" data-form="add-subj" data-part="${p.id}"><input type="text" class="grow" id="add-${p.id}" name="t" placeholder="Escreva um assunto (ex.: BNCC)" aria-label="Novo assunto em ${esc(p.name)}" autocomplete="off"><button class="btn primary" type="submit">Adicionar</button></form>
+    ${sug.length?`<details ${ui.openPartSugg[p.id]?'open':''} data-part="${p.id}"><summary>Precisa de ideias?</summary><div class="chips">${sug.map(x=>`<button class="chip" data-act="add-sugg" data-part="${p.id}" data-t="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div></details>`:''}
+   </section>`;}).join('')}
+  <button class="btn block" data-act="add-part">+ Nova parte do edital</button>`;
+}
+
+function vSubject(s){
+  const p=partOf(s.part)||{name:'',color:'blue'};
+  const st=subjStats(s.id);
+  const first=S.meta.log.filter(l=>l.s===s.id).map(l=>l.d).sort()[0];
+  const revs=[['r1','24 horas',1],['r7','7 dias',7],['r30','30 dias',30]];
+  const cards=s.cards||[];
+  let alert='';
+  if(st.p!=null){alert=st.p<0.6?'<span class="pill pr-alta">⚠️ Ponto fraco: revise com cards</span>':st.p<0.8?'<span class="pill pr-media">👍 Bom: falta pouco</span>':'<span class="pill pr-baixa">🏆 Mandando bem</span>';}
+  return `<button class="btn sm back" data-act="back">← Meu Edital</button>
+  <section class="card part c-${p.color}">
+    <label class="f" for="s-title">Assunto<input type="text" class="title-in" id="s-title" data-in="s-title" value="${esc(s.title)}"></label>
+    <label class="f" for="s-part">Parte do edital<select id="s-part" data-in="s-part">${S.meta.parts.map(x=>`<option value="${x.id}" ${x.id===s.part?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <div><b class="small">Como está</b><div class="seg" role="group" aria-label="Situação">${Object.entries(STATUS).map(([k,v])=>`<button class="${v[2]}" data-act="status" data-k="${k}" aria-pressed="${s.status===k}">${v[1]} ${v[0]}</button>`).join('')}</div></div>
+    <div><b class="small">Prioridade</b><div class="seg" role="group" aria-label="Prioridade">${Object.entries(PRIO).map(([k,v])=>`<button class="${v[1]}" data-act="prio" data-k="${k}" aria-pressed="${s.priority===k}">${v[0]}</button>`).join('')}</div></div>
+    <div class="row between"><span class="small">${st.q?`<b>${Math.round(st.p*100)}% de acerto</b> · ${st.ok} de ${st.q} questões`:'Ainda sem questões registradas neste assunto.'}</span>${alert}</div>
+  </section>
+
+  <section class="card">
+    <div><h3>Revisões</h3><p class="small muted" style="margin:4px 0 0">${first?`Estudado pela 1ª vez em ${br(first)}. Marque cada revisão quando fizer.`:'Marque cada revisão quando fizer. As datas aparecem depois da primeira sessão.'}</p></div>
+    <div class="stamps">${revs.map(([k,l,n])=>`<button class="stamp" data-act="rev" data-k="${k}" aria-pressed="${!!(s.revs&&s.revs[k])}">${s.revs&&s.revs[k]?'✔ ':''}${l}<small>${first?'em '+br(addDays(first,n)):'depois'}</small></button>`).join('')}</div>
+  </section>
+
+  <section class="card">
+    <div><h3>Meu caderno</h3><p class="small muted" style="margin:4px 0 0">Micro-resumo do assunto. Salva sozinho enquanto você escreve.</p></div>
+    <div class="toolbar" role="toolbar" aria-label="Formatação">
+      <button data-cmd="bold" title="Negrito" aria-label="Negrito"><b>N</b></button>
+      <button data-cmd="italic" title="Itálico" aria-label="Itálico"><i>I</i></button>
+      <button data-cmd="underline" title="Sublinhado" aria-label="Sublinhado"><u>S</u></button>
+      <button data-cmd="insertUnorderedList" title="Lista" aria-label="Lista">•</button>
+      <button data-cmd="insertOrderedList" title="Lista numerada" aria-label="Lista numerada">1.</button>
+      <button data-cmd="hilite" title="Marca-texto" aria-label="Marca-texto" style="background:var(--marker);color:var(--marker-ink)">🖍</button>
+      <button data-cmd="removeFormat" title="Limpar formatação" aria-label="Limpar formatação">⌫</button>
+      <button data-cmd="tocard" title="Transformar o trecho selecionado em card" style="padding:0 10px">🃏 Virar card</button>
+    </div>
+    <p class="small muted" style="margin:0">Dica: selecione um trecho do caderno e toque em <b>🃏 Virar card</b>. O trecho vira a resposta e você escreve a pergunta.</p>
+    <div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Meu caderno" data-ph="Escreva aqui o que caiu nas questões, as regras de ouro e as pegadinhas…"></div>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h3>Cards de fixação (${cards.length})</h3>${cards.length?`<button class="btn sm primary" data-act="train-subj">▶ Treinar este assunto</button>`:''}</div>
+    <div class="row">
+      <button class="btn primary grow" data-act="toggle-add">${ui.addCard?'Fechar':'+ Escrever meu card'}</button>
+      ${sampleFn?`<button class="btn marker grow" data-act="gen" ${ui.gen?'disabled':''}>${ui.gen?'Lendo o seu caderno…':'✨ Transformar meu caderno em cards'}</button>`:''}
+    </div>
+    ${sampleFn?`<p class="small muted" style="margin:0">O Claude lê <b>só o que você escreveu no caderno</b> e sugere cards. Você escolhe quais guardar.</p>`:''}
+    ${ui.addCard?vAddCard():''}
+    ${ui.preview&&ui.preview.sid===s.id?vPreview():''}
+    ${cards.length?`<div class="cardlist">${cards.map(c=>`<div class="ci"><div class="q"><span class="pill c-${p.color}">${c.type==='mc'?'Múltipla escolha':'Pergunta e resposta'}</span> ${dots(c.box)}<br>${esc(c.q)}<div class="small muted">${c.due&&c.due>today()?'Próxima revisão: '+br(c.due):'Para revisar hoje'}</div></div><button class="x-btn" data-act="del-card" data-id="${c.id}" aria-label="Apagar card">✕</button></div>`).join('')}</div>`
+      :`<p class="small muted" style="margin:0">Ainda não há cards neste assunto.</p>`}
+  </section>
+  <button class="btn danger block" data-act="del-subj">Apagar este assunto</button>`;
+}
+function vAddCard(){
+  const t=ui.addType||'flash';
+  return `<form class="card" style="box-shadow:none" data-form="add-card">
+    <div class="seg" role="group" aria-label="Tipo de card"><button type="button" class="st-est" data-act="add-type" data-k="flash" aria-pressed="${t==='flash'}">Pergunta e resposta</button><button type="button" class="st-est" data-act="add-type" data-k="mc" aria-pressed="${t==='mc'}">Múltipla escolha</button></div>
+    <label class="f" for="nc-q">Pergunta<textarea id="nc-q" name="q" rows="2" required placeholder="Ex.: Qual artigo da LDB trata da educação especial?"></textarea></label>
+    ${t==='flash'?`<label class="f" for="nc-a">Resposta<textarea id="nc-a" name="a" rows="3" required placeholder="Ex.: Arts. 58 a 60.">${esc((ui.prefill&&ui.prefill.a)||'')}</textarea></label>`
+     :`<fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend class="small"><b>Alternativas</b> (marque a correta)</legend>
+       ${LETTERS.map((L,i)=>`<div class="row"><input type="radio" name="correct" value="${i}" id="nc-r${i}" ${i===0?'checked':''} aria-label="Alternativa ${L} é a correta"><label for="nc-o${i}" style="font-weight:800">${L}</label><input type="text" class="grow" id="nc-o${i}" name="o${i}" placeholder="${i<2?'obrigatória':'opcional'}"></div>`).join('')}</fieldset>
+       <label class="f" for="nc-e">Por que está certa? (opcional)<textarea id="nc-e" name="e" rows="2"></textarea></label>`}
+    <button class="btn primary" type="submit">Salvar card</button>
+  </form>`;
+}
+
+function vPreview(){
+  const pv=ui.preview;const kept=pv.cards.filter(c=>c.keep).length;
+  return `<div class="card" style="box-shadow:none;border:2px solid var(--marker)">
+    <div><h3>Cards sugeridos a partir do seu caderno</h3><p class="small muted" style="margin:4px 0 0">Desmarque os que não quiser e toque em Guardar.</p></div>
+    <div class="cardlist">${pv.cards.map((c,i)=>`<label class="ci" for="pv-${i}" style="cursor:pointer"><input type="checkbox" id="pv-${i}" data-in="pv" data-i="${i}" ${c.keep?'checked':''} style="width:22px;height:22px;margin-top:2px">
+      <div class="q"><span class="pill st-est">${c.type==='mc'?'Múltipla escolha':'Pergunta e resposta'}</span><br><b>${esc(c.q)}</b>
+      <div class="small muted">${c.type==='mc'?'Correta: '+LETTERS[c.correct]+') '+esc(c.options[c.correct]):'Resposta: '+esc(c.a)}</div></div></label>`).join('')}</div>
+    <div class="row"><button class="btn primary grow" data-act="pv-save" ${kept?'':'disabled'}>Guardar ${kept} ${kept===1?'card':'cards'}</button><button class="btn grow" data-act="pv-cancel">Descartar</button></div>
+  </div>`;
+}
+
+function vTrainHome(){
+  const due=dueCards();const all=allCards();
+  return `<section class="hello"><h2>Treinar</h2><p>Cards que você erra voltam amanhã. Os que acerta voltam cada vez mais tarde: 2, 4, 7, 15 e 30 dias.</p></section>
+  <section class="card center">
+    <div class="big-emoji" aria-hidden="true">${due.length?'🃏':'🌟'}</div>
+    <h3>${due.length?`${due.length} ${due.length===1?'card':'cards'} para revisar hoje`:'Nada pendente para hoje'}</h3>
+    ${due.length?`<button class="btn primary block" data-act="train-due">Começar revisão de hoje</button>`:(all.length?`<button class="btn block" data-act="train-all">Treinar mesmo assim (todos os cards)</button>`:`<p class="small muted" style="margin:0">Abra um assunto em Meu Edital e crie seus primeiros cards.</p>`)}
+  </section>
+  <section class="card"><h3>Treinar por parte do edital</h3>
+   <div class="subj-list">${S.meta.parts.map(p=>{const n=allCards(s=>s.part===p.id).length;const d=dueCards(s=>s.part===p.id).length;
+     return `<button class="subj c-${p.color}" data-act="train-part" data-id="${p.id}" ${n?'':'disabled'}><b>${esc(p.name)}</b><span class="meta"><span class="pill c-${p.color}">🃏 ${n}</span>${d?`<span class="pill pr-alta">${d} hoje</span>`:''}</span></button>`;}).join('')}</div>
+  </section>`;
+}
+function vTrain(){
+  const t=ui.train;
+  if(t.i>=t.queue.length){
+    const tot=t.right+t.wrong+t.half;const pc=tot?Math.round((t.right+t.half*0.5)/tot*100):0;
+    return `<section class="card center"><div class="big-emoji" aria-hidden="true">${pc>=80?'🏆':pc>=60?'🎉':'💪'}</div><h2>${pc>=80?'Arrasou, Gabi!':pc>=60?'Muito bem!':'Bora revisar!'}</h2>
+     <p>${t.right} ${t.right===1?'acerto':'acertos'} · ${t.half} quase · ${t.wrong} ${t.wrong===1?'erro':'erros'}</p>
+     <p class="small muted" style="margin:0">Os cards errados voltam amanhã. Anote no caderno do assunto o que você confundiu.</p>
+     <button class="btn primary block" data-act="train-end">Voltar</button></section>`;
+  }
+  const it=t.queue[t.i];const s=S.subjects[it.sid];const c=s&&(s.cards||[]).find(x=>x.id===it.cid);
+  if(!c){t.i++;return vTrain();}
+  const p=partOf(s.part)||{color:'blue',name:''};
+  const answered=c.type==='mc'?t.picked!=null:t.revealed;
+  return `<div class="row between"><button class="btn sm" data-act="train-end">✕ Sair</button><span class="small muted">${t.i+1} de ${t.queue.length}</span></div>
+  <div class="progline" aria-hidden="true"><i style="width:${t.i/t.queue.length*100}%"></i></div>
+  <section class="flash">
+    <div class="row"><span class="pill c-${p.color}">${esc(p.name)}</span><span class="small muted">${esc(s.title)}</span></div>
+    <div class="qtext">${esc(c.q)}</div>
+    ${c.type==='mc'?`<div class="opts">${(c.options||[]).map((o,i)=>{let cls='';if(t.picked!=null){if(i===c.correct)cls='right';else if(i===t.picked)cls='wrong';}
+        return `<button class="opt ${cls}" data-act="pick" data-i="${i}" ${t.picked!=null?'disabled':''}><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`;}).join('')}</div>
+      ${t.picked!=null?`<div class="answer">${t.picked===c.correct?'✔ Acertou!':'✘ A correta é a '+LETTERS[c.correct]+'.'} ${c.exp?esc(c.exp):''}</div>`:''}`
+    :(t.revealed?`${t.typed?`<div class="note info"><b>Sua resposta:</b><br>${esc(t.typed).replace(/\n/g,'<br>')}</div>`:''}<div class="answer"><b>Resposta:</b> ${esc(c.a)}</div>${t.typed&&sampleFn?`<button class="btn sm marker" data-act="check-ans" ${t.explaining?'disabled':''}>🤖 Conferir minha resposta</button>`:''}`
+      :`<label class="f" for="tr-ans">Escreva o que você lembra (pode ser incompleto)<textarea id="tr-ans" data-in="tr-ans" rows="3" placeholder="Digite sua resposta aqui…">${esc(t.typed||'')}</textarea></label><button class="btn primary block" data-act="reveal">Ver resposta</button>`)}
+    ${answered&&sampleFn?`<button class="btn sm" data-act="explain" ${t.explaining?'disabled':''}>🤖 Me explica melhor</button>`:''}
+    ${t.explain?`<div class="explain" id="explain">${richText(t.explain)}</div>`:''}
+  </section>
+  ${c.type==='mc'?(t.picked!=null?`<button class="btn primary block" data-act="next">Próximo →</button>`:'')
+    :(t.revealed?`<div class="grade"><button class="btn" data-act="grade" data-k="bad"><span>😕</span>Errei</button><button class="btn" data-act="grade" data-k="half"><span>🤔</span>Quase</button><button class="btn primary" data-act="grade" data-k="ok"><span>😄</span>Acertei</button></div>`:'')}`;
+}
+
+/* ---------- janela de confirmação ---------- */
+function openModal(o){ui.modal=o;renderModal();setTimeout(()=>{const i=$('#dlg-in')||$('#dlg-ok');if(i)i.focus();},30);}
+function renderModal(){const m=ui.modal;const el=$('#modal');if(!m){el.innerHTML='';return;}
+  el.innerHTML=`<div class="overlay" data-overlay="1"><form class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t" data-form="modal">
+    <h3 id="dlg-t">${esc(m.title)}</h3>${m.text?`<p style="margin:0">${esc(m.text)}</p>`:''}
+    ${m.input!=null?`<input type="text" id="dlg-in" value="${esc(m.input)}" aria-label="${esc(m.title)}">`:''}
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-act="modal-cancel">Cancelar</button><button type="submit" class="btn ${m.danger?'danger':'primary'}" id="dlg-ok">${esc(m.ok||'OK')}</button></div>
+  </form></div>`;}
+
+/* ---------- ações ---------- */
+function startTrain(list){
+  if(!list.length){toast('Não há cards aqui ainda.');return;}
+  ui.train={queue:shuffle(list.map(x=>({sid:x.sid,cid:x.cid}))),i:0,revealed:false,picked:null,right:0,wrong:0,half:0,again:new Set(),explain:'',explaining:false};
+  go('treinar');
+}
+function curCard(){const t=ui.train;const it=t.queue[t.i];const s=S.subjects[it.sid];return {s,c:s.cards.find(x=>x.id===it.cid),it};}
+function gradeCard(k){
+  const t=ui.train;const {s,c,it}=curCard();const d=today();
+  if(k==='ok'){c.box=Math.min((c.box||0)+1,5);c.due=addDays(d,INTERVALS[c.box]);t.right++;}
+  else if(k==='half'){c.due=addDays(d,1);t.half++;}
+  else{c.box=0;c.due=addDays(d,1);t.wrong++;if(!t.again.has(c.id)){t.again.add(c.id);t.queue.push({sid:it.sid,cid:it.cid});}}
+  save(s.id);
+}
+function nextCard(){const t=ui.train;t.i++;t.revealed=false;t.picked=null;t.explain='';t.explaining=false;t.typed='';render();window.scrollTo(0,0);}
+function go(v){ui.view=v;if(v!=='edital'){ui.subj=null;}if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}}render();window.scrollTo(0,0);}
+function newSubject(pid,title){
+  title=(title||'').trim();if(!title)return null;
+  const s={id:uid(),part:pid,title,priority:'',status:'nao',created:today()+'T'+Date.now(),revs:{r1:false,r7:false,r30:false},notes:'',cards:[]};
+  S.subjects[s.id]=s;save(s.id);return s;
+}
+
+async function generateCards(){
+  const s=S.subjects[ui.subj];if(!s||!sampleFn||ui.gen)return;
+  const p=partOf(s.part)||{name:''};
+  const notes=stripHtml(s.notes).slice(0,5000);
+  if(notes.length<40){toast('Escreva primeiro o seu micro-resumo no caderno. Os cards saem dele.');const ed=$('#editor');if(ed)ed.focus();return;}
+  ui.gen=true;render();
+  const existing=(s.cards||[]).map(c=>'- '+c.q).join('\n').slice(0,2000);
+  const prompt=`Você ajuda uma professora que estuda para concurso de Professor PEB I (banca IBAM, concursos de Santos, São Vicente e Praia Grande). Ela escreveu o micro-resumo abaixo no caderno dela. Transforme o que ELA escreveu em cards de revisão, em português do Brasil.
+
+Parte do edital: ${p.name}
+Assunto: ${s.title}
+Micro-resumo escrito por ela:
+"""
+${notes}
+"""
+
+Perguntas que ela já tem (não repita):
+${existing||'(nenhuma)'}
+
+Regras:
+- Use SOMENTE as informações que estão no micro-resumo. Não acrescente fatos, artigos, autores ou dados que não estejam escritos nele.
+- Cada card cobre um ponto do resumo. Crie de 3 a 8 cards, conforme a quantidade de conteúdo.
+- Misture: cards de pergunta e resposta (curtos, para memorizar) e, quando o conteúdo permitir, questões de múltipla escolha no estilo da banca IBAM (enunciado claro e direto, atenção a detalhes como exceções e prazos de lei), com 4 alternativas (A a D), só uma correta e as outras plausíveis.
+- Se perceber algo no resumo que parece errado, não crie card sobre isso e escreva o aviso no campo "aviso".
+
+Responda SOMENTE com JSON válido, sem texto antes ou depois, neste formato:
+{"cards":[{"type":"mc","q":"enunciado","options":["A","B","C","D"],"correct":0,"exp":"explicação"},{"type":"flash","q":"pergunta","a":"resposta"}],"aviso":""}`;
+  try{
+    const r=await sampleFn(prompt,{modelTier:'default'});
+    const txt=(r&&r.text)||'';const a=txt.indexOf('{'),b=txt.lastIndexOf('}');
+    const data=JSON.parse(txt.slice(a,b+1));
+    const list=[];
+    (data.cards||[]).forEach(c=>{
+      if(!c||!c.q)return;
+      if(c.type==='mc'&&Array.isArray(c.options)&&c.options.length>=2&&Number.isInteger(c.correct)&&c.correct>=0&&c.correct<Math.min(5,c.options.length)){
+        list.push({type:'mc',q:String(c.q),options:c.options.slice(0,5).map(String),correct:c.correct,exp:String(c.exp||''),keep:true});}
+      else if(c.type==='flash'&&c.a){list.push({type:'flash',q:String(c.q),a:String(c.a),keep:true});}
+    });
+    if(!list.length)throw {code:'parse'};
+    ui.preview={sid:s.id,cards:list};
+    if(data.aviso)toast('Atenção: '+String(data.aviso).slice(0,160));
+    else toast(`${list.length} cards sugeridos. Confira e guarde!`);
+  }catch(e){
+    if(e&&e.code==='not_granted'){sampleFn=null;toast('O Claude não está disponível nesta página agora.');}
+    else if(e&&e.code==='rate_limited'){toast('Muitos pedidos seguidos. Tente de novo em alguns minutos.');}
+    else toast('Não consegui criar os cards desta vez. Tente de novo.');
+  }finally{ui.gen=false;render();}
+}
+async function explainCard(){
+  const t=ui.train;if(!sampleFn||t.explaining)return;const {s,c}=curCard();
+  t.explaining=true;t.explain='Pensando…';render();
+  const ans=c.type==='mc'?`${LETTERS[c.correct]}) ${c.options[c.correct]}`:c.a;
+  const prompt=`Explique para uma professora que estuda para concurso de Professor PEB I (banca IBAM, concursos de Santos, São Vicente e Praia Grande), de forma simples, acolhedora e curta (no máximo 6 linhas), por que a resposta abaixo é a correta. ${c.type==='mc'?'Diga também por que as outras alternativas não servem, em uma linha.':''} Termine com uma linha começando com "Dica:" com um macete de memorização. Use **negrito** só nas palavras-chave. Não use títulos.
+Assunto: ${s.title}
+Pergunta: ${c.q}
+${c.type==='mc'?'Alternativas:\n'+c.options.map((o,i)=>LETTERS[i]+') '+o).join('\n'):''}
+Resposta correta: ${ans}`;
+  try{
+    await sampleFn(prompt,{modelTier:'default',onText:({text})=>{t.explain=text;const el=$('#explain');if(el)el.innerHTML=richText(text);}});
+  }catch(e){
+    if(e&&e.code==='not_granted')sampleFn=null;
+    t.explain=e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':'Não consegui explicar agora. Tente de novo.';
+  }finally{t.explaining=false;render();}
+}
+
+async function checkAnswer(){
+  const t=ui.train;if(!sampleFn||t.explaining||!t.typed)return;const {s,c}=curCard();
+  t.explaining=true;t.explain='Conferindo…';render();
+  const prompt=`Você corrige, com gentileza, a resposta de uma professora que estuda para concurso de Professor PEB I. Compare a resposta dela com a resposta esperada.
+Assunto: ${s.title}
+Pergunta: ${c.q}
+Resposta esperada: ${c.a}
+Resposta dela: ${t.typed}
+
+Responda em no máximo 5 linhas, sem títulos: diga o que ela acertou, o que faltou ou ficou errado (se houver) e uma dica curta para lembrar a parte que faltou. Na última linha escreva exatamente uma destas: "Sugestão: 😄 Acertei", "Sugestão: 🤔 Quase" ou "Sugestão: 😕 Errei". Use **negrito** só nas palavras-chave.`;
+  try{
+    await sampleFn(prompt,{modelTier:'default',onText:({text})=>{t.explain=text;const el=$('#explain');if(el)el.innerHTML=richText(text);}});
+  }catch(e){
+    if(e&&e.code==='not_granted')sampleFn=null;
+    t.explain=e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':'Não consegui conferir agora. Compare com a resposta e escolha abaixo.';
+  }finally{t.explaining=false;render();}
+}
+const act={
+  tab:d=>{ui.train=null;go(d.v);},
+  open:d=>{ui.subj=d.id;ui.addCard=false;ui.view='edital';if(location.hash!=='#edital'){try{history.replaceState(null,'','#edital');}catch(e){}}render();window.scrollTo(0,0);},
+  back:()=>{ui.subj=null;render();window.scrollTo(0,0);},
+  step:d=>{const i=+d.i;ui.session.steps[i]=!ui.session.steps[i];saveDraft();render();},
+  timer:d=>{const i=+d.i;const mins=[50,40,30][i];
+    if(ui.timer&&ui.timer.i===i){clearInterval(ui.timer.h);ui.timer=null;render();return;}
+    if(ui.timer)clearInterval(ui.timer.h);
+    ui.timer={i,end:Date.now()+mins*60000};ui.timer.h=setInterval(tick,1000);render();},
+  finish:()=>{
+    const s=ui.session;
+    if(!s.s||!S.subjects[s.s]){toast('Escolha o assunto do dia primeiro.');return;}
+    const q=parseInt(s.q,10)||0, ok=parseInt(s.ok,10)||0;
+    if(ok>q){toast('Os acertos não podem passar das questões feitas.');return;}
+    if(!q&&!s.steps.some(Boolean)){toast('Marque as etapas que você fez ou lance as questões.');return;}
+    S.meta.log.push({d:today(),s:s.s,q,ok,st:s.steps.slice()});
+    if(S.meta.log.length>1500)S.meta.log=S.meta.log.slice(-1500);
+    const sub=S.subjects[s.s];if(sub.status==='nao'){sub.status='estudando';save(sub.id);}
+    save('meta');
+    if(ui.timer){clearInterval(ui.timer.h);ui.timer=null;}
+    ui.session={d:today(),s:'',steps:[false,false,false],q:'',ok:''};saveDraft();
+    toast(s.steps.every(Boolean)?'Sessão completa! Arrasou, Gabi! 🎉':'Sessão salva! 👏');render();},
+  'rename-part':d=>{const p=partOf(d.id);openModal({title:'Renomear parte do edital',input:p.name,ok:'Salvar',onOk:v=>{v=(v||'').trim();if(!v)return;p.name=v;save('meta');}});},
+  'del-part':d=>{const p=partOf(d.id);const n=subjectsOf(p.id).length;
+    openModal({title:'Apagar "'+p.name+'"?',text:n?`Os ${n} ${n===1?'assunto':'assuntos'} desta parte, com cadernos e cards, também serão apagados.`:'Esta parte está vazia.',ok:'Apagar',danger:true,
+      onOk:()=>{subjectsOf(p.id).forEach(s=>{delete S.subjects[s.id];save(s.id);});S.meta.parts=S.meta.parts.filter(x=>x.id!==p.id);save('meta');}});},
+  'add-part':()=>{openModal({title:'Nova parte do edital',text:'Ex.: Conhecimentos Específicos, Bibliografia, Língua Portuguesa.',input:'',ok:'Criar',onOk:v=>{v=(v||'').trim();if(!v)return;
+    const used=S.meta.parts.map(p=>p.color);const color=COLORS.find(c=>!used.includes(c))||COLORS[S.meta.parts.length%COLORS.length];
+    S.meta.parts.push({id:uid(),name:v,color});save('meta');}});},
+  'add-sugg':d=>{ui.openPartSugg[d.part]=true;newSubject(d.part,d.t);toast('Adicionado: '+d.t);render();},
+  status:d=>{const s=S.subjects[ui.subj];s.status=d.k;save(s.id);if(d.k==='dominado')toast('Dominado! 🏆');render();},
+  prio:d=>{const s=S.subjects[ui.subj];s.priority=s.priority===d.k?'':d.k;save(s.id);render();},
+  rev:d=>{const s=S.subjects[ui.subj];s.revs=s.revs||{};s.revs[d.k]=!s.revs[d.k];save(s.id);render();},
+  'toggle-add':()=>{ui.addCard=!ui.addCard;ui.prefill=null;render();},
+  'add-type':d=>{ui.addType=d.k;render();},
+  'del-card':d=>{const s=S.subjects[ui.subj];openModal({title:'Apagar este card?',ok:'Apagar',danger:true,onOk:()=>{s.cards=s.cards.filter(c=>c.id!==d.id);save(s.id);}});},
+  'del-subj':()=>{const s=S.subjects[ui.subj];openModal({title:'Apagar "'+s.title+'"?',text:'O caderno, os cards e as revisões deste assunto serão apagados.',ok:'Apagar',danger:true,
+    onOk:()=>{const id=s.id;delete S.subjects[id];save(id);S.meta.log=S.meta.log.filter(l=>l.s!==id);save('meta');ui.subj=null;if(ui.session.s===id){ui.session.s='';saveDraft();}}});},
+  'plan-done':d=>{S.meta.planDone=S.meta.planDone||{};S.meta.planDone[d.k]=!S.meta.planDone[d.k];save('meta');if(S.meta.planDone[d.k])toast('Etapa feita! 🎉');render();},
+  'import-santos':()=>{const n=importSantos();toast(`Edital de Santos carregado: ${n} assuntos ✓`);render();window.scrollTo(0,0);},
+  gen:()=>generateCards(),
+  'pv-save':()=>{const pv=ui.preview;const s=S.subjects[pv.sid];if(!s)return;const d=today();let n=0;
+    pv.cards.filter(c=>c.keep).forEach(c=>{const x=Object.assign({},c);delete x.keep;x.id=uid();x.box=0;x.due=d;x.ai=1;s.cards.push(x);n++;});
+    ui.preview=null;save(s.id);toast(`${n} ${n===1?'card guardado':'cards guardados'} ✓`);render();},
+  'pv-cancel':()=>{ui.preview=null;render();},
+  'train-subj':()=>{const s=S.subjects[ui.subj];startTrain((s.cards||[]).map(c=>({sid:s.id,cid:c.id})));},
+  'train-due':()=>startTrain(dueCards()),
+  'train-all':()=>startTrain(allCards()),
+  'train-part':d=>{const due=dueCards(s=>s.part===d.id);startTrain(due.length?due:allCards(s=>s.part===d.id));},
+  'train-end':()=>{ui.train=null;render();window.scrollTo(0,0);},
+  reveal:()=>{ui.train.revealed=true;render();},
+  pick:d=>{const t=ui.train;if(t.picked!=null)return;const {c}=curCard();t.picked=+d.i;gradeCard(t.picked===c.correct?'ok':'bad');render();},
+  grade:d=>{gradeCard(d.k);nextCard();},
+  next:()=>nextCard(),
+  explain:()=>explainCard(),
+  'check-ans':()=>checkAnswer(),
+  'modal-cancel':()=>{ui.modal=null;renderModal();}
+};
+
+document.addEventListener('click',e=>{
+  if(e.target.dataset&&e.target.dataset.overlay){ui.modal=null;renderModal();return;}
+  const tb=e.target.closest('.toolbar [data-cmd]');if(tb)return;
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const f=act[b.dataset.act];if(f){e.preventDefault();f(b.dataset,b,e);}
+});
+document.addEventListener('mousedown',e=>{const tb=e.target.closest('.toolbar [data-cmd]');if(tb)e.preventDefault();});
+document.addEventListener('pointerup',e=>{const tb=e.target.closest('.toolbar [data-cmd]');if(!tb)return;
+  e.preventDefault();const ed=$('#editor');if(!ed)return;if(document.activeElement!==ed)ed.focus();
+  const cmd=tb.dataset.cmd;
+  if(cmd==='tocard'){const sel=window.getSelection();const txt=sel&&sel.rangeCount&&ed.contains(sel.anchorNode)?sel.toString().trim():'';
+    if(!txt){toast('Selecione um trecho do caderno primeiro.');return;}
+    syncEditor();ui.addCard=true;ui.addType='flash';ui.prefill={a:txt};render();
+    const q=$('#nc-q');if(q){q.scrollIntoView({block:'center'});q.focus();}toast('Agora escreva a pergunta para esse trecho.');return;}
+  try{if(cmd==='hilite'){if(!document.execCommand('hiliteColor',false,'#FFE36B'))document.execCommand('backColor',false,'#FFE36B');}else document.execCommand(cmd,false,null);}catch(err){}
+  onEditor();});
+let edT=null;
+function onEditor(){const ed=$('#editor');const s=S.subjects[ui.subj];if(!ed||!s)return;clearTimeout(edT);setSave('saving');edT=setTimeout(()=>{s.notes=sanitize(ed.innerHTML);save(s.id);},500);}
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='editor'){onEditor();return;}
+  const k=t.dataset&&t.dataset.in;if(!k)return;
+  if(k==='tr-ans'){if(ui.train)ui.train.typed=t.value;return;}
+  if(k==='pv'){if(ui.preview){ui.preview.cards[+t.dataset.i].keep=t.checked;render();}return;}
+  if(k==='ses-q'){ui.session.q=t.value;saveDraft();}
+  else if(k==='ses-ok'){ui.session.ok=t.value;saveDraft();}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;const k=t.dataset&&t.dataset.in;if(!k)return;
+  if(k==='ses-s'){ui.session.s=t.value;saveDraft();render();}
+  else if(k==='s-title'){const s=S.subjects[ui.subj];const v=t.value.trim();if(v){s.title=v;save(s.id);}else t.value=s.title;}
+  else if(k==='s-part'){const s=S.subjects[ui.subj];s.part=t.value;save(s.id);render();}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.part)ui.openPartSugg[d.dataset.part]=d.open;},true);
+document.addEventListener('submit',e=>{
+  const f=e.target;const k=f.dataset.form;if(!k)return;e.preventDefault();
+  if(k==='add-subj'){const inp=f.querySelector('input');const s=newSubject(f.dataset.part,inp.value);if(s){toast('Assunto adicionado ✓');render();const ni=$('#add-'+f.dataset.part);if(ni)ni.focus();}}
+  else if(k==='modal'){const m=ui.modal;const inp=$('#dlg-in');ui.modal=null;if(m&&m.onOk)m.onOk(inp?inp.value:undefined);render();}
+  else if(k==='add-card'){
+    const s=S.subjects[ui.subj];const fd=new FormData(f);const q=(fd.get('q')||'').trim();if(!q)return;
+    if((ui.addType||'flash')==='flash'){const a=(fd.get('a')||'').trim();if(!a){toast('Escreva a resposta.');return;}s.cards.push({id:uid(),type:'flash',q,a,box:0,due:today()});}
+    else{const raw=LETTERS.map((_,i)=>(fd.get('o'+i)||'').trim());const corr=+fd.get('correct');
+      if(!raw[corr]){toast('A alternativa marcada como correta está vazia.');return;}
+      const opts=[];let newCorr=0;raw.forEach((o,i)=>{if(o){if(i===corr)newCorr=opts.length;opts.push(o);}});
+      if(opts.length<2){toast('Escreva pelo menos 2 alternativas.');return;}
+      s.cards.push({id:uid(),type:'mc',q,options:opts,correct:newCorr,exp:(fd.get('e')||'').trim(),box:0,due:today()});}
+    save(s.id);ui.addCard=false;ui.prefill=null;toast('Card salvo ✓');render();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){ui.modal=null;renderModal();}});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['inicio','edital','treinar'].includes(v)&&v!==ui.view){ui.train=null;ui.view=v;ui.subj=null;render();}});
+
+const h=location.hash.slice(1);if(['inicio','edital','treinar'].includes(h))ui.view=h;
+initStore();
+})();
+</script>
+</body>
+</html>
