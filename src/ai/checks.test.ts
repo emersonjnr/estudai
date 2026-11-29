@@ -26,6 +26,8 @@ describe("checagens automáticas das questões geradas", () => {
     expect(codes({ ...ok, distratores: ["Todas as anteriores.", "x", "y"] })).toContain("alternativa_proibida");
     expect(codes({ ...ok, distratores: [ok.correta, "x", "y"] })).toContain("alternativas_repetidas");
     expect(codes({ ...ok, distratores: ["x", "y"] })).toContain("n_alternativas");
+    expect(codes({ ...ok, correta: "III - O princípio V trata da gestão democrática." })).toContain("alternativa_proibida");
+    expect(codes({ ...ok, correta: "Apenas I e III." })).not.toContain("alternativa_proibida");
   });
   it("avisa quando a correta é longa demais (dá pista)", () => {
     expect(codes({ ...ok, correta: ok.correta.repeat(3) })).toContain("correta_mais_longa");

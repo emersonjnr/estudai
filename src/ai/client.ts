@@ -10,11 +10,11 @@ import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import OpenAI from "openai";
-import { zodTextFormat } from "openai/helpers/zod";
+import { zodResponseFormat, zodTextFormat } from "openai/helpers/zod";
 import { createClient } from "@supabase/supabase-js";
 import type { z } from "zod";
 import { log } from "@/lib/log";
-import { TASK_MODEL, estimateCostUsd, type AiTask } from "./models";
+import { aiMode, estimateCostUsd, PaidModelBlockedError, resolveModel, type AiTask } from "./models";
 
 if (typeof window !== "undefined") throw new Error("src/ai/client.ts é só para o servidor.");
 
@@ -45,7 +45,7 @@ export interface TaskResult<T> {
 export class AiTaskError extends Error {
   constructor(
     message: string,
-    readonly code: "refusal" | "truncated" | "invalid_output" | "provider_error" | "config",
+    readonly code: "refusal" | "truncated" | "invalid_output" | "provider_error" | "config" | "paid_blocked",
     readonly status?: number,
   ) {
     super(message);
@@ -62,6 +62,14 @@ function env() {
 
 let anthropicClient: AnthropicFoundry | null = null;
 let openaiClient: OpenAI | null = null;
+let groqClient: OpenAI | null = null;
+
+function groq() {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) throw new AiTaskError("Defina GROQ_API_KEY (modo dev) ou use AI_MODE=prod.", "config");
+  groqClient ??= new OpenAI({ apiKey, baseURL: "https://api.groq.com/openai/v1", maxRetries: 2, timeout: 2 * 60_000 });
+  return groqClient;
+}
 
 function anthropic() {
   const { resource, apiKey } = env();
@@ -80,15 +88,26 @@ function openai() {
 }
 
 export async function runTask<S extends z.ZodType>(opts: RunTaskOptions<S>): Promise<TaskResult<z.infer<S>>> {
-  const choice = TASK_MODEL[opts.task];
+  let choice;
+  try {
+    choice = resolveModel(opts.task);
+  } catch (e) {
+    if (e instanceof PaidModelBlockedError) {
+      log.warn("ai.paid_blocked", { task: opts.task, mode: aiMode() });
+      throw new AiTaskError(e.message, "paid_blocked");
+    }
+    throw e;
+  }
   const started = Date.now();
-  const base = { task: opts.task, model: choice.deployment, prompt: opts.promptVersion, user: opts.userId ?? null };
+  const base = { task: opts.task, model: choice.deployment, mode: aiMode(), prompt: opts.promptVersion, user: opts.userId ?? null };
 
   try {
     const r =
       choice.provider === "foundry-anthropic"
-        ? await callClaude(opts, choice.deployment, choice.maxOutputTokens, "effort" in choice ? choice.effort : undefined)
-        : await callOpenAI(opts, choice.deployment, choice.maxOutputTokens);
+        ? await callClaude(opts, choice.deployment, choice.maxOutputTokens, choice.effort)
+        : choice.provider === "groq"
+          ? await callGroq(opts, choice.deployment, choice.maxOutputTokens)
+          : await callOpenAI(opts, choice.deployment, choice.maxOutputTokens);
 
     const ms = Date.now() - started;
     const costUsd = estimateCostUsd(choice.deployment, r.inputTokens, r.outputTokens);
@@ -167,6 +186,33 @@ async function callOpenAI<S extends z.ZodType>(
     inputTokens: r.usage?.input_tokens ?? 0,
     outputTokens: r.usage?.output_tokens ?? 0,
     cacheReadTokens: r.usage?.input_tokens_details?.cached_tokens ?? 0,
+  };
+}
+
+/** Groq (modo dev): API compatível com OpenAI, chat completions + JSON schema. */
+async function callGroq<S extends z.ZodType>(
+  opts: RunTaskOptions<S>,
+  model: string,
+  maxTokens: number,
+): Promise<RawResult<z.infer<S>>> {
+  if (opts.pdf) throw new AiTaskError(`A tarefa ${opts.task} com PDF não roda no Groq.`, "config");
+  const r = await groq().chat.completions.create({
+    model,
+    max_completion_tokens: maxTokens,
+    messages: [
+      { role: "system", content: opts.system },
+      { role: "user", content: opts.input },
+    ],
+    response_format: zodResponseFormat(opts.schema, opts.task),
+  });
+  const choice = r.choices[0];
+  if (choice?.finish_reason === "length") throw new AiTaskError("Resposta cortada no limite de tokens.", "truncated");
+  const text = choice?.message?.content ?? "";
+  return {
+    data: parseJson(opts.schema, text),
+    inputTokens: r.usage?.prompt_tokens ?? 0,
+    outputTokens: r.usage?.completion_tokens ?? 0,
+    cacheReadTokens: r.usage?.prompt_tokens_details?.cached_tokens ?? 0,
   };
 }
 
