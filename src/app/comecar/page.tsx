@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Escolher concurso" };
 
 export default function ComecarPage({ searchParams }: PageProps<"/comecar">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 p-5">
+    <main id="conteudo" className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 p-5">
       <Suspense fallback={<p className="text-muted">Carregando os concursos…</p>}>
         <Catalog searchParams={searchParams} />
       </Suspense>

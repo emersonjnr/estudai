@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { answerAction, finishAction } from "../actions";
 import { useToast } from "@/components/toast";
+import { SpeakButton } from "@/components/speak-button";
 
 interface Item {
   position: number;
@@ -52,7 +53,7 @@ export function MockRunner({ mockId, endsAt, items }: { mockId: string; endsAt: 
         <span className="text-sm">
           {answered}/{items.length} respondidas
         </span>
-        <span className={`font-mono text-lg font-bold ${left < 300 ? "text-bad" : ""}`} aria-live="off">
+        <span className={`font-mono text-lg font-bold ${left < 300 ? "text-bad" : ""}`} aria-live="off" aria-label={`Tempo restante: ${hh ? hh + " horas e " : ""}${mm} minutos`} role="timer">
           ⏱ {hh ? `${hh}:` : ""}
           {String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}
         </span>
@@ -63,6 +64,11 @@ export function MockRunner({ mockId, endsAt, items }: { mockId: string; endsAt: 
           Questão {cur} de {items.length} · {item.part}
         </span>
         <p className="whitespace-pre-wrap text-lg leading-snug">{item.stem}</p>
+        <SpeakButton
+          key={cur}
+          className="self-start"
+          text={`Questão ${cur}. ${item.stem}. ${item.options.map((o, k) => `Alternativa ${LETTERS[k]}: ${o}`).join(". ")}`}
+        />
         <div className="flex flex-col gap-2">
           {item.options.map((o, k) => (
             <button
@@ -91,6 +97,7 @@ export function MockRunner({ mockId, endsAt, items }: { mockId: string; endsAt: 
             key={i.position}
             onClick={() => setCur(i.position)}
             aria-current={i.position === cur ? "true" : undefined}
+            aria-label={`Questão ${i.position}${answers[i.position] != null ? ", respondida" : ", em branco"}`}
             className={`rounded-lg py-1 text-sm font-bold ${i.position === cur ? "ring-2 ring-[var(--ink)]" : ""} ${answers[i.position] != null ? "bg-[var(--ink)] text-white" : "bg-[var(--rule)]"}`}
           >
             {i.position}
