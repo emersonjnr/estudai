@@ -65,7 +65,15 @@ async function main() {
       const up = await db.storage.from("corpus").upload(path, buf, { contentType: "application/pdf", upsert: false });
       if (up.error && !/exists/i.test(up.error.message)) throw up.error;
 
+      // Liga a prova à banca e ao órgão (o banco de questões é organizado por banca).
+      const [{ data: board }, { data: org }] = await Promise.all([
+        db.from("exam_boards").select("id").eq("slug", s.board).maybeSingle(),
+        db.from("organizations").select("id").eq("slug", s.organization).maybeSingle(),
+      ]);
+      if (!board) console.warn(`  ! banca "${s.board}" não cadastrada em exam_boards; prova fica sem banca`);
       const { error } = await db.from("source_exams").insert({
+        board_id: board?.id ?? null,
+        organization_id: org?.id ?? null,
         year: s.year,
         title: s.title,
         source_url: s.url,

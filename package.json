@@ -14,7 +14,10 @@
     "corpus:download": "tsx scripts/corpus/download.ts",
     "ai:eval": "tsx scripts/ai/eval.mts",
     "ai:ping": "tsx scripts/ai/ping.mts",
-    "smoke": "tsx scripts/smoke-rls.mts"
+    "smoke": "tsx scripts/smoke-rls.mts",
+    "corpus:extract": "tsx scripts/corpus/extract.mts",
+    "questions:generate": "tsx scripts/questions/generate.mts",
+    "questions:stats": "tsx scripts/questions/generate.mts --stats"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",
