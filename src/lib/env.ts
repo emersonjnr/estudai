@@ -15,7 +15,8 @@ export const publicEnv = z
 
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(20),
-  ANTHROPIC_API_KEY: z.string().min(20).optional(),
+  AZURE_FOUNDRY_RESOURCE: z.string().min(1).optional(),
+  AZURE_FOUNDRY_API_KEY: z.string().min(20).optional(),
 });
 
 /** Segredos: só no servidor. Avaliado sob demanda para não quebrar o build do cliente. */
