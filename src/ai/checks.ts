@@ -41,7 +41,13 @@ export function checkQuestion(q: GeneratedQuestion, referencia: string, nAlterna
       issues.push({ code: "alternativa_proibida", blocking: true, detail: alt.slice(0, 80) });
     }
   }
-  if (!q.trecho_da_fonte.trim() || !norm(referencia).includes(norm(q.trecho_da_fonte))) {
+  // O trecho pode vir cortado com reticências: cada pedaço precisa estar LITERALMENTE na fonte.
+  const ref = norm(referencia);
+  const pieces = q.trecho_da_fonte
+    .split(/\s*(?:\[\.\.\.\]|\.\.\.|…)\s*/)
+    .map((p) => norm(p).replace(/^[\s,;:.]+|[\s,;:.]+$/g, ""))
+    .filter((p) => p.length >= 12);
+  if (!pieces.length || !pieces.every((p) => ref.includes(p))) {
     issues.push({ code: "sem_base_na_fonte", blocking: true, detail: "trecho_da_fonte não aparece na referência." });
   }
   const avgDistr = q.distratores.reduce((s, d) => s + d.length, 0) / Math.max(q.distratores.length, 1);

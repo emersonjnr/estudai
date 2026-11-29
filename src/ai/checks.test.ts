@@ -19,6 +19,10 @@ describe("checagens automáticas das questões geradas", () => {
   it("bloqueia gabarito sem base na fonte", () => {
     expect(codes({ ...ok, trecho_da_fonte: "a educação é dever exclusivo do município" })).toContain("sem_base_na_fonte");
   });
+  it("trecho cortado com reticências: cada pedaço precisa estar na fonte", () => {
+    expect(codes({ ...ok, trecho_da_fonte: "A educação, direito de todos ... será promovida e incentivada" })).not.toContain("sem_base_na_fonte");
+    expect(codes({ ...ok, trecho_da_fonte: "A educação, direito de todos ... será garantida pelo município" })).toContain("sem_base_na_fonte");
+  });
   it("acha o trecho mesmo com acento/aspas/espaços diferentes", () => {
     expect(codes({ ...ok, trecho_da_fonte: '"direito de todos  e dever do ESTADO e da familia"' })).not.toContain("sem_base_na_fonte");
   });

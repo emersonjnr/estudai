@@ -3,7 +3,7 @@
 Ordem = prioridade combinada com o dono do produto. Atualize ao concluir.
 
 ## Radar de editais — outras bancas
-Hoje o radar automático lê só o **IBAM** (`src/radar/ibam.ts`). Cada banca precisa de um leitor próprio, com testes, no mesmo formato (lista → página do concurso → documentos).
+Hoje o radar lê o **IBAM** (`src/radar/ibam.ts`: cargos e documentos) e o **PCI Concursos** (`src/radar/pci.ts`: detecção de todas as bancas em SP, só a lista). Cada banca precisa de um leitor próprio, com testes, no mesmo formato (lista → página do concurso → documentos).
 1. **FGV** — SEDUC-SP 01/2026 (5 mil vagas, inscrições até 15/02/2027).
 2. **VUNESP** — muitos concursos de professor no estado.
 3. **Instituto Nosso Rumo** — Itanhaém.

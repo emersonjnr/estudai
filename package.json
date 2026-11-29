@@ -21,7 +21,8 @@
     "smoke:billing": "tsx scripts/billing-smoke.mts",
     "smoke:mock": "tsx scripts/smoke-mock.mts",
     "radar": "tsx scripts/radar-run.mts",
-    "smoke:radar": "tsx scripts/smoke-radar.mts"
+    "smoke:radar": "tsx scripts/smoke-radar.mts",
+    "questions:mutirao": "tsx scripts/questions/mutirao.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

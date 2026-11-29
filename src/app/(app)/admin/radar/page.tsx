@@ -16,11 +16,12 @@ const br = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().
 async function Radar() {
   const { db } = await requireAdmin();
   const [{ data: sources }, { data: items }, { data: exams }, { data: docs }] = await Promise.all([
-    db.from("radar_sources").select("slug, name, last_run_at, last_error"),
+    db.from("radar_sources").select("id, slug, name, last_run_at, last_error"),
     db.from("radar_items").select("*").order("first_seen_at", { ascending: false }).limit(200),
     db.from("exams").select("id, title").order("title"),
     db.from("exam_documents").select("radar_item_id, label, kind, url, first_seen_at").order("first_seen_at", { ascending: false }),
   ]);
+  const sourceName = new Map((sources ?? []).map((s) => [s.id, s.name]));
   const docsBy = new Map<string, typeof docs>();
   (docs ?? []).forEach((d) => docsBy.set(d.radar_item_id, [...(docsBy.get(d.radar_item_id) ?? []), d]));
 
@@ -46,7 +47,10 @@ async function Radar() {
             {s.last_error && <span className="block text-bad">⚠️ {s.last_error}</span>}
           </p>
         ))}
-        <p className="text-muted">Roda sozinho todo dia às 6h. Documento novo de concurso do catálogo avisa os alunos automaticamente.</p>
+        <p className="text-muted">
+          Roda sozinho todo dia às 6h. IBAM: concursos, cargos e documentos oficiais. PCI: detecta concursos de todas as bancas em SP
+          (só a lista e o link). Documento novo de concurso do catálogo avisa os alunos automaticamente.
+        </p>
         <RunButton />
       </section>
 
@@ -61,6 +65,7 @@ async function Radar() {
                 <a href={i.url} target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline">
                   {i.title} ↗
                 </a>
+                <span className="text-xs font-semibold text-muted">Fonte: {sourceName.get(i.source_id) ?? "?"}</span>
                 <span className="text-muted">
                   {i.situation ?? "situação ?"} · inscrições {br(i.registration_start)} a {br(i.registration_end)} · {i.vacancies ?? "?"} vagas
                   {i.changed_at ? ` · mudou em ${br(i.changed_at)}` : ""}

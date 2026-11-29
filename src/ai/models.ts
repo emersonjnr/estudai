@@ -41,9 +41,13 @@ const luna = (maxOutputTokens: number): ModelChoice => ({
   maxOutputTokens,
 });
 
+/**
+ * Decisão do dono do produto (29/11/2026): o Sonnet NÃO gera questões; no máximo CONFERE (revisar_questoes).
+ * Geração fica com modelo barato (Luna em produção; Groq grátis em dev).
+ */
 export const TASK_MODEL = {
   // Qualidade crítica
-  gerar_questoes: sonnet("high", 16000),
+  gerar_questoes: luna(16000),
   revisar_questoes: sonnet("high", 8000),
   extrair_prova_pdf: sonnet("medium", 32000),
   corrigir_redacao: sonnet("high", 8000),

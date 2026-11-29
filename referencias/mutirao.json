@@ -1,0 +1,28 @@
+{
+  "$comment": "Mutirão de questões: referência → assunto (slug em topics) → estilos. Banca IBAM (professor, Baixada). Rodar: npm run questions:mutirao",
+  "banca": "ibam",
+  "lotes": [
+    { "ref": "referencias/leis/cf-205-214-educacao.txt", "topico": "constituicao-federal-arts-5-37-e-205-a-214", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "direta"] },
+    { "ref": "referencias/leis/ldb-1-6-principios.txt", "topico": "ldb-9-394-96", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "situacao_sala"] },
+    { "ref": "referencias/leis/ldb-21-25-educacao-basica.txt", "topico": "ldb-9-394-96", "estilos": ["lacuna_lei", "incorreta", "direta"] },
+    { "ref": "referencias/leis/ldb-26-28-curriculo.txt", "topico": "diversidade-leis-10-639-03-11-645-08-e-13-185-15-bullying", "estilos": ["lacuna_lei", "incorreta", "proposicoes"] },
+    { "ref": "referencias/leis/ldb-29-31-educacao-infantil.txt", "topico": "infancia-cuidar-e-educar-transicao-ei-ef-e-eja-adjunto-i", "estilos": ["lacuna_lei", "situacao_sala", "incorreta"] },
+    { "ref": "referencias/leis/ldb-32-34-ensino-fundamental.txt", "topico": "ldb-9-394-96", "estilos": ["lacuna_lei", "direta", "incorreta"] },
+    { "ref": "referencias/leis/ldb-58-60-educacao-especial.txt", "topico": "ldb-9-394-96", "estilos": ["lacuna_lei", "situacao_sala", "incorreta"] },
+    { "ref": "referencias/leis/ldb-61-67-profissionais.txt", "topico": "ldb-9-394-96", "estilos": ["lacuna_lei", "incorreta", "direta"] },
+    { "ref": "referencias/leis/eca-direitos-educacao.txt", "topico": "eca-8-069-90", "estilos": ["lacuna_lei", "situacao_sala", "incorreta", "proposicoes"] },
+    { "ref": "referencias/leis/lei-12764-tea.txt", "topico": "inclusao-leis-12-764-12-13-146-15-10-436-02-14-191-21-e-dec-", "estilos": ["lacuna_lei", "situacao_sala", "incorreta"] },
+    { "ref": "referencias/leis/lbi-27-30-educacao.txt", "topico": "inclusao-leis-12-764-12-13-146-15-10-436-02-14-191-21-e-dec-", "estilos": ["lacuna_lei", "incorreta", "proposicoes"] },
+    { "ref": "referencias/leis/lei-13185-bullying.txt", "topico": "diversidade-leis-10-639-03-11-645-08-e-13-185-15-bullying", "estilos": ["situacao_sala", "lacuna_lei", "incorreta"] },
+    { "ref": "referencias/autores/ferreiro-teberosky.txt", "topico": "ferreiro-e-teberosky-psicogenese-da-lingua-escrita", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/lerner.txt", "topico": "lerner-ler-e-escrever-na-escola", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/sole.txt", "topico": "sole-estrategias-de-leitura", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/zabala.txt", "topico": "zabala-a-pratica-educativa", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/hoffmann.txt", "topico": "hoffmann-avaliar-para-promover", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/freire.txt", "topico": "freire-pedagogia-da-autonomia", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/weisz.txt", "topico": "weisz-o-dialogo-entre-o-ensino-e-a-aprendizagem", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/kishimoto.txt", "topico": "kishimoto-o-jogo-e-a-educacao-infantil", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/mantoan.txt", "topico": "mantoan-inclusao-escolar", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] },
+    { "ref": "referencias/autores/bncc-educacao-infantil.txt", "topico": "direitos-de-aprendizagem-e-campos-de-experiencia-avaliacao-e", "estilos": ["proposicoes", "incorreta", "situacao_sala", "direta"] }
+  ]
+}

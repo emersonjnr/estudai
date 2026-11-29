@@ -6,7 +6,15 @@ const norm = (s: string) => s.toUpperCase().normalize("NFC");
 /** É da Baixada? Olha o começo do título ("PRAIA GRANDE - CONCURSO…"), evitando "Santos Dumont" etc. */
 export function regionMatch(title: string): boolean {
   const t = norm(title);
-  return BAIXADA.some((city) => t.startsWith(city + " ") || t.startsWith(city + "-") || t.includes(`PREFEITURA MUNICIPAL DE ${city}`) || t.includes(`ESTÂNCIA BALNEÁRIA DE ${city}`));
+  return BAIXADA.some(
+    (city) =>
+      t.startsWith(city + " ") ||
+      t.startsWith(city + "-") ||
+      t.includes(`PREFEITURA MUNICIPAL DE ${city}`) ||
+      t.includes(`ESTÂNCIA BALNEÁRIA DE ${city}`) ||
+      // Formato do PCI: "Câmara de Guarujá - SP abre…", "Prefeitura de Santos - SP …" (o "- SP" evita Santos Dumont - MG)
+      new RegExp(String.raw`\b(DE|DO|DA)\s+${city}\s*-\s*SP\b`).test(t),
+  );
 }
 
 export function teacherMatch(cargos: string[], title = ""): boolean {

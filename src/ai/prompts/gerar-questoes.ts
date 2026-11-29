@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PRECISAO } from "./shared";
 
-export const VERSION = "gerar_questoes@1";
+export const VERSION = "gerar_questoes@2";
 
 export const ESTILOS = ["proposicoes", "incorreta", "situacao_sala", "lacuna_lei", "direta"] as const;
 export type Estilo = (typeof ESTILOS)[number];
@@ -14,7 +14,7 @@ export const schema = z.object({
       correta: z.string().describe("Texto da alternativa correta, SEM letra."),
       distratores: z.array(z.string()).describe("Alternativas erradas, SEM letra, plausíveis e do mesmo tamanho da correta."),
       explicacao: z.string().describe("Por que a correta está certa e onde está a pegadinha de cada distrator."),
-      trecho_da_fonte: z.string().describe("Frase da referência que sustenta o gabarito, copiada literalmente."),
+      trecho_da_fonte: z.string().describe("Frase da referência que sustenta o gabarito, COPIADA LETRA POR LETRA (sem resumir, sem trocar palavras)."),
       confianca: z.enum(["alta", "media", "baixa"]),
     }),
   ),
@@ -51,6 +51,8 @@ ${banca.caracteristicas.map((c) => `- ${c}`).join("\n")}
 Regras:
 - Cada questão tem exatamente ${banca.alternativas} alternativas: 1 correta + ${banca.alternativas - 1} distratores.
 - Use SOMENTE a referência fornecida como fonte. O gabarito precisa estar sustentado por um trecho literal dela (campo trecho_da_fonte).
+- trecho_da_fonte: copie a frase da referência EXATAMENTE como está, letra por letra, sem parafrasear. Pode cortar pedaços com "...", mas cada pedaço tem de ser cópia exata. Uma checagem automática compara e descarta a questão se não bater.
+- Linhas entre colchetes no topo da referência (ex.: [RASCUNHO…], [LEGISLAÇÃO…]) e as linhas "Fonte:"/"Consultado em:" são anotações internas: nunca as use como conteúdo.
 - Nunca use "todas as anteriores", "nenhuma das anteriores" ou alternativas absurdas.
 - Distratores plausíveis: confusões reais que alunos fazem (troca de conceito, de autor, de etapa, de artigo).
 - Em "proposicoes", o enunciado traz I a IV e as alternativas são combinações (ex.: "Apenas I e III."). Exatamente uma combinação é correta.

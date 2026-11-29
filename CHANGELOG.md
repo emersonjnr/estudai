@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: Minha conta (sair, baixar dados, excluir conta com cancelamento da assinatura; link do admin só para admins; migração 0015). Mutirão de questões: referências oficiais de legislação (Câmara, texto atualizado) e rascunhos de autores; 76 questões para revisão (Groq, custo zero). Radar: PCI Concursos como 2ª fonte (migração 0014). Geração de questões em produção sai do Sonnet (só confere).
 - 2026-11-29: radar de editais (IBAM): cron diário, detecção de concursos e mudanças, documentos oficiais, aviso automático aos alunos quando sai documento novo (retificação etc.), tela Admin → Radar (cadastrar, vincular, ignorar), "Documentos oficiais" no Meu Edital. Migração 0013, `npm run radar`, `smoke:radar`.
 - 2026-11-29: acessibilidade: painel (letra A/A+/A++, alto contraste, leitura mais fácil com fonte Atkinson, menos movimento, velocidade da voz) aplicado antes da pintura; "🔊 Ouvir" em cards, explicações e simulado (voz do aparelho, grátis); tempo adicional no simulado (migração 0012); pular para o conteúdo; rótulos para leitor de tela. Vercel pula build quando o site não muda.
 - 2026-11-29: vários concursos (Essencial 1, IA+ até 3, limite no banco), tela Meus concursos (abrir, arquivar, voltar a estudar); catálogo em abas (abertos, prova em breve, previstos, concluídos); carreiras visíveis no onboarding. Migração 0011.
