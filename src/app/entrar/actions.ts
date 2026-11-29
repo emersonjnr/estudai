@@ -1,8 +1,19 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
+import { log } from "@/lib/log";
+
+/** Origem real da requisição (produção, preview ou local), para o link do e-mail voltar ao mesmo site. */
+async function requestOrigin(): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) return publicEnv.NEXT_PUBLIC_SITE_URL;
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
+}
 
 export type LoginState = { ok: boolean; message: string } | null;
 
@@ -15,9 +26,10 @@ export async function sendMagicLink(_prev: LoginState, formData: FormData): Prom
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data.email,
-    options: { emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/confirm` },
+    options: { emailRedirectTo: `${await requestOrigin()}/auth/confirm` },
   });
   if (error) {
+    log.warn("auth.magic_link_failed", { status: error.status ?? null, code: error.code ?? null });
     return {
       ok: false,
       message: error.status === 429

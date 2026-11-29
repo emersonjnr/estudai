@@ -1,0 +1,72 @@
+import { z } from "zod";
+import { PRECISAO } from "./shared";
+
+export const VERSION = "gerar_questoes@1";
+
+export const ESTILOS = ["proposicoes", "incorreta", "situacao_sala", "lacuna_lei", "direta"] as const;
+export type Estilo = (typeof ESTILOS)[number];
+
+export const schema = z.object({
+  questoes: z.array(
+    z.object({
+      estilo: z.enum(ESTILOS),
+      enunciado: z.string(),
+      correta: z.string().describe("Texto da alternativa correta, SEM letra."),
+      distratores: z.array(z.string()).describe("Alternativas erradas, SEM letra, plausíveis e do mesmo tamanho da correta."),
+      explicacao: z.string().describe("Por que a correta está certa e onde está a pegadinha de cada distrator."),
+      trecho_da_fonte: z.string().describe("Frase da referência que sustenta o gabarito, copiada literalmente."),
+      confianca: z.enum(["alta", "media", "baixa"]),
+    }),
+  ),
+  avisos: z.array(z.string()).describe("Dúvidas sobre a referência ou partes que não deu para cobrir com segurança."),
+});
+export type Output = z.infer<typeof schema>;
+
+export interface PerfilBanca {
+  nome: string;
+  alternativas: number;
+  caracteristicas: string[];
+}
+
+export const IBAM: PerfilBanca = {
+  nome: "IBAM",
+  alternativas: 4,
+  caracteristicas: [
+    "enunciados longos que citam autor e ano da obra",
+    "proposições I a IV com alternativas do tipo 'apenas I e III' ou 'quantas estão corretas'",
+    "comandos 'assinale a INCORRETA' / 'EXCETO' em caixa alta",
+    "situações de sala de aula com uma professora fictícia",
+    "lacunas em trechos de lei",
+    "alternativas longas e parecidas entre si",
+  ],
+};
+
+export function buildSystem(banca: PerfilBanca): string {
+  return `Você elabora questões INÉDITAS para concursos de professor, imitando o estilo da banca ${banca.nome}.
+${PRECISAO}
+
+Estilo da banca ${banca.nome}:
+${banca.caracteristicas.map((c) => `- ${c}`).join("\n")}
+
+Regras:
+- Cada questão tem exatamente ${banca.alternativas} alternativas: 1 correta + ${banca.alternativas - 1} distratores.
+- Use SOMENTE a referência fornecida como fonte. O gabarito precisa estar sustentado por um trecho literal dela (campo trecho_da_fonte).
+- Nunca use "todas as anteriores", "nenhuma das anteriores" ou alternativas absurdas.
+- Distratores plausíveis: confusões reais que alunos fazem (troca de conceito, de autor, de etapa, de artigo).
+- Em "proposicoes", o enunciado traz I a IV e as alternativas são combinações (ex.: "Apenas I e III."). Exatamente uma combinação é correta.
+- Em "incorreta", o comando pede a alternativa INCORRETA; o campo "correta" é a alternativa INCORRETA (a que responde ao comando).
+- Não escreva letras (A, B…) nas alternativas: a posição é sorteada depois.
+- Não reproduza trechos longos de livros; trabalhe com as ideias-chave.
+- Se a referência não permitir uma questão segura, não invente: explique em "avisos" e marque confianca "baixa".`;
+}
+
+export function buildInput(p: { topico: string; referencia: string; estilos: Estilo[] }): string {
+  return `Tópico: ${p.topico}
+
+Referência (única fonte permitida):
+<referencia>
+${p.referencia}
+</referencia>
+
+Gere ${p.estilos.length} questão(ões), uma de cada estilo, nesta ordem: ${p.estilos.join(", ")}.`;
+}
