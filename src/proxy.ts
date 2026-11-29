@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const PUBLIC_PATHS = ["/entrar", "/auth", "/privacidade", "/acessibilidade", "/api/webhooks"];
+const PUBLIC_PATHS = ["/entrar", "/auth", "/privacidade", "/acessibilidade", "/api/webhooks", "/api/cron"];
 
 /**
  * Renova a sessão do Supabase a cada navegação e faz a checagem otimista de login.

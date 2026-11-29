@@ -103,6 +103,14 @@ export async function saveExtraTime(minutes: number): Promise<ActionResult> {
   return { ok: true, message: v.data ? "Tempo adicional salvo. Vale nos próximos simulados." : "Sem tempo adicional." };
 }
 
+export async function markNotificationRead(id: string): Promise<ActionResult> {
+  if (!uuid.safeParse(id).success) return FAIL;
+  const { supabase } = await requireUser();
+  await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("id", id);
+  revalidatePath("/");
+  return { ok: true };
+}
+
 // ---------------- Partes ----------------
 export async function addPart(examId: string, name: string): Promise<ActionResult> {
   const v = z.object({ examId: uuid, name: text(120) }).safeParse({ examId, name });

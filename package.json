@@ -19,7 +19,9 @@
     "questions:generate": "tsx scripts/questions/generate.mts",
     "questions:stats": "tsx scripts/questions/generate.mts --stats",
     "smoke:billing": "tsx scripts/billing-smoke.mts",
-    "smoke:mock": "tsx scripts/smoke-mock.mts"
+    "smoke:mock": "tsx scripts/smoke-mock.mts",
+    "radar": "tsx scripts/radar-run.mts",
+    "smoke:radar": "tsx scripts/smoke-radar.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getEdital } from "@/lib/data/queries";
 import { daysBetween, streak, todayISO } from "@/domain/study";
 import { SessionCard } from "./session-card";
+import { NotificationsCard } from "./notifications-card";
 
 export default function InicioPage() {
   return (
@@ -61,6 +62,10 @@ async function Inicio() {
           {date}. {profile?.hours_per_day ? `Seu plano: ${String(profile.hours_per_day).replace(".", ",")}h por dia.` : ""}
         </p>
       </header>
+
+      <Suspense fallback={null}>
+        <NotificationsCard />
+      </Suspense>
 
       <section aria-label="Resumo" className="grid grid-cols-2 gap-3">
         <div className="paper-card flex flex-col gap-1">

@@ -46,6 +46,9 @@ async function Admin() {
         <Link href="/admin/questoes" className="btn-primary text-center">
           Revisar questões ({toReview ?? 0})
         </Link>
+        <Link href="/admin/radar" className="btn text-center">
+          🔎 Radar de editais
+        </Link>
         <Link href="/admin/acessos" className="btn text-center">
           Liberar acesso (cortesia)
         </Link>
