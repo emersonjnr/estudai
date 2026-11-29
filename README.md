@@ -27,7 +27,7 @@ No painel: **Authentication → URL Configuration**. Coloque a URL do site e adi
 | `npm test` | Regras críticas (FSRS, nota com pesos, 15 questões/dia, posição da resposta) |
 | `npm run typecheck` / `npm run lint` | Tipos e lint |
 | `npm run corpus:download -- --dry` | Lista as provas públicas que serão baixadas |
-| `npm run smoke` / `npm run smoke:billing` | Testes de ponta a ponta no Supabase real (fluxo de estudo / assinatura) |
+| `npm run smoke` / `smoke:billing` / `smoke:mock` | Testes de ponta a ponta no Supabase real (estudo / assinatura / simulado, cortesia e cota) |
 | `npm run corpus:download` | Baixa as provas para o bucket privado `corpus` (precisa de `SUPABASE_SECRET_KEY`) |
 
 ## Estrutura

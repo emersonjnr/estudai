@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { gradeCard } from "@/lib/data/actions";
 import { useToast } from "@/components/toast";
+import { AiHelp } from "./ai-help";
 
 export interface TrainCard {
   id: string;
@@ -113,6 +114,7 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
                   {picked === card.correctIndex ? "Isso! Acertou. 💪" : `Quase lá: a certa é a ${LETTERS[card.correctIndex ?? 0]}.`}
                   {card.explanation && <span className="mt-1 block font-normal">{card.explanation}</span>}
                 </p>
+                <AiHelp key={card.id + pos} cardId={card.id} canCheck={false} />
                 <button className="btn-primary" disabled={pending} onClick={() => grade(picked === card.correctIndex ? "acertei" : "errei")}>
                   Próximo
                 </button>
@@ -143,6 +145,7 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
                     <p className="whitespace-pre-wrap">{card.answer}</p>
                   </div>
                 </div>
+                <AiHelp key={card.id + pos} cardId={card.id} typed={typed} canCheck />
                 <p className="text-center font-semibold">Como foi?</p>
                 <div className="grid grid-cols-3 gap-2">
                   <button className="btn border-[var(--bad)] text-bad" disabled={pending} onClick={() => grade("errei")}>

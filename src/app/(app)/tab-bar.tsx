@@ -7,6 +7,7 @@ const TABS = [
   { href: "/", label: "Início", icon: "🏠" },
   { href: "/edital", label: "Meu Edital", icon: "📒" },
   { href: "/treinar", label: "Treinar", icon: "🃏" },
+  { href: "/simulado", label: "Simulado", icon: "📝" },
 ] as const;
 
 export function TabBar() {
@@ -17,7 +18,7 @@ export function TabBar() {
 export function TabBarView({ path }: { path: string | null }) {
   return (
     <nav aria-label="Abas" className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-[var(--rule)] bg-card">
-      <ul className="mx-auto grid max-w-xl grid-cols-3">
+      <ul className="mx-auto grid max-w-xl grid-cols-4">
         {TABS.map((t) => {
           const active = path != null && (t.href === "/" ? path === "/" : path.startsWith(t.href));
           return (

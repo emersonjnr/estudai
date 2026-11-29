@@ -7,6 +7,7 @@ import { levelFromStability } from "@/domain/srs";
 import { TopicControls } from "./topic-controls";
 import { NotesEditor } from "./notes-editor";
 import { CardsPanel } from "./cards-panel";
+import { NotesToCards } from "./notes-to-cards";
 
 export default function TopicPage({ params }: PageProps<"/edital/[id]">) {
   return (
@@ -61,6 +62,7 @@ async function Topic({ params }: { params: Promise<{ id: string }> }) {
           Escreva com suas palavras só o que caiu nas questões. Modelo para cada erro: <b>Tema · Regra certa · Minha pegadinha · Macete</b>.
         </p>
         <NotesEditor topicId={topic.id} initialHtml={notes} />
+        <NotesToCards topicId={topic.id} />
       </section>
 
       <CardsPanel topicId={topic.id} cards={cardsView} />
