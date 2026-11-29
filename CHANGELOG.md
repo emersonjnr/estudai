@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: catálogo mostra concursos por situação (inscrições abertas → previstos → já realizados); Praia Grande 003/2026 (IBAM, inscrições até 10/12/2026) com estrutura provisória pelo modelo de Santos. Teste de ponta a ponta `npm run smoke` (permissões + RLS + fluxo do app).
 - 2026-11-29: Fase 1 — onboarding em 3 passos; Meu Edital (catálogo Santos 79/2026 com 57 assuntos ou edital manual; partes e assuntos editáveis; status, prioridade, carimbos 24h/7d/30d, % de acerto e alerta de ponto fraco); caderno com salvamento automático e "Virar card"; cards de pergunta/resposta e múltipla escolha; Treinar com FSRS (Errei/Quase/Acertei, errado volta no fim); Início com indicadores, contagem regressiva, Método Reverso com cronômetros e progresso por parte. Migração 0004.
 - 2026-11-29: login por código de 6 dígitos (além do link) — funciona no celular mesmo quando o link abre em outro navegador. Guia em docs/operacao/login-email.md.
 - 2026-11-29: modo dev da IA no Groq (grátis); modelos pagos só com AI_MODE=prod ou AI_ALLOW_PAID=1; checagem de alternativas com numeração romana.
@@ -16,6 +17,7 @@
 - 2026-11-29: documento de arquitetura, ADRs 001–004 e levantamento das fontes de provas.
 
 ### Alterado
+- Migração 0005: permissões explícitas da API (projetos novos do Supabase não liberam tabelas criadas por SQL), corrigindo "Não consegui salvar" e catálogo vazio.
 - Link mágico usa a origem real da requisição (produção, preview ou local), não uma variável fixa.
 - CI: actions/checkout e setup-node v5 (Node 20 descontinuado no GitHub).
 - ADR 001: Drizzle descartado (ignora a RLS); acesso via supabase-js + SQL versionado.

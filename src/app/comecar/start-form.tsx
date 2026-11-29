@@ -7,12 +7,27 @@ export interface CatalogExam {
   id: string;
   title: string;
   examDate: string | null;
+  situation: string;
+  registrationEnd: string | null;
+  vacancies: number | null;
+  salaryCents: number | null;
+  provisional: boolean;
+  note: string | null;
   board: string | null;
 }
 
+const SITUATION: Record<string, { label: string; cls: string; group: string }> = {
+  inscricoes_abertas: { label: "Inscrições abertas", cls: "bg-[color-mix(in_srgb,var(--good)_20%,transparent)] text-good", group: "Inscrições abertas" },
+  previsto: { label: "Previsto", cls: "bg-marker text-black", group: "Previstos" },
+  inscricoes_encerradas: { label: "Inscrições encerradas", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
+  prova_realizada: { label: "Prova realizada", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
+  homologado: { label: "Homologado", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
+};
+const money = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
 const br = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "data a definir");
 
-export function StartForm({ exams }: { exams: CatalogExam[] }) {
+export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadError?: boolean }) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(startExam, null);
   const [mode, setMode] = useState<"catalogo" | "manual">(exams.length ? "catalogo" : "manual");
   const [examId, setExamId] = useState(exams[0]?.id ?? "");
@@ -29,8 +44,13 @@ export function StartForm({ exams }: { exams: CatalogExam[] }) {
 
       <fieldset className="paper-card flex flex-col gap-3">
         <legend className="text-lg font-bold">② Seu concurso</legend>
-        {exams.map((e) => (
-          <label key={e.id} className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
+        {loadError && <p className="note-err">Não consegui carregar a lista de concursos agora. Você pode montar o seu edital à mão.</p>}
+        {exams.map((e, i) => (
+          <div key={e.id} className="flex flex-col gap-2">
+          {(i === 0 || SITUATION[exams[i - 1].situation]?.group !== SITUATION[e.situation]?.group) && (
+            <h3 className="pt-1 text-sm font-bold uppercase tracking-wide text-muted">{SITUATION[e.situation]?.group ?? "Outros"}</h3>
+          )}
+          <label className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
             <input
               type="radio"
               name="pick"
@@ -41,13 +61,31 @@ export function StartForm({ exams }: { exams: CatalogExam[] }) {
                 setExamId(e.id);
               }}
             />
-            <span>
-              <b>{e.title}</b>
-              <span className="block text-sm text-muted">
-                {e.board ? `Banca ${e.board} · ` : ""}prova em {br(e.examDate)} · edital pronto, com assuntos e prioridades
+            <span className="flex flex-col gap-1">
+              <span className="flex flex-wrap items-center gap-2">
+                <b>{e.title}</b>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${SITUATION[e.situation]?.cls ?? ""}`}>{SITUATION[e.situation]?.label ?? e.situation}</span>
               </span>
+              <span className="text-sm text-muted">
+                {[
+                  e.board && `Banca ${e.board}`,
+                  e.situation === "inscricoes_abertas" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
+                  `prova: ${br(e.examDate)}`,
+                  e.vacancies && `${e.vacancies} vagas`,
+                  e.salaryCents && `salário ${money(e.salaryCents)}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+              {e.provisional ? (
+                <span className="text-xs font-semibold text-bad">⚠️ Assuntos provisórios (modelo IBAM de Santos). Confira no edital oficial.</span>
+              ) : (
+                <span className="text-xs text-muted">Edital pronto, com assuntos e prioridades.</span>
+              )}
+              {e.note && <span className="text-xs text-muted">{e.note}</span>}
             </span>
           </label>
+          </div>
         ))}
         <label className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
           <input type="radio" name="pick" className="mt-1 size-5" checked={mode === "manual"} onChange={() => setMode("manual")} />
