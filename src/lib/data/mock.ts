@@ -24,7 +24,7 @@ export async function startMock(userClient: SupabaseClient, userId: string): Pro
     .from("user_exams")
     .select("id, title, exam_date, exam_id, exams(board_id, duration_minutes, min_score_pct)")
     .eq("user_id", userId)
-    .eq("active", true)
+    .eq("is_current", true)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();

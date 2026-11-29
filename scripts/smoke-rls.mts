@@ -76,6 +76,22 @@ async function run(a: { id: string; client: SupabaseClient }, b: { id: string; c
   const manual = await db.rpc("create_manual_user_exam", { p_title: "Edital manual do teste", p_exam_date: null });
   check("onboarding: edital manual", !manual.error, manual.error?.message);
 
+  // Vários concursos
+  const activeCount = async () => (await db.from("user_exams").select("id", { count: "exact", head: true }).eq("active", true)).count;
+  check("substituir: só 1 concurso na lista", (await activeCount()) === 1);
+  const addExam = await db.rpc("create_user_exam_from_catalog", { p_exam_id: pg?.id ?? cat.data?.[0]?.id, p_exam_date: null, p_keep_others: true });
+  check("período grátis: estudar 2 concursos ao mesmo tempo", !addExam.error && (await activeCount()) === 2, addExam.error?.message);
+  const { data: list } = await db.from("user_exams").select("id, is_current").eq("active", true).order("created_at");
+  const sw = await db.rpc("switch_user_exam", { p_id: list![0].id });
+  const { data: cur } = await db.from("user_exams").select("id").eq("is_current", true);
+  check("trocar o concurso aberto", !sw.error && cur?.length === 1 && cur[0].id === list![0].id, sw.error?.message);
+  const arch = await db.rpc("archive_user_exam", { p_id: list![0].id });
+  const { data: cur2 } = await db.from("user_exams").select("id").eq("is_current", true);
+  check("arquivar o aberto abre o outro", !arch.error && (await activeCount()) === 1 && cur2?.[0]?.id === list![1].id, arch.error?.message);
+  await admin.from("subscriptions").insert({ user_id: a.id, plan: "essencial", status: "ATIVA", provider: "CORTESIA", value_cents: 0, paid_until: "2099-12-31" });
+  const over = await db.rpc("create_manual_user_exam", { p_title: "Excedente", p_exam_date: null, p_keep_others: true });
+  check("Essencial: o banco barra o 2º concurso (limite do plano)", !!over.error?.message.includes("limite_editais"), over.error?.message ?? "deixou!");
+
   // Isolamento: B não vê nada de A
   const leaks = await Promise.all(
     ["user_exams", "user_parts", "user_topics", "notes", "cards", "card_reviews", "study_sessions"].map(async (t) => {

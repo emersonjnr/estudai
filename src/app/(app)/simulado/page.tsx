@@ -19,7 +19,7 @@ async function Simulados() {
   const [access, { data: mocks }, { data: ue }] = await Promise.all([
     getAccess(supabase, userId),
     supabase.from("mock_exams").select("id, title, status, started_at, result, shortfall").order("created_at", { ascending: false }).limit(20),
-    supabase.from("user_exams").select("exam_date").eq("active", true).limit(1).maybeSingle(),
+    supabase.from("user_exams").select("exam_date").eq("is_current", true).limit(1).maybeSingle(),
   ]);
   const days = ue?.exam_date ? daysBetween(todayISO(), ue.exam_date) : null;
   const rule = canStartMock(access.level, days != null && days >= 0 ? days : null, mocks?.length ?? 0);

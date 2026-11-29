@@ -23,7 +23,12 @@ async function Edital() {
     <>
       <header>
         <h1 className="font-hand text-4xl text-ink">Meu Edital</h1>
-        <p className="font-semibold">{exam.title}</p>
+        <p className="font-semibold">
+          {exam.title}{" "}
+          <Link href="/concursos" className="text-sm font-normal text-ink underline">
+            trocar
+          </Link>
+        </p>
         <p className="text-sm text-muted">Toque num assunto para abrir o caderno e os cards.</p>
       </header>
 
@@ -85,8 +90,8 @@ async function Edital() {
 
       <AddPartForm examId={exam.id} />
       <p className="text-center text-sm">
-        <Link href="/comecar" className="text-ink underline">
-          Trocar de concurso
+        <Link href="/concursos" className="text-ink underline">
+          Meus concursos (trocar ou adicionar)
         </Link>
       </p>
     </>
