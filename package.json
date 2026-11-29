@@ -17,7 +17,8 @@
     "smoke": "tsx scripts/smoke-rls.mts",
     "corpus:extract": "tsx scripts/corpus/extract.mts",
     "questions:generate": "tsx scripts/questions/generate.mts",
-    "questions:stats": "tsx scripts/questions/generate.mts --stats"
+    "questions:stats": "tsx scripts/questions/generate.mts --stats",
+    "smoke:billing": "tsx scripts/billing-smoke.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

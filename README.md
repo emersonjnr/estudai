@@ -27,6 +27,7 @@ No painel: **Authentication → URL Configuration**. Coloque a URL do site e adi
 | `npm test` | Regras críticas (FSRS, nota com pesos, 15 questões/dia, posição da resposta) |
 | `npm run typecheck` / `npm run lint` | Tipos e lint |
 | `npm run corpus:download -- --dry` | Lista as provas públicas que serão baixadas |
+| `npm run smoke` / `npm run smoke:billing` | Testes de ponta a ponta no Supabase real (fluxo de estudo / assinatura) |
 | `npm run corpus:download` | Baixa as provas para o bucket privado `corpus` (precisa de `SUPABASE_SECRET_KEY`) |
 
 ## Estrutura
@@ -37,3 +38,5 @@ src/lib/supabase/ clientes (usuário = RLS; admin = só jobs)
 supabase/         migrações SQL + RLS
 scripts/corpus/   pipeline da base regional de provas
 ```
+
+Pagamentos: [docs/operacao/pagamentos-asaas.md](docs/operacao/pagamentos-asaas.md) · Login por e-mail: [docs/operacao/login-email.md](docs/operacao/login-email.md)

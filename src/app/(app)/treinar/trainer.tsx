@@ -51,7 +51,7 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
     start(async () => {
       const r = await gradeCard(card.id, g, card.type === "flash" ? typed : undefined);
       if (!r.ok) {
-        toast("Não consegui salvar este card. Seguimos e você tenta de novo depois.");
+        toast("message" in r && r.message ? r.message : "Não consegui salvar este card. Seguimos e você tenta de novo depois.");
       }
       setTally((t) => ({ ...t, [g]: t[g] + 1 }));
       if (g === "errei" && !repeated.has(card.id)) {
