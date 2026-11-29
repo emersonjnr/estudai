@@ -93,6 +93,16 @@ export async function archiveExam(userExamId: string): Promise<ActionResult> {
   return { ok: true, message: "Concurso arquivado. Tudo continua salvo." };
 }
 
+/** Tempo adicional no simulado (acessibilidade). Não passa pela trava de plano: é um direito, não um recurso pago. */
+export async function saveExtraTime(minutes: number): Promise<ActionResult> {
+  const v = z.number().int().min(0).max(180).safeParse(minutes);
+  if (!v.success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("profiles").update({ extra_time_minutes: v.data }).eq("user_id", userId);
+  if (error) return fail("a11y.extra_time_failed", userId, error);
+  return { ok: true, message: v.data ? "Tempo adicional salvo. Vale nos próximos simulados." : "Sem tempo adicional." };
+}
+
 // ---------------- Partes ----------------
 export async function addPart(examId: string, name: string): Promise<ActionResult> {
   const v = z.object({ examId: uuid, name: text(120) }).safeParse({ examId, name });

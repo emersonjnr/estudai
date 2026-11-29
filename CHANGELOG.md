@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: acessibilidade: painel (letra A/A+/A++, alto contraste, leitura mais fácil com fonte Atkinson, menos movimento, velocidade da voz) aplicado antes da pintura; "🔊 Ouvir" em cards, explicações e simulado (voz do aparelho, grátis); tempo adicional no simulado (migração 0012); pular para o conteúdo; rótulos para leitor de tela. Vercel pula build quando o site não muda.
 - 2026-11-29: vários concursos (Essencial 1, IA+ até 3, limite no banco), tela Meus concursos (abrir, arquivar, voltar a estudar); catálogo em abas (abertos, prova em breve, previstos, concluídos); carreiras visíveis no onboarding. Migração 0011.
 - 2026-11-29: simulado no formato do edital (nota com pesos, gabarito comentado, pontos fracos; gabarito protegido até a entrega); cotas mensais de IA por plano; IA no app: Conferir minha resposta, Me explica (treino) e Caderno → cards com pré-visualização (IA+); área admin (painel, revisão de questões, acesso cortesia). ADR 008, migração 0010, `smoke:mock`.
 - 2026-11-29: assinatura via Asaas (ADR 007): 30 dias grátis, Essencial R$ 29,99 e Essencial + IA+ R$ 39,98; Pix/boleto/cartão; webhook idempotente + polling; modo leitura sem plano; tela Minha assinatura; aviso de fim do período grátis; baixar meus dados (LGPD). Migrações 0008/0009. Testes `smoke:billing` e regras de acesso.

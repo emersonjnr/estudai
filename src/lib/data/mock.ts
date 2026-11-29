@@ -72,9 +72,12 @@ export async function startMock(userClient: SupabaseClient, userId: string): Pro
   }
 
   const full = specs.reduce((s, p) => s + p.questions, 0);
-  const duration = exam?.duration_minutes
-    ? Math.max(15, Math.round((exam.duration_minutes * picked.length) / full))
-    : Math.max(15, picked.length * 3);
+  const share = picked.length / full; // simulado menor que a prova real → tempo proporcional
+  const base = exam?.duration_minutes ? Math.round(exam.duration_minutes * share) : picked.length * 3;
+  // Tempo adicional (acessibilidade): proporcional também, como na prova.
+  const { data: prof } = await db.from("profiles").select("extra_time_minutes").eq("user_id", userId).maybeSingle();
+  const extra = Math.round((prof?.extra_time_minutes ?? 0) * share);
+  const duration = Math.max(15, base) + extra;
   const { data: mock, error } = await db
     .from("mock_exams")
     .insert({

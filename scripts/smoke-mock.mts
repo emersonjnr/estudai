@@ -58,8 +58,12 @@ try {
   const leak = await user.from("questions").select("correct_index").limit(1);
   check("aluno NÃO lê o gabarito das questões", !!leak.error, leak.error?.message ?? "leu!");
 
+  const et = await user.from("profiles").update({ extra_time_minutes: 60 }).eq("user_id", uid);
+  check("aluno salva o próprio tempo adicional", !et.error, et.error?.message);
   const mockId = await startMock(user, uid);
   const taking = await loadMock(uid, mockId);
+  // Praia Grande ainda não tem duração cadastrada → 3 min por questão: 8 × 3 = 24 min, + 20% (8 de 40) de 60 min = 36 min.
+  check("tempo adicional proporcional no simulado", taking?.mock.duration_minutes === 36, `${taking?.mock.duration_minutes} min`);
   check("simulado montado com as 8 questões disponíveis", taking?.items.length === 8, `${taking?.items.length} itens, faltaram ${taking?.mock.shortfall}`);
   check("durante a prova não vai gabarito para a tela", taking!.items.every((i) => i.correctIndex === null));
   const { data: rawItems } = await user.from("mock_exam_items").select("correct").eq("mock_exam_id", mockId);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { conferirResposta, meExplica } from "@/lib/data/ai-actions";
+import { SpeakButton } from "@/components/speak-button";
 
 type Check = { veredito: "acertei" | "quase" | "errei"; acertou: string[]; faltou: string[]; comentario: string };
 type Explain = { explicacao: string; exemplo_sala: string; macete: string; inseguro: boolean };
@@ -25,7 +26,7 @@ export function AiHelp({ cardId, typed, canCheck }: { cardId: string; typed?: st
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" aria-live="polite">
       <div className="grid grid-cols-2 gap-2">
         {canCheck && (
           <button className="btn text-sm" disabled={pending || !typed?.trim()} onClick={() => start(async () => handle(await conferirResposta(cardId, typed ?? ""), setCheck))}>
@@ -61,6 +62,7 @@ export function AiHelp({ cardId, typed, canCheck }: { cardId: string; typed?: st
           <p>{explain.explicacao}</p>
           <p className="mt-1">🏫 {explain.exemplo_sala}</p>
           <p className="mt-1 font-semibold">💡 Macete: {explain.macete}</p>
+          <SpeakButton className="mt-2" label="Ouvir explicação" text={`${explain.explicacao} Exemplo: ${explain.exemplo_sala} Macete: ${explain.macete}`} />
           {explain.inseguro && <p className="mt-1 text-xs text-bad">⚠️ A IA não tem total segurança sobre algum ponto: confira no seu material.</p>}
         </div>
       )}

@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { gradeCard } from "@/lib/data/actions";
 import { useToast } from "@/components/toast";
 import { AiHelp } from "./ai-help";
+import { SpeakButton } from "@/components/speak-button";
 
 export interface TrainCard {
   id: string;
@@ -76,13 +77,18 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
           Sair
         </Link>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[var(--rule)]" aria-hidden>
+      <div className="h-2 overflow-hidden rounded-full bg-[var(--rule)]" role="progressbar" aria-label="Progresso da sessão" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={pos}>
         <div className="h-full bg-[var(--ink)] transition-all" style={{ width: `${(pos / queue.length) * 100}%` }} />
       </div>
 
       <article className="paper-card flex flex-col gap-4">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted">{card.topic}</span>
         <h2 className="text-xl font-bold leading-snug">{card.question}</h2>
+        <SpeakButton
+          key={card.id + pos}
+          className="self-start"
+          text={card.type === "mc" && card.options ? `${card.question}. ${card.options.map((o, i) => `Alternativa ${LETTERS[i]}: ${o}`).join(". ")}` : card.question}
+        />
 
         {card.type === "mc" && card.options ? (
           <>
@@ -143,6 +149,7 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
                   <div className="rounded-xl border-2 border-[var(--good)] p-3">
                     <span className="text-xs font-bold uppercase text-good">Resposta certa</span>
                     <p className="whitespace-pre-wrap">{card.answer}</p>
+                    <SpeakButton text={card.answer ?? ""} label="Ouvir resposta" className="mt-2" />
                   </div>
                 </div>
                 <AiHelp key={card.id + pos} cardId={card.id} typed={typed} canCheck />

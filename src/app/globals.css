@@ -113,3 +113,44 @@ body {
 .notebook ul { list-style: disc; padding-left: 1.4rem; }
 .notebook ol { list-style: decimal; padding-left: 1.4rem; }
 .notebook mark, .notebook span[style*="background"] { background: var(--marker); color: #111; }
+
+/* ===================== Acessibilidade ===================== */
+/* Pular para o conteúdo: aparece só no foco do teclado/leitor de tela */
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 50;
+  background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: 0.75rem; font-weight: 700;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* Tamanho da letra: tudo é em rem, então escala junto */
+html[data-fonte="grande"] { font-size: 118.75%; }
+html[data-fonte="maior"] { font-size: 137.5%; }
+
+/* Alto contraste (claro e escuro) */
+html[data-contraste="alto"] {
+  --paper: #ffffff; --card: #ffffff; --rule: #000000; --margin: #000000;
+  --text: #000000; --muted: #1a1a1a; --ink: #0033cc; --marker: #ffe600; --good: #006b2e; --bad: #b00000;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-contraste="alto"] {
+    --paper: #000000; --card: #000000; --rule: #ffffff; --margin: #ffffff;
+    --text: #ffffff; --muted: #f0f0f0; --ink: #9cc2ff; --marker: #ffe600; --good: #5dff9b; --bad: #ff8a8a;
+  }
+}
+html[data-contraste="alto"] body { background-image: none; }
+html[data-contraste="alto"] .paper-card, html[data-contraste="alto"] .field, html[data-contraste="alto"] .btn { border: 2px solid var(--rule); }
+html[data-contraste="alto"] .opacity-50, html[data-contraste="alto"] .opacity-55, html[data-contraste="alto"] .opacity-60 { opacity: 1; }
+html[data-contraste="alto"] .grayscale { filter: none; }
+
+/* Leitura mais fácil (baixa visão / dislexia): fonte Atkinson, mais espaço entre letras, palavras e linhas */
+html[data-leitura="facil"] body, html[data-leitura="facil"] .font-hand {
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+  letter-spacing: 0.03em; word-spacing: 0.12em; line-height: 1.7;
+}
+html[data-leitura="facil"] body { background-image: none; }
+html[data-leitura="facil"] i, html[data-leitura="facil"] em { font-style: normal; text-decoration: underline; }
+
+/* Menos movimento (além do prefers-reduced-motion do sistema) */
+html[data-movimento="reduzido"] *, html[data-movimento="reduzido"] *::before, html[data-movimento="reduzido"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
