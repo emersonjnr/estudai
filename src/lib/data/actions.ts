@@ -14,7 +14,7 @@ import { reviewCard } from "@/domain/srs";
 import { todayISO } from "@/domain/study";
 
 export type ActionResult = { ok: true; message?: string } | { ok: false; message: string };
-const FAIL: ActionResult = { ok: false, message: "Não consegui salvar. Confira a internet e tente de novo." };
+const FAIL: ActionResult = { ok: false, message: "Não consegui salvar agora. Já registramos o problema; tente de novo em instantes." };
 
 const uuid = z.uuid();
 const text = (max: number) => z.string().trim().min(1, "Escreva alguma coisa.").max(max);
