@@ -1,15 +1,11 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { computeAccess, type AccessState, type Feature, type SubscriptionLite } from "@/domain/access";
-import { GRACE_DAYS } from "@/lib/billing/plans";
+import type { AccessState, Feature } from "@/domain/access";
+import { getAccessFor } from "./access-core";
 
 /** Lê o acesso do aluno (RLS: só os dados dele). */
 export async function getAccess(supabase: SupabaseClient, userId: string): Promise<AccessState> {
-  const [{ data: profile }, { data: subs }] = await Promise.all([
-    supabase.from("profiles").select("trial_ends_at").eq("user_id", userId).maybeSingle(),
-    supabase.from("subscriptions").select("plan, status, paid_until").eq("user_id", userId).returns<SubscriptionLite[]>(),
-  ]);
-  return computeAccess(profile?.trial_ends_at ?? null, subs ?? [], new Date(), GRACE_DAYS);
+  return getAccessFor(supabase, userId);
 }
 
 export const PAYWALL_MESSAGE: Record<Feature, string> = {
