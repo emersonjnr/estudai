@@ -16,7 +16,12 @@ export interface CheckIssue {
   detail: string;
 }
 
-const FORBIDDEN = [/todas as (alternativas )?anteriores/i, /nenhuma das (alternativas )?anteriores/i, /^\s*[A-E]\s*[).-]\s/];
+const FORBIDDEN = [
+  /todas as (alternativas )?anteriores/i,
+  /nenhuma das (alternativas )?anteriores/i,
+  /^\s*[A-E]\s*[).-]\s/, // letra no início ("B) ...")
+  /^\s*[IVX]{1,4}\s*[-–).]\s/, // numeração romana solta no início ("III - ...")
+];
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").replace(/[“”"']/g, "").trim();

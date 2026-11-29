@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: modo dev da IA no Groq (grátis); modelos pagos só com AI_MODE=prod ou AI_ALLOW_PAID=1; checagem de alternativas com numeração romana.
 - 2026-11-29: hub de carreiras na tela de entrada (Professores disponível; Bancários/BB em desenvolvimento; outras em breve) — ADR 005, migração 0003.
 - 2026-11-29: camada de IA via Microsoft Foundry (Claude Sonnet 5.5 + GPT-6 Luna) com saída estruturada (zod), logs JSON sem dados do aluno e registro de tokens/custo/latência em ai_usage (migração 0002).
 - 2026-11-29: prompts versionados (conferir resposta, me explica, gerar questões IBAM, extrair prova de PDF), checagens automáticas de questões e script de avaliação `npm run ai:eval`.

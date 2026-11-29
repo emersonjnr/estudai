@@ -8,7 +8,7 @@
  * Regra: tarefa onde erro custa caro (questão publicada, gabarito, correção de redação, leitura de prova) → Sonnet.
  * Tarefa curta, frequente e de baixo risco → Luna. Toda troca deve passar pelo eval (scripts/ai/eval.mts).
  */
-export type Provider = "foundry-anthropic" | "foundry-openai";
+export type Provider = "foundry-anthropic" | "foundry-openai" | "groq";
 export type Effort = "low" | "medium" | "high";
 
 export interface ModelChoice {
@@ -24,6 +24,9 @@ export interface ModelChoice {
 export const PRICES_USD_PER_MTOK: Record<string, { input: number; output: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10 },
   "gpt-6-luna": { input: 0.1, output: 0.5 },
+  // Groq no plano grátis: custo zero (limites de requisições por minuto/dia).
+  "openai/gpt-oss-120b": { input: 0, output: 0 },
+  "openai/gpt-oss-20b": { input: 0, output: 0 },
 };
 
 const sonnet = (effort: Effort, maxOutputTokens: number): ModelChoice => ({
@@ -53,6 +56,48 @@ export const TASK_MODEL = {
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
+
+/**
+ * MODO DEV (padrão): tudo no Groq, grátis, para desenvolver e testar sem custo.
+ * MODO PROD (AI_MODE=prod): modelos pagos do Foundry acima.
+ * Tarefas com PDF não existem no Groq: em dev elas só rodam no Foundry com AI_ALLOW_PAID=1.
+ */
+const groq = (deployment: "openai/gpt-oss-120b" | "openai/gpt-oss-20b", maxOutputTokens: number): ModelChoice => ({
+  provider: "groq",
+  deployment,
+  maxOutputTokens,
+});
+
+export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
+  gerar_questoes: groq("openai/gpt-oss-120b", 16000),
+  revisar_questoes: groq("openai/gpt-oss-120b", 8000),
+  corrigir_redacao: groq("openai/gpt-oss-120b", 8000),
+  conferir_resposta: groq("openai/gpt-oss-20b", 2000),
+  me_explica: groq("openai/gpt-oss-20b", 2000),
+  caderno_para_cards: groq("openai/gpt-oss-20b", 4000),
+  classificar_topico: groq("openai/gpt-oss-20b", 1000),
+};
+
+export type AiMode = "dev" | "prod";
+export function aiMode(): AiMode {
+  return process.env.AI_MODE === "prod" ? "prod" : "dev";
+}
+
+export class PaidModelBlockedError extends Error {
+  constructor(task: string) {
+    super(`A tarefa "${task}" só roda em modelo pago (Foundry). Em dev, rode com AI_ALLOW_PAID=1 se quiser mesmo gastar.`);
+    this.name = "PaidModelBlockedError";
+  }
+}
+
+/** Resolve o modelo da tarefa conforme o modo. Nunca cai em modelo pago sem querer. */
+export function resolveModel(task: AiTask): ModelChoice {
+  if (aiMode() === "prod") return TASK_MODEL[task];
+  const dev = DEV_TASK_MODEL[task];
+  if (dev) return dev;
+  if (process.env.AI_ALLOW_PAID === "1") return TASK_MODEL[task];
+  throw new PaidModelBlockedError(task);
+}
 
 export function estimateCostUsd(deployment: string, inputTokens: number, outputTokens: number): number {
   const p = PRICES_USD_PER_MTOK[deployment];
