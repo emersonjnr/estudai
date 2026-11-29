@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
@@ -15,27 +16,56 @@ async function requestOrigin(): Promise<string> {
   return `${proto}://${host}`;
 }
 
-export type LoginState = { ok: boolean; message: string } | null;
+export type LoginState =
+  | { step: "email"; ok: boolean; message: string }
+  | { step: "code"; email: string; ok: boolean; message: string }
+  | null;
 
-const schema = z.object({ email: z.email("Confira o e-mail: parece que falta alguma coisa.") });
+const emailSchema = z.email("Confira o e-mail: parece que falta alguma coisa.");
 
-export async function sendMagicLink(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  const parsed = schema.safeParse({ email: String(formData.get("email") ?? "").trim().toLowerCase() });
-  if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
+/** Passo 1: envia o e-mail com link E código de 6 dígitos (o código funciona em qualquer navegador). */
+export async function sendLoginEmail(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const parsed = emailSchema.safeParse(String(formData.get("email") ?? "").trim().toLowerCase());
+  if (!parsed.success) return { step: "email", ok: false, message: parsed.error.issues[0].message };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
-    email: parsed.data.email,
+    email: parsed.data,
     options: { emailRedirectTo: `${await requestOrigin()}/auth/confirm` },
   });
   if (error) {
-    log.warn("auth.magic_link_failed", { status: error.status ?? null, code: error.code ?? null });
+    log.warn("auth.send_failed", { status: error.status ?? null, code: error.code ?? null });
     return {
+      step: "email",
       ok: false,
-      message: error.status === 429
-        ? "Muitos pedidos seguidos. Espere um minutinho e tente de novo."
-        : "Não consegui enviar o link agora. Tente de novo daqui a pouco.",
+      message:
+        error.status === 429
+          ? "Muitos pedidos seguidos. Espere alguns minutos e tente de novo."
+          : "Não consegui enviar o e-mail agora. Tente de novo daqui a pouco.",
     };
   }
-  return { ok: true, message: "Pronto! Abra seu e-mail e toque no link para entrar. 💌" };
+  log.info("auth.sent", {});
+  return { step: "code", email: parsed.data, ok: true, message: "Enviamos um e-mail para você! 💌" };
+}
+
+/** Passo 2: confere o código digitado. */
+export async function verifyLoginCode(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const email = emailSchema.safeParse(String(formData.get("email") ?? ""));
+  const token = String(formData.get("code") ?? "").replace(/\D/g, "");
+  if (!email.success) return { step: "email", ok: false, message: "Digite seu e-mail de novo." };
+  if (token.length < 6) return { step: "code", email: email.data, ok: false, message: "O código tem 6 números." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email: email.data, token, type: "email" });
+  if (error) {
+    log.warn("auth.code_failed", { status: error.status ?? null, code: error.code ?? null });
+    return {
+      step: "code",
+      email: email.data,
+      ok: false,
+      message: error.code === "otp_expired" ? "Esse código venceu. Peça um novo." : "Código não confere. Confira os números no e-mail.",
+    };
+  }
+  log.info("auth.code_ok", {});
+  redirect("/");
 }

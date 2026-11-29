@@ -10,12 +10,16 @@ const TABS = [
 ] as const;
 
 export function TabBar() {
-  const path = usePathname();
+  return <TabBarView path={usePathname()} />;
+}
+
+/** Sem hooks: serve de fallback estático enquanto a URL não está disponível. */
+export function TabBarView({ path }: { path: string | null }) {
   return (
     <nav aria-label="Abas" className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-[var(--rule)] bg-card">
       <ul className="mx-auto grid max-w-xl grid-cols-3">
         {TABS.map((t) => {
-          const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
+          const active = path != null && (t.href === "/" ? path === "/" : path.startsWith(t.href));
           return (
             <li key={t.href}>
               <Link

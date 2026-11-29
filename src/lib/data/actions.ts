@@ -1,0 +1,248 @@
+"use server";
+
+/**
+ * Todas as gravações do app. Cliente do usuário (RLS): cada aluno só altera o que é dele.
+ * Entrada sempre validada com zod. Erros vão para o log (sem conteúdo do aluno).
+ */
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { requireUser } from "@/lib/supabase/server";
+import { sanitizeNotes } from "@/lib/sanitize";
+import { log } from "@/lib/log";
+import { reviewCard } from "@/domain/srs";
+import { todayISO } from "@/domain/study";
+
+export type ActionResult = { ok: true; message?: string } | { ok: false; message: string };
+const FAIL: ActionResult = { ok: false, message: "Não consegui salvar. Confira a internet e tente de novo." };
+
+const uuid = z.uuid();
+const text = (max: number) => z.string().trim().min(1, "Escreva alguma coisa.").max(max);
+const optionalDate = z.union([z.literal(""), z.iso.date()]).transform((v) => v || null);
+
+function fail(event: string, userId: string, error: { code?: string; message?: string } | null): ActionResult {
+  log.error(event, { user: userId, code: error?.code ?? null });
+  return FAIL;
+}
+
+// ---------------- Onboarding ----------------
+const startSchema = z.object({
+  mode: z.enum(["catalogo", "manual"]),
+  examId: z.string().optional(),
+  title: z.string().optional(),
+  examDate: optionalDate,
+  hours: z.coerce.number().min(0.5).max(12),
+});
+
+export async function startExam(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const parsed = startSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { ok: false, message: "Confira os campos: falta escolher o concurso ou as horas por dia." };
+  const { supabase, userId } = await requireUser();
+  const p = parsed.data;
+
+  if (p.mode === "catalogo") {
+    if (!uuid.safeParse(p.examId).success) return { ok: false, message: "Escolha um concurso da lista." };
+    const { error } = await supabase.rpc("create_user_exam_from_catalog", { p_exam_id: p.examId, p_exam_date: p.examDate });
+    if (error) return fail("onboarding.catalog_failed", userId, error);
+  } else {
+    const title = text(120).safeParse(p.title);
+    if (!title.success) return { ok: false, message: "Dê um nome para o seu edital (ex.: Professor PEB I – Guarujá)." };
+    const { error } = await supabase.rpc("create_manual_user_exam", { p_title: title.data, p_exam_date: p.examDate });
+    if (error) return fail("onboarding.manual_failed", userId, error);
+  }
+  await supabase.from("profiles").update({ hours_per_day: p.hours }).eq("user_id", userId);
+  log.info("onboarding.done", { user: userId, mode: p.mode });
+  redirect("/edital");
+}
+
+// ---------------- Partes ----------------
+export async function addPart(examId: string, name: string): Promise<ActionResult> {
+  const v = z.object({ examId: uuid, name: text(120) }).safeParse({ examId, name });
+  if (!v.success) return { ok: false, message: "Escreva o nome da parte." };
+  const { supabase, userId } = await requireUser();
+  const { count } = await supabase.from("user_parts").select("id", { count: "exact", head: true }).eq("user_exam_id", examId);
+  const colors = ["blue", "purple", "green", "orange", "teal", "pink"];
+  const { error } = await supabase
+    .from("user_parts")
+    .insert({ user_exam_id: examId, name: v.data.name, sort: (count ?? 0) + 1, color: colors[(count ?? 0) % colors.length] });
+  if (error) return fail("edital.add_part", userId, error);
+  revalidatePath("/edital");
+  return { ok: true };
+}
+
+export async function renamePart(partId: string, name: string): Promise<ActionResult> {
+  const v = z.object({ partId: uuid, name: text(120) }).safeParse({ partId, name });
+  if (!v.success) return { ok: false, message: "Escreva o nome da parte." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_parts").update({ name: v.data.name }).eq("id", partId);
+  if (error) return fail("edital.rename_part", userId, error);
+  revalidatePath("/edital");
+  return { ok: true };
+}
+
+export async function deletePart(partId: string): Promise<ActionResult> {
+  if (!uuid.safeParse(partId).success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_parts").delete().eq("id", partId);
+  if (error) return fail("edital.delete_part", userId, error);
+  revalidatePath("/edital");
+  return { ok: true, message: "Parte apagada." };
+}
+
+// ---------------- Assuntos ----------------
+export async function addTopic(partId: string, title: string): Promise<ActionResult> {
+  const v = z.object({ partId: uuid, title: text(200) }).safeParse({ partId, title });
+  if (!v.success) return { ok: false, message: "Escreva o assunto." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_topics").insert({ user_part_id: partId, title: v.data.title });
+  if (error) return fail("edital.add_topic", userId, error);
+  revalidatePath("/edital");
+  return { ok: true };
+}
+
+export async function deleteTopic(topicId: string): Promise<ActionResult> {
+  if (!uuid.safeParse(topicId).success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_topics").delete().eq("id", topicId);
+  if (error) return fail("edital.delete_topic", userId, error);
+  revalidatePath("/edital");
+  redirect("/edital");
+}
+
+const topicPatch = z
+  .object({
+    title: text(200),
+    status: z.enum(["nao", "estudando", "revisar", "dominado"]),
+    priority: z.enum(["alta", "media", "baixa"]).nullable(),
+    rev_24h: z.boolean(),
+    rev_7d: z.boolean(),
+    rev_30d: z.boolean(),
+  })
+  .partial();
+
+export async function updateTopic(topicId: string, patch: z.input<typeof topicPatch>): Promise<ActionResult> {
+  const v = topicPatch.safeParse(patch);
+  if (!uuid.safeParse(topicId).success || !v.success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_topics").update(v.data).eq("id", topicId);
+  if (error) return fail("edital.update_topic", userId, error);
+  revalidatePath(`/edital/${topicId}`);
+  revalidatePath("/edital");
+  return { ok: true };
+}
+
+// ---------------- Caderno ----------------
+export async function saveNotes(topicId: string, html: string): Promise<ActionResult> {
+  if (!uuid.safeParse(topicId).success || typeof html !== "string") return FAIL;
+  const { supabase, userId } = await requireUser();
+  const clean = sanitizeNotes(html);
+  const { error } = await supabase
+    .from("notes")
+    .upsert({ user_topic_id: topicId, html: clean, updated_at: new Date().toISOString() }, { onConflict: "user_topic_id" });
+  if (error) return fail("caderno.save", userId, error);
+  return { ok: true };
+}
+
+// ---------------- Cards ----------------
+const cardSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("flash"), topicId: uuid, question: text(1000), answer: text(3000) }),
+  z.object({
+    type: z.literal("mc"),
+    topicId: uuid,
+    question: text(2000),
+    options: z.array(z.string().trim().min(1).max(600)).min(2).max(5),
+    correctIndex: z.number().int().min(0).max(4),
+    explanation: z.string().trim().max(2000).optional(),
+  }),
+]);
+
+export async function createCard(input: z.input<typeof cardSchema>): Promise<ActionResult> {
+  const v = cardSchema.safeParse(input);
+  if (!v.success) return { ok: false, message: "Preencha a pergunta e a resposta (na múltipla escolha, marque a certa)." };
+  const c = v.data;
+  if (c.type === "mc" && c.correctIndex >= c.options.length) return { ok: false, message: "Marque qual alternativa é a certa." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("cards").insert(
+    c.type === "flash"
+      ? { user_topic_id: c.topicId, type: "flash", question: c.question, answer: c.answer }
+      : {
+          user_topic_id: c.topicId,
+          type: "mc",
+          question: c.question,
+          options: c.options,
+          correct_index: c.correctIndex,
+          explanation: c.explanation || null,
+        },
+  );
+  if (error) return fail("cards.create", userId, error);
+  revalidatePath(`/edital/${c.topicId}`);
+  return { ok: true, message: "Card criado! 🃏" };
+}
+
+export async function deleteCard(cardId: string, topicId: string): Promise<ActionResult> {
+  if (!uuid.safeParse(cardId).success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("cards").delete().eq("id", cardId);
+  if (error) return fail("cards.delete", userId, error);
+  revalidatePath(`/edital/${topicId}`);
+  return { ok: true };
+}
+
+export async function gradeCard(cardId: string, grade: "errei" | "quase" | "acertei", typedAnswer?: string) {
+  if (!uuid.safeParse(cardId).success || !["errei", "quase", "acertei"].includes(grade)) return { ok: false as const };
+  const { supabase, userId } = await requireUser();
+  const { data: card, error } = await supabase.from("cards").select("srs").eq("id", cardId).maybeSingle<{ srs: unknown }>();
+  if (error || !card) {
+    log.error("treino.grade_load", { user: userId, code: error?.code ?? "not_found" });
+    return { ok: false as const };
+  }
+  const outcome = await reviewCard(card.srs, grade);
+  const [upd, rev] = await Promise.all([
+    supabase.from("cards").update({ srs: outcome.srs, due: outcome.due.toISOString() }).eq("id", cardId),
+    supabase.from("card_reviews").insert({ card_id: cardId, grade, typed_answer: typedAnswer?.slice(0, 3000) || null }),
+  ]);
+  if (upd.error || rev.error) {
+    log.error("treino.grade_save", { user: userId, code: upd.error?.code ?? rev.error?.code ?? null });
+    return { ok: false as const };
+  }
+  return { ok: true as const, level: outcome.level, due: outcome.due.toISOString(), repeatToday: outcome.repeatToday };
+}
+
+// ---------------- Sessão do Método Reverso ----------------
+const sessionSchema = z.object({
+  topicId: uuid,
+  steps: z.array(z.boolean()).length(3),
+  questions: z.coerce.number().int().min(0).max(500),
+  correct: z.coerce.number().int().min(0).max(500),
+  minutes: z.coerce.number().int().min(0).max(600).optional(),
+});
+
+export async function finishSession(input: z.input<typeof sessionSchema>): Promise<ActionResult> {
+  const v = sessionSchema.safeParse(input);
+  if (!v.success) return { ok: false, message: "Escolha o assunto do dia." };
+  const s = v.data;
+  if (s.correct > s.questions) return { ok: false, message: "Os acertos não podem passar do número de questões." };
+  const { supabase, userId } = await requireUser();
+  const today = todayISO();
+  const { error } = await supabase.from("study_sessions").insert({
+    user_topic_id: s.topicId,
+    day: today,
+    steps_done: s.steps,
+    questions_count: s.questions,
+    correct_count: s.correct,
+    minutes: s.minutes ?? null,
+  });
+  if (error) return fail("sessao.finish", userId, error);
+
+  // 1ª sessão do assunto: liga os carimbos de revisão e tira de "Não iniciado".
+  const { data: t } = await supabase.from("user_topics").select("status, first_session_on").eq("id", s.topicId).maybeSingle();
+  if (t) {
+    const patch: Record<string, unknown> = {};
+    if (!t.first_session_on) patch.first_session_on = today;
+    if (t.status === "nao") patch.status = "estudando";
+    if (Object.keys(patch).length) await supabase.from("user_topics").update(patch).eq("id", s.topicId);
+  }
+  log.info("sessao.done", { user: userId, q: s.questions, ok: s.correct, steps: s.steps.filter(Boolean).length });
+  revalidatePath("/");
+  return { ok: true, message: "Sessão concluída! 🎉 Seu progresso foi salvo." };
+}
