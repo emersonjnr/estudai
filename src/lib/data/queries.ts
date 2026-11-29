@@ -10,7 +10,7 @@ export async function getActiveExam() {
   const { data, error } = await supabase
     .from("user_exams")
     .select("id, exam_id, title, exam_date")
-    .eq("active", true)
+    .eq("is_current", true)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle<UserExam>();

@@ -16,3 +16,5 @@ Toda IA pedida por aluno passa por `runUserTask` (plano + cota antes de gastar).
 **Acesso cortesia:** o admin (e-mails em `ADMIN_EMAILS`) libera um plano para alguém até uma data, em `/admin/acessos`. Fica em `subscriptions` com `provider = 'CORTESIA'`, e a regra de acesso trata como assinatura paga. Revogar = data no passado.
 
 **Revisão de questões:** `/admin/questoes` aprova ou rejeita as questões `em_revisao`. Só as aprovadas entram em simulado.
+
+**Vários concursos (29/11/2026):** Essencial = 1 concurso por vez; Essencial + IA+ = até 3 ao mesmo tempo; período grátis = 3 (para experimentar). `user_exams.active` = na lista; `is_current` = aberto agora. O limite é conferido no banco (`max_active_exams()`, migração 0011). Trocar o concurso arquiva o anterior com tudo salvo. O catálogo é separado em abas: Inscrições abertas, Prova em breve, Previstos e Concluídos.

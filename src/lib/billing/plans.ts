@@ -10,7 +10,7 @@ export const PLANS: Record<PlanId, { name: string; priceCents: number; features:
     name: "Essencial",
     priceCents: 2999,
     features: [
-      "Seu edital, caderno, cards e revisão espaçada",
+      "1 concurso por vez: edital, caderno, cards e revisão espaçada",
       "Método Reverso e painel de evolução",
       "IA para conferir resposta e explicar (uso diário)",
       "Simulados no formato da prova",
@@ -21,6 +21,7 @@ export const PLANS: Record<PlanId, { name: string; priceCents: number; features:
     priceCents: 2999 + 999,
     features: [
       "Tudo do Essencial",
+      "Estude até 3 concursos ao mesmo tempo",
       "Correção de redação pelos critérios do edital",
       "Caderno → cards e foto do caderno → cards",
       "Mais questões e simulados extras gerados por IA",

@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-29: vários concursos (Essencial 1, IA+ até 3, limite no banco), tela Meus concursos (abrir, arquivar, voltar a estudar); catálogo em abas (abertos, prova em breve, previstos, concluídos); carreiras visíveis no onboarding. Migração 0011.
 - 2026-11-29: simulado no formato do edital (nota com pesos, gabarito comentado, pontos fracos; gabarito protegido até a entrega); cotas mensais de IA por plano; IA no app: Conferir minha resposta, Me explica (treino) e Caderno → cards com pré-visualização (IA+); área admin (painel, revisão de questões, acesso cortesia). ADR 008, migração 0010, `smoke:mock`.
 - 2026-11-29: assinatura via Asaas (ADR 007): 30 dias grátis, Essencial R$ 29,99 e Essencial + IA+ R$ 39,98; Pix/boleto/cartão; webhook idempotente + polling; modo leitura sem plano; tela Minha assinatura; aviso de fim do período grátis; baixar meus dados (LGPD). Migrações 0008/0009. Testes `smoke:billing` e regras de acesso.
 - 2026-11-29: banco de questões por banca (ADR 006): migrações 0006/0007, `questions:generate`, `questions:stats`, `corpus:extract`; download de provas liga banca e órgão. Concursos: SEDUC-SP 01/2026 (FGV, inscrições até 15/02/2027), Mongaguá 003/2026 (prova 12/12/2026), Itanhaém 03/2026, Guarujá PSS 2026, São Vicente 2025. Onboarding diz se o edital é próprio, modelo ou ainda não estruturado.

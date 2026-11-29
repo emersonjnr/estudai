@@ -1,60 +1,84 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { requireUser } from "@/lib/supabase/server";
+import { getAccess } from "@/lib/data/access";
 import { log } from "@/lib/log";
+import { examTab, maxActiveExams } from "@/domain/exam-tabs";
+import { todayISO } from "@/domain/study";
 import { StartForm, type CatalogExam } from "./start-form";
 
-export const metadata: Metadata = { title: "Começar" };
+export const metadata: Metadata = { title: "Escolher concurso" };
 
-export default function ComecarPage() {
+export default function ComecarPage({ searchParams }: PageProps<"/comecar">) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 p-5">
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Vamos montar seu plano ✏️</h1>
-        <p className="text-lg">São 3 passos rapidinhos. Dá para mudar tudo depois.</p>
-      </header>
       <Suspense fallback={<p className="text-muted">Carregando os concursos…</p>}>
-        <Catalog />
+        <Catalog searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-/** Ordem na tela: inscrições abertas → previstos → encerrados/realizados. */
-const ORDER: Record<string, number> = {
-  inscricoes_abertas: 0,
-  previsto: 1,
-  inscricoes_encerradas: 2,
-  prova_realizada: 3,
-  homologado: 4,
-};
-
-async function Catalog() {
+async function Catalog({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
   const { supabase, userId } = await requireUser();
-  const { data, error } = await supabase
-    .from("exams")
-    .select(
-      "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name), positions!inner(name, careers!inner(slug))",
-    )
-    .eq("positions.careers.slug", "educacao")
-    .neq("situation", "cancelado");
+  const [{ data, error }, access, { data: mine }] = await Promise.all([
+    supabase
+      .from("exams")
+      .select(
+        "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name, slug), organizations(city), positions!inner(name, careers!inner(slug))",
+      )
+      .eq("positions.careers.slug", "educacao")
+      .neq("situation", "cancelado"),
+    getAccess(supabase, userId),
+    supabase.from("user_exams").select("id").eq("active", true),
+  ]);
   if (error) log.error("onboarding.catalog_query", { user: userId, code: error.code });
 
+  const today = todayISO();
   const exams: CatalogExam[] = (data ?? [])
-    .map((e) => ({
-      id: e.id as string,
-      title: e.title as string,
-      examDate: (e.exam_date as string | null) ?? null,
-      situation: e.situation as string,
-      registrationEnd: (e.registration_end as string | null) ?? null,
-      vacancies: (e.vacancies as number | null) ?? null,
-      salaryCents: (e.salary_cents as number | null) ?? null,
-      provisional: e.structure_status === "provisoria",
-      structure: ((e.exam_parts as unknown as { count: number }[] | null)?.[0]?.count ?? 0) > 0 ? ("propria" as const) : e.template_exam_id ? ("modelo" as const) : ("nenhuma" as const),
-      note: (e.note as string | null) ?? null,
-      board: (e.exam_boards as unknown as { name: string } | null)?.name ?? null,
-    }))
-    .sort((a, b) => (ORDER[a.situation] ?? 9) - (ORDER[b.situation] ?? 9) || (b.examDate ?? "").localeCompare(a.examDate ?? ""));
+    .map((e) => {
+      const board = e.exam_boards as unknown as { name: string; slug: string } | null;
+      return {
+        id: e.id as string,
+        title: e.title as string,
+        examDate: (e.exam_date as string | null) ?? null,
+        situation: e.situation as string,
+        tab: examTab(e.situation as string, (e.exam_date as string | null) ?? null, today),
+        registrationEnd: (e.registration_end as string | null) ?? null,
+        vacancies: (e.vacancies as number | null) ?? null,
+        salaryCents: (e.salary_cents as number | null) ?? null,
+        city: (e.organizations as unknown as { city: string } | null)?.city ?? null,
+        provisional: e.structure_status === "provisoria",
+        structure:
+          ((e.exam_parts as unknown as { count: number }[] | null)?.[0]?.count ?? 0) > 0
+            ? ("propria" as const)
+            : e.template_exam_id
+              ? ("modelo" as const)
+              : ("nenhuma" as const),
+        note: (e.note as string | null) ?? null,
+        board: board && board.slug !== "a-definir" ? board.name : null,
+      };
+    })
+    .sort((a, b) => (a.examDate ?? "9999").localeCompare(b.examDate ?? "9999"));
 
-  return <StartForm exams={exams} loadError={!!error} />;
+  const activeCount = mine?.length ?? 0;
+  const max = maxActiveExams(access.level);
+  const first = activeCount === 0;
+
+  return (
+    <>
+      <header>
+        {!first && (
+          <Link href="/concursos" className="font-semibold text-ink underline">
+            ← Meus concursos
+          </Link>
+        )}
+        <h1 className="font-hand text-4xl text-ink">{first ? "Vamos montar seu plano ✏️" : "Escolher concurso"}</h1>
+        <p className="text-lg">{first ? "São 3 passos rapidinhos. Dá para mudar tudo depois." : "Escolha o concurso que você quer estudar."}</p>
+      </header>
+      <StartForm exams={exams} loadError={!!error} hasCurrent={!first} canAdd={activeCount < max} maxExams={max} preferAdd={sp.adicionar === "1"} />
+    </>
+  );
 }

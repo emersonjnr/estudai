@@ -1,16 +1,20 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
 import { startExam, type ActionResult } from "@/lib/data/actions";
+import { CAREERS, STATUS_LABEL } from "@/content/careers";
+import { TAB_LABEL, type ExamTab } from "@/domain/exam-tabs";
 
 export interface CatalogExam {
   id: string;
   title: string;
   examDate: string | null;
   situation: string;
+  tab: ExamTab;
   registrationEnd: string | null;
   vacancies: number | null;
   salaryCents: number | null;
+  city: string | null;
   provisional: boolean;
   /** propria = edital cadastrado; modelo = copia de outro edital da banca; nenhuma = aluno monta. */
   structure: "propria" | "modelo" | "nenhuma";
@@ -18,45 +22,102 @@ export interface CatalogExam {
   board: string | null;
 }
 
-const SITUATION: Record<string, { label: string; cls: string; group: string }> = {
-  inscricoes_abertas: { label: "Inscrições abertas", cls: "bg-[color-mix(in_srgb,var(--good)_20%,transparent)] text-good", group: "Inscrições abertas" },
-  previsto: { label: "Previsto", cls: "bg-marker text-black", group: "Previstos" },
-  inscricoes_encerradas: { label: "Inscrições encerradas", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
-  prova_realizada: { label: "Prova realizada", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
-  homologado: { label: "Homologado", cls: "bg-[var(--rule)] text-muted", group: "Já aconteceram (bons para treinar)" },
+const TABS: ExamTab[] = ["abertos", "em_breve", "previstos", "concluidos"];
+const TAB_HINT: Record<ExamTab, string> = {
+  abertos: "Dá para se inscrever agora.",
+  em_breve: "Inscrições encerradas: para quem já se inscreveu e vai fazer a prova.",
+  previstos: "Anunciados, mas sem edital publicado. Comece pelo edital anterior.",
+  concluidos: "Já aconteceram: ótimos para treinar com a prova anterior.",
 };
+const br = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "a definir");
 const money = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-const br = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "data a definir");
-
-export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadError?: boolean }) {
+export function StartForm({
+  exams,
+  loadError,
+  hasCurrent,
+  canAdd,
+  maxExams,
+  preferAdd,
+}: {
+  exams: CatalogExam[];
+  loadError?: boolean;
+  hasCurrent: boolean;
+  canAdd: boolean;
+  maxExams: number;
+  preferAdd: boolean;
+}) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(startExam, null);
+  const counts = useMemo(
+    () => Object.fromEntries(TABS.map((t) => [t, exams.filter((e) => e.tab === t).length])) as Record<ExamTab, number>,
+    [exams],
+  );
+  const [tab, setTab] = useState<ExamTab>(() => TABS.find((t) => counts[t] > 0) ?? "abertos");
   const [mode, setMode] = useState<"catalogo" | "manual">(exams.length ? "catalogo" : "manual");
-  const [examId, setExamId] = useState(exams[0]?.id ?? "");
+  const [examId, setExamId] = useState(() => exams.find((e) => e.tab === tab)?.id ?? "");
+  const [keep, setKeep] = useState<"substituir" | "adicionar">(preferAdd && canAdd ? "adicionar" : "substituir");
+  const visible = exams.filter((e) => e.tab === tab);
+  const selected = exams.find((e) => e.id === examId);
 
   return (
     <form action={action} className="flex flex-col gap-5">
       <input type="hidden" name="mode" value={mode} />
+      <input type="hidden" name="keep" value={keep} />
 
       <fieldset className="paper-card flex flex-col gap-2">
         <legend className="text-lg font-bold">① Sua carreira</legend>
-        <p className="rounded-xl border-2 border-[var(--ink)] p-3 font-semibold">👩‍🏫 Professores</p>
-        <p className="text-sm text-muted">Bancários (Banco do Brasil) e outras carreiras chegam em breve.</p>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {CAREERS.map((c) => {
+            const on = c.status === "disponivel";
+            return (
+              <li
+                key={c.slug}
+                className={`rounded-xl border-2 p-2 text-sm ${on ? "border-[var(--ink)] font-semibold" : "border-[var(--rule)] opacity-60"}`}
+              >
+                <span aria-hidden>{c.icon}</span> {c.name}
+                <span className="block text-xs text-muted">{on ? "✓ escolhida" : STATUS_LABEL[c.status]}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-sm text-muted">Por enquanto só Professores está liberada. As outras carreiras chegam aos poucos.</p>
       </fieldset>
 
       <fieldset className="paper-card flex flex-col gap-3">
         <legend className="text-lg font-bold">② Seu concurso</legend>
-        {loadError && <p className="note-err">Não consegui carregar a lista de concursos agora. Você pode montar o seu edital à mão.</p>}
-        {exams.map((e, i) => (
-          <div key={e.id} className="flex flex-col gap-2">
-          {(i === 0 || SITUATION[exams[i - 1].situation]?.group !== SITUATION[e.situation]?.group) && (
-            <h3 className="pt-1 text-sm font-bold uppercase tracking-wide text-muted">{SITUATION[e.situation]?.group ?? "Outros"}</h3>
-          )}
-          <label className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
+        {loadError && <p className="note-err">Não consegui carregar a lista agora. Você pode montar o seu edital à mão.</p>}
+
+        <div role="tablist" aria-label="Situação dos concursos" className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--rule)] p-1 sm:grid-cols-4">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={tab === t}
+              onClick={() => {
+                setTab(t);
+                const firstOfTab = exams.find((e) => e.tab === t);
+                if (firstOfTab && mode === "catalogo") setExamId(firstOfTab.id);
+              }}
+              className={`rounded-lg px-2 py-2 text-sm font-semibold ${tab === t ? "bg-[var(--card)] text-ink shadow" : "text-[var(--text)]"}`}
+            >
+              {TAB_LABEL[t]} <span className="text-xs">({counts[t]})</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-muted" role="status">
+          {TAB_HINT[tab]}
+        </p>
+
+        {visible.length === 0 && (
+          <p className="rounded-xl border-2 border-dashed border-[var(--rule)] p-3 text-sm">Nenhum concurso nesta aba agora.</p>
+        )}
+        {visible.map((e) => (
+          <label key={e.id} className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
             <input
               type="radio"
               name="pick"
-              className="mt-1 size-5"
+              className="mt-1 size-5 shrink-0"
               checked={mode === "catalogo" && examId === e.id}
               onChange={() => {
                 setMode("catalogo");
@@ -64,35 +125,33 @@ export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadErro
               }}
             />
             <span className="flex flex-col gap-1">
-              <span className="flex flex-wrap items-center gap-2">
-                <b>{e.title}</b>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${SITUATION[e.situation]?.cls ?? ""}`}>{SITUATION[e.situation]?.label ?? e.situation}</span>
-              </span>
+              <b>{e.title}</b>
               <span className="text-sm text-muted">
                 {[
+                  e.city && `📍 ${e.city}`,
                   e.board && `Banca ${e.board}`,
-                  e.situation === "inscricoes_abertas" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
+                  e.tab === "abertos" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
                   `prova: ${br(e.examDate)}`,
                   e.vacancies && `${e.vacancies} vagas`,
-                  e.salaryCents && `salário ${money(e.salaryCents)}`,
+                  e.salaryCents && money(e.salaryCents),
                 ]
                   .filter(Boolean)
                   .join(" · ")}
               </span>
               {e.structure === "nenhuma" ? (
-                <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você começa com o edital vazio e escreve as partes e os assuntos.</span>
+                <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você escreve as partes e os assuntos.</span>
               ) : e.structure === "modelo" || e.provisional ? (
                 <span className="text-xs font-semibold text-bad">⚠️ Assuntos provisórios (modelo IBAM de Santos). Confira no edital oficial.</span>
               ) : (
-                <span className="text-xs text-muted">Edital pronto, com assuntos e prioridades.</span>
+                <span className="text-xs text-good">✓ Edital pronto, com assuntos e prioridades.</span>
               )}
               {e.note && <span className="text-xs text-muted">{e.note}</span>}
             </span>
           </label>
-          </div>
         ))}
-        <label className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
-          <input type="radio" name="pick" className="mt-1 size-5" checked={mode === "manual"} onChange={() => setMode("manual")} />
+
+        <label className="flex items-start gap-3 rounded-xl border-2 border-dashed border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
+          <input type="radio" name="pick" className="mt-1 size-5 shrink-0" checked={mode === "manual"} onChange={() => setMode("manual")} />
           <span>
             <b>Outro concurso / ainda não sei</b>
             <span className="block text-sm text-muted">Você dá um nome e escreve as partes e os assuntos do seu edital.</span>
@@ -111,13 +170,7 @@ export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadErro
         <legend className="text-lg font-bold">③ Seu tempo</legend>
         <label className="flex flex-col gap-1 font-semibold">
           Data da prova {mode === "catalogo" ? "(se mudou, ajuste aqui)" : "(se já souber)"}
-          <input
-            name="examDate"
-            type="date"
-            className="field"
-            defaultValue={mode === "catalogo" ? (exams.find((e) => e.id === examId)?.examDate ?? "") : ""}
-            key={mode + examId}
-          />
+          <input name="examDate" type="date" className="field" defaultValue={mode === "catalogo" ? (selected?.examDate ?? "") : ""} key={mode + examId} />
         </label>
         <label className="flex flex-col gap-1 font-semibold">
           Quantas horas por dia você consegue estudar?
@@ -131,7 +184,29 @@ export function StartForm({ exams, loadError }: { exams: CatalogExam[]; loadErro
         </label>
       </fieldset>
 
-      <button className="btn-primary" disabled={pending}>
+      {hasCurrent && (
+        <fieldset className="paper-card flex flex-col gap-2">
+          <legend className="text-lg font-bold">E o concurso que você já estuda?</legend>
+          <label className="flex items-start gap-2">
+            <input type="radio" name="keepChoice" className="mt-1 size-5" checked={keep === "substituir"} onChange={() => setKeep("substituir")} />
+            <span>
+              <b>Substituir</b>
+              <span className="block text-sm text-muted">O atual vai para o arquivo, com caderno e cards salvos.</span>
+            </span>
+          </label>
+          <label className={`flex items-start gap-2 ${canAdd ? "" : "opacity-60"}`}>
+            <input type="radio" name="keepChoice" className="mt-1 size-5" disabled={!canAdd} checked={keep === "adicionar"} onChange={() => setKeep("adicionar")} />
+            <span>
+              <b>Estudar os dois</b>
+              <span className="block text-sm text-muted">
+                {canAdd ? `Seu plano permite até ${maxExams} concursos ao mesmo tempo.` : "Disponível no plano com IA+ (até 3 concursos ao mesmo tempo)."}
+              </span>
+            </span>
+          </label>
+        </fieldset>
+      )}
+
+      <button className="btn-primary" disabled={pending || (mode === "catalogo" && !examId)}>
         {pending ? "Montando seu edital…" : "Montar meu edital"}
       </button>
       {state && !state.ok && (

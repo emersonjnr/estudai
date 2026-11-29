@@ -37,6 +37,7 @@ function fail(event: string, userId: string, error: { code?: string; message?: s
 // ---------------- Onboarding ----------------
 const startSchema = z.object({
   mode: z.enum(["catalogo", "manual"]),
+  keep: z.enum(["substituir", "adicionar"]).default("substituir"),
   examId: z.string().optional(),
   title: z.string().optional(),
   examDate: optionalDate,
@@ -53,17 +54,43 @@ export async function startExam(_prev: ActionResult | null, form: FormData): Pro
 
   if (p.mode === "catalogo") {
     if (!uuid.safeParse(p.examId).success) return { ok: false, message: "Escolha um concurso da lista." };
-    const { error } = await supabase.rpc("create_user_exam_from_catalog", { p_exam_id: p.examId, p_exam_date: p.examDate });
+    const { error } = await supabase.rpc("create_user_exam_from_catalog", { p_exam_id: p.examId, p_exam_date: p.examDate, p_keep_others: p.keep === "adicionar" });
+    if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
     if (error) return fail("onboarding.catalog_failed", userId, error);
   } else {
     const title = text(120).safeParse(p.title);
     if (!title.success) return { ok: false, message: "Dê um nome para o seu edital (ex.: Professor PEB I – Guarujá)." };
-    const { error } = await supabase.rpc("create_manual_user_exam", { p_title: title.data, p_exam_date: p.examDate });
+    const { error } = await supabase.rpc("create_manual_user_exam", { p_title: title.data, p_exam_date: p.examDate, p_keep_others: p.keep === "adicionar" });
+    if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
     if (error) return fail("onboarding.manual_failed", userId, error);
   }
   await supabase.from("profiles").update({ hours_per_day: p.hours }).eq("user_id", userId);
   log.info("onboarding.done", { user: userId, mode: p.mode });
   redirect("/edital");
+}
+
+const LIMIT_MSG =
+  "Seu plano permite estudar 1 concurso por vez. Escolha \"substituir o atual\" ou assine o plano com IA+ para estudar até 3 ao mesmo tempo.";
+
+/** Abre outro concurso da lista (ou reativa um arquivado, se couber no plano). */
+export async function switchExam(userExamId: string): Promise<ActionResult> {
+  if (!uuid.safeParse(userExamId).success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.rpc("switch_user_exam", { p_id: userExamId });
+  if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
+  if (error) return fail("concursos.switch_failed", userId, error);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Pronto! Esse é o concurso aberto agora." };
+}
+
+/** Tira da lista (fica no arquivo, com caderno e cards salvos). */
+export async function archiveExam(userExamId: string): Promise<ActionResult> {
+  if (!uuid.safeParse(userExamId).success) return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.rpc("archive_user_exam", { p_id: userExamId });
+  if (error) return fail("concursos.archive_failed", userId, error);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Concurso arquivado. Tudo continua salvo." };
 }
 
 // ---------------- Partes ----------------
