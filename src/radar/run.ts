@@ -7,6 +7,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { decodeIbam, parseIbamDetail, parseIbamList } from "./ibam";
+import { parsePciList, type PciItem } from "./pci";
 import { documentKind, itemSignature, regionMatch, teacherMatch } from "./classify";
 import { log } from "@/lib/log";
 
@@ -45,6 +46,11 @@ export async function runRadar(
   const { data: sources } = await q;
 
   for (const src of sources ?? []) {
+    if (src.kind === "pci") {
+      report.sources++;
+      await runPciSource(db, src, fetcher, pauseMs, report);
+      continue;
+    }
     if (src.kind !== "ibam") continue;
     report.sources++;
     const cfg = src.config as { base: string; lists: string[] };
@@ -153,4 +159,68 @@ export async function notifyStudents(db: SupabaseClient, examId: string, docId: 
   const { data } = await db.from("notifications").upsert(rows, { onConflict: "user_id,dedupe_key", ignoreDuplicates: true }).select("id");
   await db.from("exam_documents").update({ notified_at: new Date().toISOString() }).eq("id", docId);
   return data?.length ?? 0;
+}
+
+/**
+ * PCI Concursos: agregador de todas as bancas. Só a LISTA (sem abrir notícias, sem PDFs — o robots.txt do PCI
+ * proíbe PDFs). Guarda os concursos de SP; a classificação Baixada/professor vem do título e dos cargos.
+ */
+async function runPciSource(
+  db: SupabaseClient,
+  src: { id: string; slug: string; config: unknown },
+  fetcher: Fetcher,
+  pauseMs: number,
+  report: RadarReport,
+) {
+  const cfg = src.config as { base: string; lists: string[] };
+  let sourceError: string | null = null;
+  try {
+    const items = new Map<string, PciItem>();
+    for (const path of cfg.lists) {
+      const bytes = await fetcher(cfg.base + path);
+      for (const it of parsePciList(new TextDecoder("utf-8").decode(bytes))) items.set(it.externalId, it);
+      await sleep(pauseMs);
+    }
+    if (items.size === 0) throw new Error("nenhum concurso lido: o site pode ter mudado de formato");
+    const sp = [...items.values()].filter((i) => i.uf === "SP");
+    report.seen += sp.length;
+
+    const { data: known } = await db.from("radar_items").select("id, external_id, content_hash").eq("source_id", src.id);
+    const knownMap = new Map((known ?? []).map((k) => [k.external_id, k]));
+    for (const it of sp) {
+      const row = {
+        source_id: src.id,
+        external_id: it.externalId,
+        url: it.url,
+        title: it.title,
+        category: null,
+        situation: null,
+        registration_start: it.registrationStart,
+        registration_end: it.registrationEnd,
+        vacancies: it.vacancies,
+        cargos: it.cargos,
+        region_match: regionMatch(it.title),
+        teacher_match: teacherMatch(it.cargos, it.title),
+        last_seen_at: new Date().toISOString(),
+      };
+      const sig = itemSignature({ ...it, situation: null });
+      const prev = knownMap.get(it.externalId);
+      if (!prev) {
+        const { error } = await db.from("radar_items").insert({ ...row, content_hash: sig });
+        if (error) throw new Error(`insert item ${it.externalId}: ${error.message}`);
+        report.newItems++;
+        if (row.region_match) log.info("radar.new_item", { source: src.slug, id: it.externalId, region: true, teacher: row.teacher_match });
+      } else if (prev.content_hash !== sig) {
+        await db.from("radar_items").update({ ...row, content_hash: sig, changed_at: new Date().toISOString() }).eq("id", prev.id);
+        report.changed++;
+      } else {
+        await db.from("radar_items").update({ last_seen_at: row.last_seen_at }).eq("id", prev.id);
+      }
+    }
+  } catch (e) {
+    sourceError = (e as Error).message;
+    report.errors.push(`${src.slug}: ${sourceError}`);
+    log.error("radar.source_failed", { source: src.slug }, e);
+  }
+  await db.from("radar_sources").update({ last_run_at: new Date().toISOString(), last_error: sourceError }).eq("id", src.id);
 }

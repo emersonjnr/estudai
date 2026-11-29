@@ -1,0 +1,7 @@
+[RASCUNHO — resumo do documento oficial (BNCC, homologada em 2017) para validação por professora. Conferir no texto oficial da BNCC antes de aprovar questões.]
+Base Nacional Comum Curricular (BNCC) — etapa da Educação Infantil.
+Os eixos estruturantes das práticas pedagógicas da Educação Infantil são as interações e a brincadeira.
+São seis os direitos de aprendizagem e desenvolvimento na Educação Infantil: conviver, brincar, participar, explorar, expressar e conhecer-se.
+A organização curricular da Educação Infantil é estruturada em cinco campos de experiências: O eu, o outro e o nós; Corpo, gestos e movimentos; Traços, sons, cores e formas; Escuta, fala, pensamento e imaginação; Espaços, tempos, quantidades, relações e transformações.
+Em cada campo de experiências há objetivos de aprendizagem e desenvolvimento, organizados em três grupos por faixa etária: bebês (zero a 1 ano e 6 meses), crianças bem pequenas (1 ano e 7 meses a 3 anos e 11 meses) e crianças pequenas (4 anos a 5 anos e 11 meses).
+No código EI01EO01, EI indica a etapa da Educação Infantil, 01 indica o grupo por faixa etária (bebês), EO indica o campo de experiências O eu, o outro e o nós, e o último par de números indica a posição do objetivo na numeração.

@@ -101,3 +101,25 @@ describe("do radar para o catálogo", () => {
     expect(situationFromDates("2026-10-01", "2026-10-20", "2026-11-29")).toBe("inscricoes_encerradas");
   });
 });
+
+import { parsePciList } from "./pci";
+describe("leitor do PCI Concursos", () => {
+  const PCI = `<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-guaruja-sp-abre-concurso-procurador" style="cursor:pointer;"> <div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-guaruja-sp-abre-concurso-procurador" title="Câmara de Guarujá - SP abre concurso com salário de R$ 17.868,00 para Procurador Legislativo" rel="bookmark">Câmara de Guarujá</a> <div class="cb"></div> <div class="cc">SP</div> <div class="cd">1 vaga até R$ 17.868,00<br><span>Procurador Legislativo<br><span>Superior</span></span> </div><div class="ce"><span>03/12/2026 a<br>04/01/2027</span></div></div>
+<div class="na" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santos-sp-professores"> <div class="ca"><a href="x" title="Prefeitura de Santos - SP abre processo seletivo para Professores">Prefeitura de Santos</a> <div class="cc">SP</div> <div class="cd">40 vagas até R$ 5.000,00<br><span>Professor Adjunto I, Professor de Educação Especial<br><span>Superior</span></span></div><div class="ce"><span>15/12/2026</span></div></div>`;
+
+  it("lê título, UF, vagas, cargos e datas", () => {
+    const [a, b] = parsePciList(PCI);
+    expect(a).toMatchObject({ uf: "SP", vacancies: 1, cargos: ["Procurador Legislativo"], registrationStart: "2026-12-03", registrationEnd: "2027-01-04" });
+    expect(b.cargos).toEqual(["Professor Adjunto I", "Professor de Educação Especial"]);
+    expect(b.registrationStart).toBeNull();
+    expect(b.registrationEnd).toBe("2026-12-15");
+  });
+
+  it("classifica: Baixada pelo formato do título; professor pelos cargos", () => {
+    const [a, b] = parsePciList(PCI);
+    expect(regionMatch(a.title)).toBe(true);
+    expect(teacherMatch(a.cargos, a.title)).toBe(false);
+    expect(regionMatch(b.title) && teacherMatch(b.cargos, b.title)).toBe(true);
+    expect(regionMatch("Prefeitura de Santos Dumont - MG abre concurso")).toBe(false);
+  });
+});
