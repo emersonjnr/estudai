@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Accessibility,
+  BookMarked,
   BookOpenCheck,
   CircleHelp,
   ClipboardCheck,
@@ -66,6 +67,7 @@ const ACCOUNT: Item[] = [
 const ADMIN: Item[] = [
   { href: "/admin", label: "Painel do admin", icon: Shield },
   { href: "/admin/provas", label: "Provas e editais", icon: FileUp },
+  { href: "/admin/materiais", label: "Materiais", icon: BookMarked },
   { href: "/admin/questoes", label: "Revisar questões", icon: ListChecks },
   { href: "/admin/radar", label: "Radar de editais", icon: Radar },
   { href: "/admin/acessos", label: "Acessos", icon: UserCheck },
