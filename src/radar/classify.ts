@@ -19,7 +19,8 @@ export function regionMatch(title: string): boolean {
 
 export function teacherMatch(cargos: string[], title = ""): boolean {
   const all = norm([title, ...cargos].join(" | "));
-  return /PROFESSOR|DOCENTE|PEB\b|MAGIST[ÉE]RIO|EDUCADOR/.test(all);
+  // "EDUCADOR SOCIAL" e afins NÃO são docência (caso real: Cubatão 04/2026); "educador infantil/de creche" é.
+  return /PROFESSOR|DOCENTE|\bPEB\b|MAGIST[ÉE]RIO|EDUCADOR (INFANTIL|DE CRECHE)/.test(all);
 }
 
 export function documentKind(label: string): "edital" | "retificacao" | "gabarito" | "resultado" | "convocacao" | "outro" {

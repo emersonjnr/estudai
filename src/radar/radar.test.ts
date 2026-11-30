@@ -65,6 +65,9 @@ describe("classificação", () => {
   it("professor pelos cargos", () => {
     expect(teacherMatch(["PROFESSOR III - HISTÓRIA"])).toBe(true);
     expect(teacherMatch(["AGENTE ADMINISTRATIVO", "COVEIRO"])).toBe(false);
+    // Caso real (Cubatão 04/2026): "educador social" não é cargo de professor.
+    expect(teacherMatch(["AGENTE DE CULTURA", "EDUCADOR SOCIAL", "ANALISTA CONTÁBIL"])).toBe(false);
+    expect(teacherMatch(["EDUCADOR INFANTIL"])).toBe(true);
   });
   it("tipo de documento pelo nome", () => {
     expect(documentKind("01- Edital de Abertura")).toBe("edital");

@@ -17,7 +17,7 @@ Para cada uma: conferir o `robots.txt` antes, identificação honesta, uma pági
 - Leitura do PDF do edital com IA (partes, pesos, assuntos, bibliografia), com revisão no admin. Pago: ~R$ 2 por edital.
 - Aluno enviar o PDF do edital dele (entra na fila de revisão).
 - Estruturar Praia Grande 003/2026 com o edital oficial (hoje usa o modelo de Santos).
-- Cadastrar Cubatão 04/2026 (professor), encontrado pelo radar.
+- Leitura automática de edital (partes, pesos, assuntos) para os concursos que entram pelo radar sem estrutura.
 - Carreira Bancários: aberta com BB (edital 2022). Conferir os **assuntos** no PDF oficial e criar referências (Lei 9.613, Lei 4.595/SFN, CDC, LGPD) para o mutirão de questões do BB.
 - Groq grátis: limite diário de tokens por modelo (`gpt-oss-120b` gera questões; `gpt-oss-20b` organiza provas). Mutirões grandes: espalhar por dias.
 - Correção de redação (IA+), plano de estudos automático até a prova, importador do protótipo.

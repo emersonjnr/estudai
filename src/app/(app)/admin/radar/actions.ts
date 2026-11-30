@@ -51,19 +51,31 @@ export async function createExamFromItem(itemId: string): Promise<RadarResult> {
 
   const city = cityFromTitle(item.title);
   if (!city) return { ok: false, message: "Não reconheci a cidade no título." };
+  const { data: src } = await db.from("radar_sources").select("slug, kind").eq("id", item.source_id).single();
+  const num = editalNumber(item.title);
+
+  // Evita duplicata: mesmo concurso já no catálogo (mesma cidade e, se houver, mesmo nº de edital) → vincula.
+  const { data: sameCity } = await db.from("exams").select("id, title, edital_number, organizations!inner(city)").eq("organizations.city", city);
+  const twin = (sameCity ?? []).find((e) => (num ? e.edital_number === num : false) || (!num && /professor/i.test(e.title)));
+  if (twin) {
+    await linkItem(itemId, twin.id);
+    return { ok: true, message: `Esse concurso já estava no catálogo ("${twin.title}"). Vinculei em vez de duplicar.` };
+  }
+
   const orgSlug = `prefeitura-${slugify(city)}`;
   await db.from("organizations").upsert({ slug: orgSlug, name: `Prefeitura de ${city}`, city, region: "baixada_santista" }, { onConflict: "slug", ignoreDuplicates: true });
+  // Banca: o IBAM sabemos pela fonte; o PCI agrega todas e não informa → "a definir".
+  const boardSlug = src?.kind === "ibam" ? "ibam" : "a-definir";
   const [{ data: org }, { data: board }, { data: pos }] = await Promise.all([
     db.from("organizations").select("id").eq("slug", orgSlug).single(),
-    db.from("exam_boards").select("id").eq("slug", "ibam").single(),
+    db.from("exam_boards").select("id").eq("slug", boardSlug).single(),
     db.from("positions").select("id").eq("slug", "professor-educacao-basica").single(),
   ]);
-  const num = editalNumber(item.title);
   const cargos = (item.cargos as string[]).filter((c) => /PROFESSOR|DOCENTE|PEB/i.test(c));
   const { data: exam, error } = await db
     .from("exams")
     .insert({
-      slug: `ibam-${item.external_id}`,
+      slug: `${src?.slug ?? "radar"}-${item.external_id}`.slice(0, 120),
       organization_id: org!.id,
       board_id: board!.id,
       position_id: pos!.id,
