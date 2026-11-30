@@ -1,0 +1,45 @@
+LÍNGUA INGLESA PARA O BANCO DO BRASIL (CESGRANRIO) — REFERÊNCIA DE ESTUDO
+Conhecimento de vocabulário fundamental e gramática básica para compreensão de textos. A prova traz textos sobre economia, tecnologia e bancos, com questões em português sobre o sentido do texto, de palavras e de conectores. Textos-base originais no final.
+
+1. ESTRATÉGIAS DE LEITURA
+- Skimming: leitura rápida para captar a ideia geral (título, primeira frase de cada parágrafo, palavras repetidas).
+- Scanning: busca de uma informação específica (números, datas, nomes).
+- Cognatos: palavras parecidas com o português e de mesmo sentido (technology, digital, financial, system, consumer).
+- Falsos cognatos frequentes: actually (na verdade, não "atualmente"; atualmente = currently, nowadays); eventually (por fim, finalmente, não "eventualmente"); pretend (fingir); push (empurrar); library (biblioteca); exquisite (refinado); legend (lenda); assume (supor); realize (perceber); sensible (sensato); sympathetic (solidário); intend (pretender); attend (comparecer); lunch (almoço); data (dados); fabric (tecido); policy (política, diretriz).
+
+2. CONECTORES (LINKING WORDS) E SEU VALOR
+- Adição: and, also, moreover, furthermore, in addition, besides.
+- Contraste: but, however, although, though, even though, nevertheless, yet, whereas, while (= ao passo que), despite / in spite of (seguidos de substantivo ou -ing).
+- Causa: because, since, as, due to, because of.
+- Consequência/conclusão: so, therefore, thus, hence, as a result, consequently.
+- Condição: if, unless (a menos que), provided that, as long as.
+- Finalidade: to, in order to, so that.
+- Exemplo: for example, for instance, such as.
+
+3. TEMPOS VERBAIS E ESTRUTURAS
+- Simple present (hábitos, fatos): Banks offer loans. Third person singular: The bank offers.
+- Present continuous (ação em andamento): The bank is launching a new app.
+- Simple past (ação concluída no passado): The company reported a profit last year. Irregulares comuns: grow–grew–grown, rise–rose–risen, fall–fell–fallen, spend–spent–spent, make–made–made.
+- Present perfect (passado com ligação com o presente ou tempo não definido): Digital payments have grown in recent years. Usa-se com since (desde um ponto) e for (por um período).
+- Future: will (previsão, decisão), going to (plano, evidência): Rates will probably fall.
+- Voz passiva: be + particípio: Transactions are processed in seconds. The system was updated.
+- Modal verbs: can (habilidade, possibilidade), could (possibilidade, pedido educado), may/might (possibilidade), must (obrigação, dedução forte), should (conselho, recomendação), have to (obrigação externa), would (condicional).
+- Comparativos e superlativos: faster / the fastest; more secure / the most secure; better / the best; worse / the worst.
+- Pronomes relativos: who (pessoas), which (coisas), that (pessoas ou coisas), whose (posse), where (lugar).
+- Referência pronominal: it, they, this, these, which retomam termos anteriores; identificar o referente é questão frequente.
+
+4. VOCABULÁRIO FINANCEIRO E TECNOLÓGICO
+- account (conta), checking account (conta corrente), savings account (poupança), loan (empréstimo), credit card (cartão de crédito), interest rate (taxa de juros), fee (tarifa), branch (agência), teller (caixa), withdrawal (saque), deposit (depósito), wire transfer (transferência), stock (ação), bond (título), shareholder (acionista), earnings (lucros), revenue (receita), growth (crescimento), inflation (inflação), debt (dívida), default (inadimplência).
+- breach (violação, vazamento), threat (ameaça), fraud (fraude), scam (golpe), password (senha), to log in (entrar no sistema), to unlock (desbloquear), to upgrade (atualizar, melhorar), cloud (nuvem), device (aparelho), user (usuário), to deploy (implantar), feature (funcionalidade).
+
+5. TEXTOS-BASE (originais)
+
+TEXT 1 — The cashless shift
+In many countries, cash is slowly disappearing from everyday life. Consumers now pay for coffee, groceries and even public transport with a phone or a smartwatch. Banks have welcomed the change because digital payments are cheaper to process than banknotes, which must be printed, transported and protected.
+However, the shift is not equally good for everyone. Older people and those living in remote areas may lack reliable internet access or may simply feel uncomfortable with apps. If cash disappears too quickly, these groups could be left behind. For this reason, some governments have asked banks to keep a minimum number of cash machines in operation, at least for the next few years.
+Experts agree that the future will be mostly digital. The real question is not whether cash will survive, but how to make sure that nobody is excluded along the way.
+
+TEXT 2 — Guarding the data
+Every day, banks process millions of transactions, and each one generates data about where people shop, how much they earn and how they spend. This information is extremely valuable, which is why criminals target it. A single breach can expose the personal details of thousands of customers.
+To reduce the risk, financial institutions invest heavily in cybersecurity. They encrypt data, monitor unusual activity and train employees to recognize phishing messages. Still, technology alone cannot solve the problem. Customers must also do their part: they should never share passwords, and they should be suspicious of messages that ask for urgent action.
+Security, therefore, is a shared responsibility. Banks must protect the systems, while users must protect their own access.

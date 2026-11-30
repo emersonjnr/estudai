@@ -17,6 +17,8 @@ export interface PastReviewItem {
   source: string | null;
   confidence: number | null;
   explanation: string | null;
+  /** Segunda opinião automática (outro modelo, às cegas). */
+  check?: { letra: string | null; confianca: number | null; concorda: boolean; problema: string | null; depende_de_imagem: boolean | null } | null;
 }
 
 export function ReviewPast({ items }: { items: PastReviewItem[] }) {
@@ -71,6 +73,14 @@ function Item({ it }: { it: PastReviewItem }) {
         ))}
       </ol>
       {it.explanation && <p className="rounded-lg bg-soft p-2 text-sm whitespace-pre-line">{it.explanation}</p>}
+      {it.check && (
+        <p className={`rounded-lg p-2 text-sm ${it.check.concorda ? "bg-soft" : "note-err"}`}>
+          <b>Segunda opinião (outra IA):</b> {it.check.letra ?? "?"}
+          {it.check.confianca != null ? ` (confiança ${Math.round(it.check.confianca * 100)}%)` : ""} — {it.check.concorda ? "concorda" : "DISCORDA"}
+          {it.check.depende_de_imagem ? " · depende de imagem/destaque" : ""}
+          {it.check.problema ? ` · ${it.check.problema}` : ""}
+        </p>
+      )}
       {done ? (
         <p className="font-bold">{done}</p>
       ) : (

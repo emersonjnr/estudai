@@ -33,7 +33,9 @@ async function List() {
   const [{ data }, { count: ready }, { count: pending }] = await Promise.all([
     db
       .from("source_questions")
-      .select("id, number, stem, options, correct_index, answer_source, answer_confidence, explanation, support_text, source_exams!inner(title)")
+      .select(
+        "id, number, stem, options, correct_index, answer_source, answer_confidence, explanation, support_text, auto_check, source_exams!inner(title)",
+      )
       .eq("review_status", "rascunho")
       .eq("annulled", false)
       .order("answer_confidence", { ascending: true, nullsFirst: false })
@@ -57,6 +59,14 @@ async function List() {
           source: (q.answer_source as string | null) ?? null,
           confidence: (q.answer_confidence as number | null) ?? null,
           explanation: (q.explanation as string | null) ?? null,
+          check:
+            (q.auto_check as {
+              letra: string | null;
+              confianca: number | null;
+              concorda: boolean;
+              problema: string | null;
+              depende_de_imagem: boolean | null;
+            } | null) ?? null,
         }))}
       />
     </div>

@@ -29,6 +29,7 @@
     "acervo": "tsx scripts/acervo/servidor.mts",
     "acervo:processar": "tsx scripts/acervo/processar.mts",
     "acervo:resolver": "tsx scripts/acervo/resolver-pendentes.mts",
+    "acervo:conferir": "tsx scripts/acervo/conferir.mts",
     "aulas:gerar": "tsx scripts/aulas/gerar.mts"
   },
   "dependencies": {

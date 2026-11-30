@@ -1,0 +1,251 @@
+{
+ "$comment": "BB Agente de Tecnologia: Português, Matemática, Inglês e Atualidades (Cesgranrio). Rodar: npm run questions:mutirao -- --plano referencias/mutirao-bb-basicos.json",
+ "banca": "cesgranrio",
+ "lotes": [
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-colocacao-dos-pronomes-obliquos-atonos",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-emprego-do-acento-indicativo-de-crase",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-classes-e-emprego-de-palavras",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-concordancia-verbal-e-nominal",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-sintaxe-da-oracao-e-do-periodo",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-regencia-verbal-e-nominal",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-ortografia-oficial",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-emprego-dos-sinais-de-pontuacao",
+   "estilos": [
+    "direta",
+    "incorreta",
+    "proposicoes"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-portugues.txt",
+   "topico": "bb22-lp-compreensao-de-textos",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta",
+    "direta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-logica-proposicional",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-matrizes-determinantes-e-sistemas-lineares",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-relacoes-e-funcoes-polinomiais-exponenciais-e-logaritmicas",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-numeros-inteiros-racionais-e-reais-e-problemas-de-contagem",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-razoes-proporcoes-divisao-proporcional-regra-de-tres-e-porce",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-sequencias-progressoes-aritmeticas-e-progressoes-geometricas",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-nocoes-de-conjuntos",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-matematica.txt",
+   "topico": "bb22-mat-sistema-legal-de-medidas",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-ingles.txt",
+   "topico": "bb22-ing-vocabulario-fundamental-e-gramatica-basica-para-compreensao",
+   "estilos": [
+    "direta",
+    "direta",
+    "incorreta",
+    "direta",
+    "direta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-sistema-de-bancos-sombra-shadow-banking",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-arranjos-de-pagamentos-e-sistema-de-pagamentos-instantaneos",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-dinheiro-digital-blockchain-bitcoin-e-criptomoedas",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-marketplace",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-correspondentes-bancarios",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-transformacao-digital-no-sistema-financeiro",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-open-banking-novos-modelos-de-negocios-e-fintechs",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-segmentacao-e-interacoes-digitais",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-funcoes-da-moeda",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  },
+  {
+   "ref": "referencias/conteudos/bb-atualidades.txt",
+   "topico": "bb22-atual-bancos-na-era-digital-internet-banking-e-mobile-banking",
+   "estilos": [
+    "direta",
+    "incorreta"
+   ]
+  }
+ ]
+}

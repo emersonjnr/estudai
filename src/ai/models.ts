@@ -70,6 +70,8 @@ export const TASK_MODEL = {
   primeiro_contato: luna(3000),
   // Aula guiada em partes (uma vez por assunto, serve a todos): mais longa que o primeiro contato.
   aula_guiada: luna(12000),
+  // Segunda opinião às cegas nas respostas da IA das provas anteriores: outro modelo (Groq, grátis) que o que resolveu (Luna).
+  conferir_gabarito: { provider: "groq", deployment: "openai/gpt-oss-120b", maxOutputTokens: 4000 } as ModelChoice,
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
@@ -101,6 +103,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   analisar_texto: groq("openai/gpt-oss-20b", 3000),
   primeiro_contato: groq("openai/gpt-oss-20b", 3500),
   aula_guiada: groq("openai/gpt-oss-120b", 10000),
+  conferir_gabarito: groq("openai/gpt-oss-120b", 4000),
 };
 
 export type AiMode = "dev" | "prod";

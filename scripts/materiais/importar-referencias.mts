@@ -12,7 +12,7 @@ import { detectTitle } from "../../src/corpus/material";
 config({ path: ".env.local", quiet: true });
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
-const planos = ["referencias/mutirao.json", "referencias/mutirao-bb.json"];
+const planos = ["referencias/mutirao.json", "referencias/mutirao-bb.json", "referencias/mutirao-bb-basicos.json"];
 const vistos = new Map<string, { topico: string; banca: string }>();
 for (const p of planos) {
   const plano = JSON.parse(await readFile(p, "utf8")) as { banca: string; lotes: { ref: string; topico: string }[] };
@@ -27,7 +27,8 @@ for (const [ref, { topico, banca }] of vistos) {
   const kind = ref.includes("/leis/") ? "lei" : ref.includes("/autores/") ? "autor" : "conteudo";
   const lines = text.split(/\r?\n/);
   // Cabeçalho dos arquivos: 1ª linha [TIPO], 2ª o título, depois "Fonte: …".
-  const line = lines[1]?.trim() ?? "";
+  // Arquivos sem o cabeçalho [TIPO] têm o título já na 1ª linha.
+  const line = (lines[0]?.trim().startsWith("[") ? lines[1] : lines[0])?.trim() ?? "";
   // Autores: só "Autor, “Obra”" (a 1ª linha às vezes já começa o resumo).
   const authorWork = /^(.*?["“][^"”]+["”])/.exec(line)?.[1].replace(/,\s*em\s+/, ", ");
   const title = ((kind === "autor" && authorWork) || line || detectTitle(text, ref)).slice(0, 200);
