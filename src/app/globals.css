@@ -186,6 +186,27 @@ body {
     var(--shadow);
 }
 
+/* Tecla do teclado (atalhos) */
+.kbd {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 0.35rem;
+  background: var(--soft);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+/* Modo foco (tela de questões): some o menu, a barra de abas e o aviso de assinatura */
+html[data-foco] .sidebar,
+html[data-foco] nav[aria-label="Abas"],
+html[data-foco] main > div > a[href="/assinatura"] {
+  display: none !important;
+}
+
 /* Menu lateral */
 .sidebar {
   background: linear-gradient(180deg, var(--hero-2) -40%, var(--hero) 45%);

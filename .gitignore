@@ -49,3 +49,4 @@ supabase/.branches/
 
 # relatórios de avaliação de IA (podem conter texto de provas de terceiros)
 .evals/
+logs/

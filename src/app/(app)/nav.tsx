@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Accessibility,
   BookOpenCheck,
+  CircleHelp,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -12,7 +13,11 @@ import {
   LayoutGrid,
   LogOut,
   Settings,
+  FileUp,
+  Radar,
   Shield,
+  UserCheck,
+  ListChecks,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -37,6 +42,7 @@ const MAIN: Item[] = [
 ];
 const TOOLS: Item[] = [
   { href: "/jornada", label: "Jornada", icon: Compass },
+  { href: "/questoes", label: "Questões", icon: CircleHelp },
   {
     href: "/edital",
     label: "Meu Edital",
@@ -57,12 +63,19 @@ const ACCOUNT: Item[] = [
   { href: "/acessibilidade", label: "Acessibilidade", icon: Accessibility },
   { href: "/conta", label: "Minha conta", short: "Conta", icon: Settings },
 ];
-const ADMIN: Item = { href: "/admin", label: "Admin", icon: Shield };
+const ADMIN: Item[] = [
+  { href: "/admin", label: "Painel do admin", icon: Shield },
+  { href: "/admin/provas", label: "Provas e editais", icon: FileUp },
+  { href: "/admin/questoes", label: "Revisar questões", icon: ListChecks },
+  { href: "/admin/radar", label: "Radar de editais", icon: Radar },
+  { href: "/admin/acessos", label: "Acessos", icon: UserCheck },
+];
 
-const isActive = (path: string | null, href: string) => path != null && (href === "/" ? path === "/" : path.startsWith(href));
+const isActive = (path: string | null, href: string, exact = false) =>
+  path != null && (href === "/" || exact ? path === href : path.startsWith(href));
 
-function NavItem({ item, path }: { item: Item; path: string | null }) {
-  const on = isActive(path, item.href);
+function NavItem({ item, path, exact = false }: { item: Item; path: string | null; exact?: boolean }) {
+  const on = isActive(path, item.href, exact);
   return (
     <li>
       <Link href={item.href} aria-current={on ? "page" : undefined} className="nav-link">
@@ -110,11 +123,21 @@ export function SidebarView({ user, path }: { user: SidebarUser | null; path: st
         <div>
           <p className="eyebrow hero-muted mb-1 px-3">Conta</p>
           <ul className="flex flex-col gap-1">
-            {[...ACCOUNT, ...(user?.admin ? [ADMIN] : [])].map((i) => (
+            {ACCOUNT.map((i) => (
               <NavItem key={i.href} item={i} path={path} />
             ))}
           </ul>
         </div>
+        {user?.admin && (
+          <div>
+            <p className="eyebrow mb-1 px-3 text-[var(--marker)]">Administração</p>
+            <ul className="flex flex-col gap-1">
+              {ADMIN.map((i) => (
+                <NavItem key={i.href} item={i} path={path} exact={i.href === "/admin"} />
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
       <div className="mt-3 flex flex-col gap-1 border-t border-white/10 pt-3">
         <ThemeToggle />
@@ -140,7 +163,7 @@ export function SidebarView({ user, path }: { user: SidebarUser | null; path: st
   );
 }
 
-const TAB_ITEMS: Item[] = [MAIN[0], TOOLS[0], TOOLS[1], TOOLS[2], ACCOUNT[2]]; // Central, Jornada, Edital, Cards, Conta
+const TAB_ITEMS: Item[] = [MAIN[0], TOOLS[0], TOOLS[1], TOOLS[3], ACCOUNT[2]]; // Central, Jornada, Questões, Cards, Conta
 
 export function TabBar() {
   return <TabBarView path={usePathname()} />;
