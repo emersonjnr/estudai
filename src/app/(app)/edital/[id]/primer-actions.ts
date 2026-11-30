@@ -44,15 +44,13 @@ export async function generatePrimer(userTopicId: string): Promise<{ ok: true; p
       schema: primeiro.schema,
       userId,
     });
-    await db
-      .from("topic_primers")
-      .upsert({
-        topic_id: info.topicId,
-        content: r.data,
-        grounded: Boolean(mat),
-        material_id: (mat?.id as string | undefined) ?? null,
-        prompt_version: primeiro.VERSION,
-      });
+    await db.from("topic_primers").upsert({
+      topic_id: info.topicId,
+      content: r.data,
+      grounded: Boolean(mat),
+      material_id: (mat?.id as string | undefined) ?? null,
+      prompt_version: primeiro.VERSION,
+    });
     log.info("primer.generated", { user: userId, grounded: Boolean(mat) });
     return { ok: true, primer: r.data, grounded: Boolean(mat) };
   } catch (e) {

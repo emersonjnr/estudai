@@ -183,6 +183,63 @@ export async function deleteTopic(topicId: string): Promise<ActionResult> {
   redirect("/edital");
 }
 
+// ---------------- Ordem do edital ----------------
+/** Troca de lugar com o vizinho (dir -1 = sobe, 1 = desce) e renumera a lista inteira (1..n). */
+async function moveIn(supabase: SupabaseClient, table: "user_parts" | "user_topics", ids: string[], id: string, dir: -1 | 1) {
+  const i = ids.indexOf(id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= ids.length) return null;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  for (let k = 0; k < ids.length; k++) {
+    const { error } = await supabase
+      .from(table)
+      .update({ sort: k + 1 })
+      .eq("id", ids[k]);
+    if (error) return error;
+  }
+  return null;
+}
+
+export async function moveEditalItem(kind: "parte" | "assunto", id: string, dir: -1 | 1): Promise<ActionResult> {
+  if (!uuid.safeParse(id).success || (dir !== -1 && dir !== 1) || (kind !== "parte" && kind !== "assunto")) return FAIL;
+  const { supabase, userId } = await requireUser();
+  let ids: string[] = [];
+  if (kind === "parte") {
+    const { data: p } = await supabase.from("user_parts").select("user_exam_id").eq("id", id).maybeSingle();
+    if (!p) return FAIL;
+    const { data } = await supabase.from("user_parts").select("id").eq("user_exam_id", p.user_exam_id).order("sort").order("id");
+    ids = (data ?? []).map((r) => r.id as string);
+  } else {
+    const { data: t } = await supabase.from("user_topics").select("user_part_id").eq("id", id).maybeSingle();
+    if (!t) return FAIL;
+    const { data } = await supabase
+      .from("user_topics")
+      .select("id")
+      .eq("user_part_id", t.user_part_id)
+      .order("sort", { ascending: true, nullsFirst: false })
+      .order("created_at");
+    ids = (data ?? []).map((r) => r.id as string);
+  }
+  const error = await moveIn(supabase, kind === "parte" ? "user_parts" : "user_topics", ids, id, dir);
+  if (error) return fail("edital.move", userId, error);
+  revalidatePath("/edital");
+  revalidatePath("/jornada");
+  revalidatePath("/");
+  return { ok: true };
+}
+
+/** Como a Jornada usa a ordem: 'peso' (equilibrado pelo peso da prova) ou 'minha' (uma parte de cada vez). */
+export async function setPlanOrder(order: "peso" | "minha"): Promise<ActionResult> {
+  if (order !== "peso" && order !== "minha") return FAIL;
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("profiles").update({ plan_order: order }).eq("user_id", userId);
+  if (error) return fail("edital.plan_order", userId, error);
+  revalidatePath("/edital");
+  revalidatePath("/jornada");
+  revalidatePath("/");
+  return { ok: true };
+}
+
 const topicPatch = z
   .object({
     title: text(200),

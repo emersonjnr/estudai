@@ -3,23 +3,27 @@ import { Suspense } from "react";
 import { getEdital } from "@/lib/data/queries";
 import { PRIORITY, STATUS } from "@/lib/data/types";
 import { accuracyByTopic, WEAK_THRESHOLD } from "@/domain/study";
-import { AddPartForm, AddTopicForm, PartMenu } from "./edital-forms";
-import { BookOpenCheck } from "lucide-react";
+import { AddPartForm, AddTopicForm, MoveButtons, PartMenu, PlanOrderChoice } from "./edital-forms";
+import { ArrowUpDown, BookOpenCheck } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 
-export default function EditalPage() {
+export default function EditalPage({ searchParams }: PageProps<"/edital">) {
   return (
     <Suspense fallback={<p className="text-muted">Abrindo seu edital…</p>}>
-      <Edital />
+      <Edital searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Edital() {
-  const { supabase, exam, parts, topics, sessions, cards } = await getEdital();
-  const { data: docs } = exam.exam_id
-    ? await supabase.from("exam_documents").select("label, kind, url, first_seen_at").eq("exam_id", exam.exam_id).order("first_seen_at")
-    : { data: null };
+async function Edital({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const ordering = (await searchParams).ordem === "1";
+  const { supabase, userId, exam, parts, topics, sessions, cards } = await getEdital();
+  const [{ data: docs }, { data: prof }] = await Promise.all([
+    exam.exam_id
+      ? supabase.from("exam_documents").select("label, kind, url, first_seen_at").eq("exam_id", exam.exam_id).order("first_seen_at")
+      : Promise.resolve({ data: null }),
+    supabase.from("profiles").select("plan_order").eq("user_id", userId).maybeSingle(),
+  ]);
   const acc = accuracyByTopic(sessions);
   const cardsByTopic = new Map<string, number>();
   cards.forEach((c) => cardsByTopic.set(c.user_topic_id, (cardsByTopic.get(c.user_topic_id) ?? 0) + 1));
@@ -32,11 +36,25 @@ async function Edital() {
         title={exam.title}
         subtitle="Toque num assunto para abrir o caderno e os cards."
         aside={
-          <Link href="/concursos" className="btn border-white/15 bg-white/10 text-sm text-white">
-            Trocar concurso
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href={ordering ? "/edital" : "/edital?ordem=1"} className="btn border-white/15 bg-white/10 text-sm text-white">
+              <ArrowUpDown aria-hidden className="size-4" /> {ordering ? "Pronto" : "Mudar a ordem"}
+            </Link>
+            <Link href="/concursos" className="btn border-white/15 bg-white/10 text-sm text-white">
+              Trocar concurso
+            </Link>
+          </div>
         }
       />
+
+      {ordering && (
+        <section className="paper-card flex flex-col gap-3" aria-label="Ordem de estudo">
+          <p className="text-sm text-muted">
+            Use as setas para pôr as partes e os assuntos na ordem em que quer estudar. A Jornada segue essa ordem.
+          </p>
+          <PlanOrderChoice value={prof?.plan_order === "minha" ? "minha" : "peso"} />
+        </section>
+      )}
 
       {!!docs?.length && (
         <details className="paper-card text-sm">
@@ -56,7 +74,7 @@ async function Edital() {
 
       {parts.length === 0 && <p className="paper-card">Seu edital ainda está vazio. Comece criando as partes da prova (ex.: Língua Portuguesa).</p>}
 
-      {parts.map((p) => {
+      {parts.map((p, pi) => {
         const list = topics.filter((t) => t.user_part_id === p.id);
         const done = list.filter((t) => t.status === "dominado").length;
         return (
@@ -71,19 +89,24 @@ async function Edital() {
                   {done} de {list.length} dominados
                 </span>
               </div>
-              <PartMenu partId={p.id} name={p.name} />
+              {ordering ? (
+                <MoveButtons kind="parte" id={p.id} label={p.name} first={pi === 0} last={pi === parts.length - 1} />
+              ) : (
+                <PartMenu partId={p.id} name={p.name} />
+              )}
             </div>
 
             <ul className="flex flex-col gap-2">
-              {list.map((t) => {
+              {list.map((t, ti) => {
                 const a = acc.get(t.id);
                 const weak = a?.pct != null && a.pct < WEAK_THRESHOLD;
                 const nCards = cardsByTopic.get(t.id) ?? 0;
                 return (
-                  <li key={t.id}>
+                  <li key={t.id} className={ordering ? "flex items-center gap-2" : undefined}>
+                    {ordering && <MoveButtons kind="assunto" id={t.id} label={t.title} first={ti === 0} last={ti === list.length - 1} />}
                     <Link
                       href={`/edital/${t.id}`}
-                      className="flex items-center gap-3 rounded-xl border-2 border-[var(--rule)] p-3 hover:border-[var(--ink)]"
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border-2 border-[var(--rule)] p-3 hover:border-[var(--ink)]"
                     >
                       <span aria-label={STATUS[t.status].label} title={STATUS[t.status].label} className="text-2xl">
                         {STATUS[t.status].icon}
@@ -103,7 +126,7 @@ async function Edital() {
                 );
               })}
             </ul>
-            <AddTopicForm partId={p.id} />
+            {!ordering && <AddTopicForm partId={p.id} />}
           </section>
         );
       })}

@@ -27,7 +27,8 @@
     "corpus:prepare": "tsx scripts/corpus/prepare-existing.mts",
     "acervo:indexar": "tsx scripts/acervo/indexar.mts",
     "acervo": "tsx scripts/acervo/servidor.mts",
-    "acervo:processar": "tsx scripts/acervo/processar.mts"
+    "acervo:processar": "tsx scripts/acervo/processar.mts",
+    "acervo:resolver": "tsx scripts/acervo/resolver-pendentes.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

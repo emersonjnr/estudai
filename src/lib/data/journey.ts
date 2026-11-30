@@ -11,7 +11,7 @@ export async function getJourney() {
   const [ed, deck] = await Promise.all([getEdital(), getFlashDeck()]);
   const { supabase, userId, exam, parts, topics, sessions } = ed;
   const [{ data: profile, error }, { data: catalog }] = await Promise.all([
-    supabase.from("profiles").select("display_name, hours_per_day, study_weekdays, week_minutes").eq("user_id", userId).maybeSingle(),
+    supabase.from("profiles").select("display_name, hours_per_day, study_weekdays, week_minutes, plan_order").eq("user_id", userId).maybeSingle(),
     exam.exam_id ? supabase.from("exams").select("duration_minutes").eq("id", exam.exam_id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   if (error) log.error("db.journey_profile", { user: userId, code: error.code });
@@ -46,6 +46,7 @@ export async function getJourney() {
     topics: planTopics,
     dueCards: deck.queue.ids.length,
     mockMinutes: (catalog?.duration_minutes as number | null) ?? 120,
+    order: profile?.plan_order === "minha" ? "minha" : "peso",
   });
   return { ...ed, profile, week, today, plan, planParts, planTopics, sessions, cardsToday: deck.queue.ids.length };
 }

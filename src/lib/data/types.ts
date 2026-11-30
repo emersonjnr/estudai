@@ -30,6 +30,7 @@ export interface UserTopic {
   rev_30d: boolean;
   first_session_on: string | null;
   created_at: string;
+  sort?: number | null;
 }
 
 export interface Card {
