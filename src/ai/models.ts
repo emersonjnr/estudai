@@ -61,6 +61,11 @@ export const TASK_MODEL = {
   estruturar_prova_texto: luna(8000),
   // Conteúdo programático de um edital → assuntos (os números da prova são conferidos à mão).
   estruturar_edital_texto: luna(8000),
+  // Provas anteriores: ler o gabarito oficial (transcrição) e resolver as que ficaram sem gabarito (vai para revisão).
+  ler_gabarito: luna(4000),
+  resolver_questoes: luna(6000),
+  // IA+: interpretação do texto de apoio (cache por texto: 1 chamada serve a todos).
+  analisar_texto: luna(2500),
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
@@ -85,8 +90,11 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   caderno_para_cards: groq("openai/gpt-oss-20b", 4000),
   classificar_topico: groq("openai/gpt-oss-20b", 1000),
   // Transcrever texto em questões: o modelo menor basta (e tem cota diária própria).
-  estruturar_prova_texto: groq("openai/gpt-oss-20b", 6000),
+  estruturar_prova_texto: groq("openai/gpt-oss-20b", 8000),
   estruturar_edital_texto: groq("openai/gpt-oss-20b", 6000),
+  ler_gabarito: groq("openai/gpt-oss-20b", 4000),
+  resolver_questoes: groq("openai/gpt-oss-120b", 6000),
+  analisar_texto: groq("openai/gpt-oss-20b", 3000),
 };
 
 export type AiMode = "dev" | "prod";

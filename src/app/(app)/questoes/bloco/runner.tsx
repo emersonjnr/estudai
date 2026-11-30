@@ -15,7 +15,40 @@ const LETTERS = ["A", "B", "C", "D", "E"];
 const SIZES = ["text-base", "text-lg", "text-xl"];
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-export function Runner({ questions, initialFavorites }: { questions: BlockQuestion[]; initialFavorites: string[] }) {
+/** Questão com campos extras das provas anteriores (texto de apoio, fonte e tipo de gabarito). */
+export type RunnerQuestion = BlockQuestion & { supportText?: string | null; sourceLabel?: string; answerLabel?: string };
+type AnswerFn = (
+  id: string,
+  chosen: number,
+) => Promise<{ ok: false; message: string } | { ok: true; correct: boolean; correctIndex: number; explanation: string | null }>;
+type AnalyzeFn = (id: string) => Promise<{ ok: false; message: string; upgrade?: boolean } | { ok: true; data: TextAnalysis }>;
+export interface TextAnalysis {
+  tipo: string;
+  genero: string;
+  tema: string;
+  tese: string | null;
+  pontos_principais: string[];
+  paragrafos: { numero: number; funcao: string; resumo: string }[];
+  recursos: string[];
+  dica: string;
+}
+
+export function Runner({
+  questions,
+  initialFavorites,
+  mode = "banco",
+  answer = answerQuestion,
+  analyze,
+}: {
+  questions: RunnerQuestion[];
+  initialFavorites: string[];
+  /** "banco": questões inéditas (favoritas, caderno, lançar no progresso). "provas": questões de provas anteriores. */
+  mode?: "banco" | "provas";
+  answer?: AnswerFn;
+  analyze?: AnalyzeFn;
+}) {
+  const [analysis, setAnalysis] = useState<Record<string, TextAnalysis | string>>({});
+  const [analyzing, setAnalyzing] = useState(false);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
@@ -54,11 +87,19 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
   const respond = useCallback(() => {
     if (!q || ans || picked[q.id] == null || pending) return;
     start(async () => {
-      const r = await answerQuestion(q.id, picked[q.id]);
+      const r = await answer(q.id, picked[q.id]);
       if (!r.ok) return toast(r.message);
       setAnswers((a) => ({ ...a, [q.id]: { chosen: picked[q.id], correct: r.correct, correctIndex: r.correctIndex, explanation: r.explanation } }));
     });
-  }, [q, ans, picked, pending, toast]);
+  }, [q, ans, picked, pending, toast, answer]);
+
+  async function runAnalysis() {
+    if (!q || !analyze || analyzing) return;
+    setAnalyzing(true);
+    const r = await analyze(q.id);
+    setAnalyzing(false);
+    setAnalysis((s) => ({ ...s, [q.id]: r.ok ? r.data : r.message }));
+  }
 
   const fav = useCallback(() => {
     if (!q) return;
@@ -131,8 +172,8 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="flex min-w-0 flex-col gap-4">
         <div className="hero flex items-center gap-3 rounded-2xl px-4 py-3 sm:px-5 sm:py-3">
-          <Link href="/questoes" className="btn border-white/15 bg-white/10 px-3 py-1.5 text-sm text-white">
-            <ArrowLeft aria-hidden className="size-4" /> Questões
+          <Link href={mode === "provas" ? "/provas" : "/questoes"} className="btn border-white/15 bg-white/10 px-3 py-1.5 text-sm text-white">
+            <ArrowLeft aria-hidden className="size-4" /> {mode === "provas" ? "Provas" : "Questões"}
           </Link>
           <button
             type="button"
@@ -172,7 +213,9 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
                 <span className="size-1.5 rounded-full bg-[var(--ink)]" aria-hidden /> {q.topicTitle || q.partName}
               </span>
               <span className="chip border-[var(--rule)] bg-soft font-mono">#{q.id.slice(0, 6).toUpperCase()}</span>
-              <span className="chip border-[var(--rule)] bg-soft">Inédita{q.board ? ` · estilo ${q.board}` : ""}</span>
+              <span className="chip border-[var(--rule)] bg-soft">
+                {q.sourceLabel ? `Prova real · ${q.sourceLabel}` : `Inédita${q.board ? ` · estilo ${q.board}` : ""}`}
+              </span>
             </div>
             <div className="flex gap-1">
               <button
@@ -188,12 +231,35 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
                   <NotebookPen aria-hidden className="size-4" /> Caderno
                 </Link>
               )}
-              <button type="button" className="btn px-2.5 py-1.5 text-sm" onClick={fav} aria-pressed={favs.has(q.id)}>
+              <button
+                type="button"
+                className={`btn px-2.5 py-1.5 text-sm ${mode === "provas" ? "hidden" : ""}`}
+                onClick={fav}
+                aria-pressed={favs.has(q.id)}
+              >
                 <Star aria-hidden className={`size-4 ${favs.has(q.id) ? "fill-[var(--marker)] text-[var(--marker)]" : ""}`} />{" "}
                 {favs.has(q.id) ? "Favorita" : "Favoritar"}
               </button>
             </div>
           </div>
+
+          {q.supportText && (
+            <details open className="rounded-xl border border-[var(--rule)] bg-soft p-3">
+              <summary className="cursor-pointer font-bold">Texto de apoio</summary>
+              <p className={`mt-2 ${SIZES[Math.max(0, size - 1)]} leading-relaxed whitespace-pre-line`}>{q.supportText}</p>
+              {analyze && (
+                <div className="mt-3 flex flex-col gap-2 border-t border-[var(--rule)] pt-3">
+                  {!analysis[q.id] && (
+                    <button type="button" className="btn self-start text-sm" onClick={runAnalysis} disabled={analyzing}>
+                      🔎 {analyzing ? "Analisando o texto…" : "Analisar o texto (IA+)"}
+                    </button>
+                  )}
+                  {typeof analysis[q.id] === "string" && <p className="note-err text-sm">{analysis[q.id] as string}</p>}
+                  {analysis[q.id] && typeof analysis[q.id] === "object" && <AnalysisView a={analysis[q.id] as TextAnalysis} />}
+                </div>
+              )}
+            </details>
+          )}
 
           <p id="enunciado" className={`${SIZES[size]} leading-relaxed whitespace-pre-line`}>
             {q.stem}
@@ -252,6 +318,7 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
           {ans ? (
             <div className={ans.correct ? "note-ok" : "note-err"} role="status">
               <p className="text-lg">{ans.correct ? "✓ Acertou!" : `✗ Resposta certa: ${LETTERS[ans.correctIndex]}`}</p>
+              {q.answerLabel && <p className="text-xs font-semibold opacity-80">{q.answerLabel}</p>}
               {ans.explanation && <p className="mt-1 font-normal">{ans.explanation}</p>}
             </div>
           ) : null}
@@ -284,11 +351,16 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-muted">
+            {mode === "provas" && (
+              <Link href="/provas" className="btn-primary self-start">
+                Voltar às provas anteriores
+              </Link>
+            )}
+            <p className={`text-sm text-muted ${mode === "provas" ? "hidden" : ""}`}>
               Lançar no progresso registra a etapa ① do Método Reverso (questões) em cada assunto. Depois faça a análise dos erros e o micro-resumo no
               caderno.
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className={`flex flex-wrap gap-2 ${mode === "provas" ? "hidden" : ""}`}>
               <button
                 type="button"
                 className="btn-primary"
@@ -439,6 +511,52 @@ export function Runner({ questions, initialFavorites }: { questions: BlockQuesti
           </dl>
         </div>
       </aside>
+    </div>
+  );
+}
+
+/** Resultado de "Analisar o texto": tipo, tese, pontos principais e o papel de cada parágrafo. */
+function AnalysisView({ a }: { a: TextAnalysis }) {
+  return (
+    <div className="flex flex-col gap-2 text-sm">
+      <div className="flex flex-wrap gap-2">
+        <span className="chip border-[var(--rule)] bg-card">Tipo: {a.tipo}</span>
+        <span className="chip border-[var(--rule)] bg-card">Gênero: {a.genero}</span>
+      </div>
+      <p>
+        <b>Tema:</b> {a.tema}
+      </p>
+      {a.tese && (
+        <p>
+          <b>Tese do autor:</b> {a.tese}
+        </p>
+      )}
+      <div>
+        <b>Pontos principais</b>
+        <ul className="mt-1 list-disc pl-5">
+          {a.pontos_principais.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <b>Parágrafo a parágrafo</b>
+        <ol className="mt-1 flex flex-col gap-1">
+          {a.paragrafos.map((p) => (
+            <li key={p.numero} className="rounded-lg bg-card px-3 py-1.5">
+              <b>{p.numero}º</b> <span className="text-ink">({p.funcao})</span> {p.resumo}
+            </li>
+          ))}
+        </ol>
+      </div>
+      {a.recursos.length > 0 && (
+        <p>
+          <b>Fique de olho:</b> {a.recursos.join(" · ")}
+        </p>
+      )}
+      <p className="rounded-lg bg-[color-mix(in_srgb,var(--marker)_18%,transparent)] px-3 py-2">
+        <b>Dica:</b> {a.dica}
+      </p>
     </div>
   );
 }

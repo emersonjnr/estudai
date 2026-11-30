@@ -1,0 +1,134 @@
+import "server-only";
+import { createAdminClient, requireUser } from "@/lib/supabase/server";
+import { AREAS, lawMayBeOutdated, type Area } from "@/domain/areas";
+import type { BlockQuestion } from "./questions";
+
+/**
+ * Provas anteriores (questões reais). As tabelas source_* ficam fechadas para o aluno; aqui o servidor lê com a
+ * chave secreta e entrega SÓ questões aprovadas (gabarito oficial ou resposta da IA revisada), SEM o gabarito.
+ */
+
+export interface PastExam {
+  id: string;
+  title: string;
+  cargo: string | null;
+  year: number;
+  board: string | null;
+  org: string | null;
+  questions: number;
+}
+
+/** Contagem por área e lista de provas com questões prontas. */
+export async function pastOverview() {
+  const { supabase, userId } = await requireUser();
+  const db = createAdminClient();
+  const [{ data: qs }, { data: exams }, { data: mine }] = await Promise.all([
+    db
+      .from("source_questions")
+      .select("id, area, source_exam_id")
+      .eq("review_status", "aprovada")
+      .eq("annulled", false)
+      .not("correct_index", "is", null)
+      .limit(20000),
+    db.from("source_exams").select("id, title, cargo, year, org_label, exam_boards(name)").eq("kind", "prova"),
+    supabase.from("source_attempts").select("source_question_id, correct").limit(20000),
+  ]);
+  const byArea = new Map<Area, number>();
+  const byExam = new Map<string, number>();
+  for (const q of qs ?? []) {
+    const a = ((q.area as Area) in AREAS ? q.area : "especificos") as Area;
+    byArea.set(a, (byArea.get(a) ?? 0) + 1);
+    byExam.set(q.source_exam_id as string, (byExam.get(q.source_exam_id as string) ?? 0) + 1);
+  }
+  const list: PastExam[] = (exams ?? [])
+    .filter((e) => (byExam.get(e.id as string) ?? 0) >= 5)
+    .map((e) => ({
+      id: e.id as string,
+      title: e.title as string,
+      cargo: (e.cargo as string | null) ?? null,
+      year: e.year as number,
+      board: (e.exam_boards as unknown as { name: string } | null)?.name ?? null,
+      org: (e.org_label as string | null) ?? null,
+      questions: byExam.get(e.id as string) ?? 0,
+    }))
+    .sort((a, b) => b.year - a.year);
+  const answered = mine ?? [];
+  return {
+    userId,
+    byArea,
+    exams: list,
+    totals: { answered: answered.length, correct: answered.filter((a) => a.correct).length },
+    seen: new Set(answered.map((a) => a.source_question_id as string)),
+  };
+}
+
+/** Sorteia até `n` questões aprovadas da área, preferindo as que o aluno ainda não fez. */
+export async function pickAreaBlock(area: Area, n = 10): Promise<string[]> {
+  const { seen } = await pastOverview();
+  const db = createAdminClient();
+  const { data } = await db
+    .from("source_questions")
+    .select("id")
+    .eq("area", area)
+    .eq("review_status", "aprovada")
+    .eq("annulled", false)
+    .not("correct_index", "is", null)
+    .limit(5000);
+  const ids = (data ?? []).map((q) => q.id as string);
+  const fresh = ids.filter((id) => !seen.has(id));
+  const pool = fresh.length >= n ? fresh : ids;
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+
+export interface PastQuestion extends BlockQuestion {
+  supportText: string | null;
+  sourceLabel: string;
+  answerLabel: string;
+}
+
+const LABEL = (e: { org_label: string | null; year: number; cargo: string | null; exam_boards: unknown }) =>
+  [(e.exam_boards as { name: string } | null)?.name, e.year, e.org_label, e.cargo].filter(Boolean).join(" · ");
+
+/** Questões (sem gabarito) por ids ou por prova inteira, na ordem. */
+export async function loadPastBlock(p: { ids?: string[]; examId?: string }): Promise<PastQuestion[]> {
+  await requireUser();
+  const db = createAdminClient();
+  let q = db
+    .from("source_questions")
+    .select("id, number, stem, options, part_name, area, answer_source, support_text, source_exams!inner(org_label, year, cargo, exam_boards(name))")
+    .eq("review_status", "aprovada")
+    .eq("annulled", false)
+    .not("correct_index", "is", null);
+  if (p.examId) q = q.eq("source_exam_id", p.examId).order("number").limit(150);
+  else q = q.in("id", (p.ids ?? []).slice(0, 30));
+  const { data } = await q;
+  const rows = (data ?? []).map((r) => {
+    const e = r.source_exams as unknown as { org_label: string | null; year: number; cargo: string | null; exam_boards: unknown };
+    const support = (r.support_text as string | null) ?? null;
+    const stem = r.stem as string;
+    return {
+      id: r.id as string,
+      // O texto de apoio vem separado (painel recolhível); o enunciado fica só com a pergunta.
+      stem: support && stem.startsWith(support) ? stem.slice(support.length).trim() : stem,
+      options: r.options as string[],
+      board: (e.exam_boards as { name: string } | null)?.name ?? null,
+      topicTitle: AREAS[(r.area as Area) ?? "especificos"] ?? (r.part_name as string) ?? "",
+      userTopicId: null,
+      partName: (r.part_name as string | null) ?? "",
+      supportText: support,
+      sourceLabel: LABEL(e),
+      answerLabel:
+        (r.answer_source === "gabarito" ? `Gabarito oficial da banca (${e.year})` : "Resposta conferida pela equipe") +
+        (lawMayBeOutdated(r.area as string, e.year) ? ` · ⚠️ Prova de ${e.year}: a lei pode ter mudado desde então; confira a redação atual.` : ""),
+    };
+  });
+  if (p.ids) {
+    const order = new Map(p.ids.map((id, i) => [id, i]));
+    rows.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  }
+  return rows;
+}

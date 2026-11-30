@@ -14,7 +14,9 @@ export const schema = z.object({
       correta: z.string().describe("Texto da alternativa correta, SEM letra."),
       distratores: z.array(z.string()).describe("Alternativas erradas, SEM letra, plausíveis e do mesmo tamanho da correta."),
       explicacao: z.string().describe("Por que a correta está certa e onde está a pegadinha de cada distrator."),
-      trecho_da_fonte: z.string().describe("Frase da referência que sustenta o gabarito, COPIADA LETRA POR LETRA (sem resumir, sem trocar palavras)."),
+      trecho_da_fonte: z
+        .string()
+        .describe("Frase da referência que sustenta o gabarito, COPIADA LETRA POR LETRA (sem resumir, sem trocar palavras)."),
       confianca: z.enum(["alta", "media", "baixa"]),
     }),
   ),

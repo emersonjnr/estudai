@@ -35,7 +35,9 @@ const grantSchema = z.object({
 
 export async function grantAccess(_prev: AdminResult | null, form: FormData): Promise<AdminResult> {
   const v = grantSchema.safeParse({
-    email: String(form.get("email") ?? "").trim().toLowerCase(),
+    email: String(form.get("email") ?? "")
+      .trim()
+      .toLowerCase(),
     plan: form.get("plan"),
     until: form.get("until"),
     note: form.get("note") || undefined,
