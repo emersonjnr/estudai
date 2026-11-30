@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { requireUser } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/admin";
+import { greetingName } from "@/domain/names";
 import { Sidebar, SidebarView, TabBar, TabBarView } from "./nav";
 import { AccessBanner } from "./access-banner";
 
@@ -31,7 +32,7 @@ async function SidebarWithUser() {
   return (
     <Sidebar
       user={{
-        name: (data?.display_name as string | null) ?? null,
+        name: greetingName(data?.display_name as string | null),
         email: email ?? null,
         admin: isAdminEmail(email),
       }}

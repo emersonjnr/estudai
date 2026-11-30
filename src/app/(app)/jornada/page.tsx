@@ -18,6 +18,7 @@ import {
 import { getJourney } from "@/lib/data/journey";
 import { fmtMinutes, weekday, type Activity, type ActivityKind, type PlanDay } from "@/domain/plan";
 import { addDays } from "@/domain/study";
+import { greetingName } from "@/domain/names";
 import { PageHero } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
 import { Ring } from "@/components/ring";
@@ -64,7 +65,7 @@ async function Jornada({ searchParams }: { searchParams: Promise<Record<string, 
   const partOf = new Map(planParts.map((p) => [p.id, p]));
   const topicOf = new Map(planTopics.map((t) => [t.id, t]));
   const sessionsOn = (d: string) => sessions.filter((s) => s.day === d);
-  const name = (profile?.display_name as string | null)?.split(" ")[0];
+  const name = greetingName(profile?.display_name as string | null);
 
   const studied = planTopics.filter((t) => t.firstSession).length;
   const total = planTopics.length;

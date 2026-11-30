@@ -42,6 +42,7 @@ const startSchema = z.object({
   title: z.string().optional(),
   examDate: optionalDate,
   hours: z.coerce.number().min(0.5).max(12),
+  name: z.string().trim().max(60).optional(),
 });
 
 export async function startExam(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
@@ -72,7 +73,10 @@ export async function startExam(_prev: ActionResult | null, form: FormData): Pro
     if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
     if (error) return fail("onboarding.manual_failed", userId, error);
   }
-  await supabase.from("profiles").update({ hours_per_day: p.hours }).eq("user_id", userId);
+  await supabase
+    .from("profiles")
+    .update({ hours_per_day: p.hours, ...(p.name ? { display_name: p.name } : {}) })
+    .eq("user_id", userId);
   log.info("onboarding.done", { user: userId, mode: p.mode });
   redirect("/edital");
 }
