@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { FileClock, Layers, ListOrdered } from "lucide-react";
+import { FileClock, Filter, Layers, ListOrdered } from "lucide-react";
 import { getActiveExam } from "@/lib/data/queries";
 import { pastOverview } from "@/lib/data/past-exams";
 import { AREAS, AREAS_BY_CAREER, type Area } from "@/domain/areas";
@@ -60,6 +60,9 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
               </Link>
             );
           })}
+          <Link href="/questoes/filtrar?origem=provas" className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white">
+            <Filter aria-hidden className="size-4" /> Filtrar e cadernos
+          </Link>
         </nav>
       </PageHero>
 
