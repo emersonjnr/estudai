@@ -36,7 +36,14 @@ export function NotesToCards({ topicId }: { topicId: string }) {
         const r =
           c.type === "flash"
             ? await createCard({ type: "flash", topicId, question: c.question, answer: c.answer ?? "" })
-            : await createCard({ type: "mc", topicId, question: c.question, options: c.options ?? [], correctIndex: c.correctIndex ?? 0, explanation: c.explanation });
+            : await createCard({
+                type: "mc",
+                topicId,
+                question: c.question,
+                options: c.options ?? [],
+                correctIndex: c.correctIndex ?? 0,
+                explanation: c.explanation,
+              });
         if (r.ok) saved++;
       }
       toast(`${saved} card${saved === 1 ? "" : "s"} guardado${saved === 1 ? "" : "s"}! 🃏`);
@@ -66,20 +73,20 @@ export function NotesToCards({ topicId }: { topicId: string }) {
   return (
     <div className="flex flex-col gap-2 rounded-xl border-2 border-[var(--ink)] p-3">
       <p className="font-bold">A IA sugeriu {cards.length} cards a partir do SEU caderno. Marque os que quer guardar:</p>
-      {warnings.length > 0 && (
-        <div className="note-err text-sm">
-          ⚠️ Confira no seu material: {warnings.join(" · ")}
-        </div>
-      )}
+      {warnings.length > 0 && <div className="note-err text-sm">⚠️ Confira no seu material: {warnings.join(" · ")}</div>}
       {cards.map((c, i) => (
         <label key={i} className="flex items-start gap-2 rounded-lg border-2 border-[var(--rule)] p-2 text-sm">
           <input type="checkbox" className="mt-1 size-5" checked={keep[i]} onChange={() => setKeep((k) => k.map((x, j) => (j === i ? !x : x)))} />
           <span>
-            <b>{c.type === "mc" ? "🔘" : "✍️"} {c.question}</b>
+            <b>
+              {c.type === "mc" ? "🔘" : "✍️"} {c.question}
+            </b>
             {c.type === "flash" ? (
               <span className="block text-muted">{c.answer}</span>
             ) : (
-              <span className="block text-muted">Certa: {LETTERS[c.correctIndex ?? 0]}) {c.options?.[c.correctIndex ?? 0]}</span>
+              <span className="block text-muted">
+                Certa: {LETTERS[c.correctIndex ?? 0]}) {c.options?.[c.correctIndex ?? 0]}
+              </span>
             )}
           </span>
         </label>

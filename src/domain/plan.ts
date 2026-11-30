@@ -243,7 +243,7 @@ export function buildPlan(input: PlanInput): Plan {
         minutes: m,
         partId: pid,
         topicId: t.id,
-        reason: `Próximo assunto de ${partName(pid)} na ordem do edital${pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Método Reverso: questões, análise dos erros e micro-resumo.`,
+        reason: `Próximo assunto de ${partName(pid)} na ordem do edital${pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
       });
       queueRevisions(t, date);
     }
