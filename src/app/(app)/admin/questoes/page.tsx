@@ -31,8 +31,7 @@ async function Questoes() {
       </nav>
       <h1 className="font-hand text-3xl text-ink">Revisar questões ({data?.length ?? 0})</h1>
       <p className="text-sm text-muted">
-        Confira: o gabarito está certo? Ele é sustentado pelo trecho da fonte? As alternativas erradas são claramente erradas? Na dúvida,
-        rejeite.
+        Confira: o gabarito está certo? Ele é sustentado pelo trecho da fonte? As alternativas erradas são claramente erradas? Na dúvida, rejeite.
       </p>
       {!data?.length && <p className="paper-card">Nada para revisar agora. 🎉</p>}
       {data?.map((q) => {
@@ -47,7 +46,10 @@ async function Questoes() {
             <p className="whitespace-pre-wrap">{q.stem}</p>
             <ol className="flex flex-col gap-1">
               {(q.options as string[]).map((o, k) => (
-                <li key={k} className={k === q.correct_index ? "rounded-lg bg-[color-mix(in_srgb,var(--good)_18%,transparent)] p-1 font-semibold" : "p-1"}>
+                <li
+                  key={k}
+                  className={k === q.correct_index ? "rounded-lg bg-[color-mix(in_srgb,var(--good)_18%,transparent)] p-1 font-semibold" : "p-1"}
+                >
                   {LETTERS[k]}) {o}
                   {k === q.correct_index ? "  ← gabarito" : ""}
                 </li>

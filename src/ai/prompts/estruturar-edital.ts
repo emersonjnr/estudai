@@ -11,7 +11,9 @@ export const schema = z.object({
   assuntos: z.array(
     z.object({
       titulo: z.string().describe("Nome curto do assunto, como um aluno escreveria no caderno (até ~90 caracteres)."),
-      tipo: z.enum(["conteudo", "lei", "autor_obra", "documento"]).describe("lei = lei/decreto/resolução; autor_obra = livro ou autor; documento = BNCC, currículo, diretriz; conteudo = o resto."),
+      tipo: z
+        .enum(["conteudo", "lei", "autor_obra", "documento"])
+        .describe("lei = lei/decreto/resolução; autor_obra = livro ou autor; documento = BNCC, currículo, diretriz; conteudo = o resto."),
       prioridade: z.enum(["alta", "media", "baixa"]).describe("alta = central na matéria ou muito cobrado por bancas; baixa = periférico."),
       trecho_do_edital: z.string().describe("Pedaço COPIADO LITERALMENTE do edital que justifica o assunto (5 a 25 palavras seguidas)."),
     }),

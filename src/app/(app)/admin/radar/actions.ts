@@ -47,7 +47,8 @@ export async function createExamFromItem(itemId: string): Promise<RadarResult> {
   const { db, userId } = await requireAdmin();
   const { data: item } = await db.from("radar_items").select("*").eq("id", itemId).single();
   if (!item) return { ok: false, message: "Item não encontrado." };
-  if (!item.teacher_match) return { ok: false, message: "Só concursos de professor entram no catálogo por enquanto (as outras carreiras ainda não abriram)." };
+  if (!item.teacher_match)
+    return { ok: false, message: "Só concursos de professor entram no catálogo por enquanto (as outras carreiras ainda não abriram)." };
 
   const city = cityFromTitle(item.title);
   if (!city) return { ok: false, message: "Não reconheci a cidade no título." };
@@ -63,7 +64,9 @@ export async function createExamFromItem(itemId: string): Promise<RadarResult> {
   }
 
   const orgSlug = `prefeitura-${slugify(city)}`;
-  await db.from("organizations").upsert({ slug: orgSlug, name: `Prefeitura de ${city}`, city, region: "baixada_santista" }, { onConflict: "slug", ignoreDuplicates: true });
+  await db
+    .from("organizations")
+    .upsert({ slug: orgSlug, name: `Prefeitura de ${city}`, city, region: "baixada_santista" }, { onConflict: "slug", ignoreDuplicates: true });
   // Banca: o IBAM sabemos pela fonte; o PCI agrega todas e não informa → "a definir".
   const boardSlug = src?.kind === "ibam" ? "ibam" : "a-definir";
   const [{ data: org }, { data: board }, { data: pos }] = await Promise.all([

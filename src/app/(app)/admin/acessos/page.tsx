@@ -36,8 +36,7 @@ async function Acessos() {
       </nav>
       <h1 className="font-hand text-3xl text-ink">Liberar acesso (cortesia)</h1>
       <p className="text-sm text-muted">
-        Para parceiros, professoras que ajudam a revisar, testes. Funciona igual a uma assinatura paga, sem cobrança, até a data
-        escolhida.
+        Para parceiros, professoras que ajudam a revisar, testes. Funciona igual a uma assinatura paga, sem cobrança, até a data escolhida.
       </p>
       <GrantForm />
       <section className="paper-card flex flex-col gap-2">

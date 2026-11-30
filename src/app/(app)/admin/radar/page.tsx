@@ -27,7 +27,10 @@ async function Radar() {
 
   const groups = [
     { title: "Baixada · professor · novos", list: (items ?? []).filter((i) => i.region_match && i.teacher_match && i.status === "novo") },
-    { title: "Baixada · outras carreiras (para quando abrirem)", list: (items ?? []).filter((i) => i.region_match && !i.teacher_match && i.status === "novo") },
+    {
+      title: "Baixada · outras carreiras (para quando abrirem)",
+      list: (items ?? []).filter((i) => i.region_match && !i.teacher_match && i.status === "novo"),
+    },
     { title: "Já no catálogo", list: (items ?? []).filter((i) => i.status === "cadastrado") },
     { title: "Fora da Baixada", list: (items ?? []).filter((i) => !i.region_match && i.status === "novo") },
   ];
@@ -43,13 +46,14 @@ async function Radar() {
       <section className="paper-card flex flex-col gap-2 text-sm">
         {(sources ?? []).map((s) => (
           <p key={s.slug}>
-            <b>{s.name}</b>: última leitura {s.last_run_at ? new Date(s.last_run_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "nunca"}
+            <b>{s.name}</b>: última leitura{" "}
+            {s.last_run_at ? new Date(s.last_run_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "nunca"}
             {s.last_error && <span className="block text-bad">⚠️ {s.last_error}</span>}
           </p>
         ))}
         <p className="text-muted">
-          Roda sozinho todo dia às 6h. IBAM: concursos, cargos e documentos oficiais. PCI: detecta concursos de todas as bancas em SP
-          (só a lista e o link). Documento novo de concurso do catálogo avisa os alunos automaticamente.
+          Roda sozinho todo dia às 6h. IBAM: concursos, cargos e documentos oficiais. PCI: detecta concursos de todas as bancas em SP (só a lista e o
+          link). Documento novo de concurso do catálogo avisa os alunos automaticamente.
         </p>
         <RunButton />
       </section>

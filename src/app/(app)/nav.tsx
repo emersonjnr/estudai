@@ -14,6 +14,7 @@ import {
   LayoutGrid,
   LogOut,
   Settings,
+  FileClock,
   FileUp,
   Radar,
   Shield,
@@ -44,6 +45,7 @@ const MAIN: Item[] = [
 const TOOLS: Item[] = [
   { href: "/jornada", label: "Jornada", icon: Compass },
   { href: "/questoes", label: "Questões", icon: CircleHelp },
+  { href: "/provas", label: "Provas anteriores", icon: FileClock },
   {
     href: "/edital",
     label: "Meu Edital",
@@ -68,6 +70,7 @@ const ADMIN: Item[] = [
   { href: "/admin", label: "Painel do admin", icon: Shield },
   { href: "/admin/provas", label: "Provas e editais", icon: FileUp },
   { href: "/admin/materiais", label: "Materiais", icon: BookMarked },
+  { href: "/admin/provas-anteriores", label: "Provas anteriores", icon: FileClock },
   { href: "/admin/questoes", label: "Revisar questões", icon: ListChecks },
   { href: "/admin/radar", label: "Radar de editais", icon: Radar },
   { href: "/admin/acessos", label: "Acessos", icon: UserCheck },

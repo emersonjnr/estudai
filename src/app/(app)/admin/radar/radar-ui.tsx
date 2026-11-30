@@ -30,7 +30,12 @@ export function ItemActions({ itemId, teacher, exams }: { itemId: string; teache
         </button>
       )}
       <div className="flex gap-2">
-        <select className="field min-w-0 flex-1 py-1 text-sm" value={examId} onChange={(e) => setExamId(e.target.value)} aria-label="Concurso do catálogo">
+        <select
+          className="field min-w-0 flex-1 py-1 text-sm"
+          value={examId}
+          onChange={(e) => setExamId(e.target.value)}
+          aria-label="Concurso do catálogo"
+        >
           <option value="">Já está no catálogo? Escolha…</option>
           {exams.map((e) => (
             <option key={e.id} value={e.id}>
