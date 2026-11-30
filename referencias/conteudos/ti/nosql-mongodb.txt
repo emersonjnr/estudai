@@ -1,0 +1,24 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Bancos de dados NoSQL e MongoDB (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conceitos clássicos; conferir toda questão gerada)
+---
+NOSQL: CONCEITOS
+NoSQL ("not only SQL") reúne bancos não relacionais, em geral sem esquema fixo, feitos para escalar horizontalmente (mais máquinas) e lidar com grandes volumes e dados semiestruturados.
+Teorema CAP: em um sistema distribuído, diante de uma partição de rede, é preciso escolher entre Consistência (todos leem o dado mais recente) e Disponibilidade (todo pedido recebe resposta); a tolerância a Partição é obrigatória na prática.
+Muitos bancos NoSQL seguem o modelo BASE (Basically Available, Soft state, Eventual consistency): consistência eventual em vez das garantias ACID estritas.
+
+OS QUATRO MODELOS
+Chave-valor: cada valor é acessado por uma chave única; muito rápido para leituras e escritas simples (sessões, cache). Exemplos: Redis, Amazon DynamoDB, Riak.
+Documentos: guarda documentos (JSON/BSON/XML) com estrutura flexível e aninhada; consulta por campos do documento. Exemplos: MongoDB, CouchDB.
+Colunas (família de colunas / colunar largo): dados organizados por famílias de colunas, bom para escrita massiva e grandes volumes distribuídos. Exemplos: Apache Cassandra, HBase.
+Grafos: nós (entidades) e arestas (relacionamentos) com propriedades; ideal para redes sociais, recomendação e detecção de fraude por caminhos entre entidades. Exemplo: Neo4j (linguagem Cypher).
+
+MONGODB
+Banco orientado a documentos. Um banco tem coleções; cada coleção tem documentos no formato BSON (JSON binário). Documentos da mesma coleção podem ter campos diferentes.
+Todo documento tem o campo _id, chave primária da coleção; se não for informado, o MongoDB gera um ObjectId.
+Operações (CRUD): insertOne/insertMany; find (consulta) e findOne; updateOne/updateMany com operadores de atualização; deleteOne/deleteMany.
+Operadores de consulta: $eq, $ne, $gt, $gte, $lt, $lte, $in, $nin, $and, $or, $exists. Ex.: db.clientes.find({ idade: { $gte: 18 } }).
+Operadores de atualização: $set (define o valor de um campo), $unset (remove o campo), $inc (incrementa), $push (adiciona a um array). Sem operador, o update substitui o documento.
+Projeção: o segundo argumento de find escolhe os campos: find({}, { nome: 1, _id: 0 }).
+Pipeline de agregação (aggregate): sequência de estágios como $match (filtra), $group (agrupa e calcula, ex.: $sum, $avg), $project (escolhe/transforma campos), $sort, $limit e $lookup (junção com outra coleção, parecido com um LEFT JOIN).
+Índices: criados com createIndex; aceleram consultas. Replica set: grupo de servidores com uma cópia primária (recebe escritas) e secundárias (réplicas), para alta disponibilidade. Sharding: divide os dados entre vários servidores (shards) por uma chave de fragmentação, para escalar horizontalmente.

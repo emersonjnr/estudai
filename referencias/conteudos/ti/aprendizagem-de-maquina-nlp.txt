@@ -1,0 +1,38 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Aprendizagem de máquina: fundamentos, algoritmos supervisionados e não supervisionados, e processamento de linguagem natural (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conceitos clássicos; conferir toda questão gerada)
+---
+FUNDAMENTOS
+Aprendizagem de máquina é a área da inteligência artificial em que o sistema aprende padrões a partir de dados, em vez de seguir regras programadas explicitamente.
+Aprendizado supervisionado usa exemplos rotulados (entrada e saída esperada). Se a saída é uma categoria, é classificação (ex.: transação fraudulenta ou não); se é um número, é regressão (ex.: prever o valor de um imóvel).
+Aprendizado não supervisionado usa dados sem rótulo para descobrir estruturas: agrupamento (clustering), redução de dimensionalidade e regras de associação.
+Aprendizado por reforço: um agente aprende por tentativa e erro, recebendo recompensas ou punições do ambiente.
+Os dados são divididos em treino e teste (e às vezes validação). Validação cruzada k-fold divide os dados em k partes e treina k vezes, cada vez testando em uma parte diferente.
+Overfitting (sobreajuste): o modelo decora o treino e vai mal em dados novos (erro baixo no treino e alto no teste). Underfitting: o modelo é simples demais e vai mal até no treino. Regularização, mais dados e modelos mais simples combatem o overfitting.
+
+ALGORITMOS SUPERVISIONADOS
+Regressão linear: ajusta uma reta (ou hiperplano) que minimiza o erro quadrático. Regressão logística: apesar do nome, é usada para classificação; estima uma probabilidade com a função sigmoide.
+Árvore de decisão: divide os dados por perguntas sobre os atributos; é interpretável. Random forest combina muitas árvores treinadas em amostras diferentes (bagging) e vota.
+k-NN (k vizinhos mais próximos): classifica pela classe mais comum entre os k exemplos mais próximos; não tem fase de treino propriamente dita.
+Naive Bayes: usa o teorema de Bayes supondo independência entre os atributos; comum em classificação de textos.
+SVM (máquina de vetores de suporte): busca o hiperplano de maior margem entre as classes; com kernels, separa dados não lineares.
+Redes neurais: camadas de neurônios artificiais com funções de ativação, treinadas por retropropagação (backpropagation); redes profundas formam o deep learning.
+
+ALGORITMOS NÃO SUPERVISIONADOS
+k-means: divide os dados em k grupos, alternando entre atribuir cada ponto ao centroide mais próximo e recalcular os centroides; o número k é definido antes.
+Agrupamento hierárquico: monta uma árvore de grupos (dendrograma), juntando (aglomerativo) ou dividindo (divisivo).
+DBSCAN: agrupa por densidade e identifica ruído; não exige definir o número de grupos.
+PCA (análise de componentes principais): reduz a dimensionalidade criando componentes que preservam a maior variância possível.
+
+MÉTRICAS DE CLASSIFICAÇÃO
+Matriz de confusão: verdadeiros positivos (VP), falsos positivos (FP), verdadeiros negativos (VN) e falsos negativos (FN).
+Acurácia = (VP + VN) / total. Precisão = VP / (VP + FP): dos que o modelo disse positivos, quantos eram. Revocação (recall, sensibilidade) = VP / (VP + FN): dos positivos reais, quantos o modelo achou. F1 = média harmônica de precisão e revocação.
+Em classes desbalanceadas (ex.: 1% de fraudes), a acurácia engana: um modelo que diz sempre "não fraude" tem 99% de acurácia e revocação zero.
+Regressão: erro quadrático médio (MSE), raiz do erro quadrático médio (RMSE), erro absoluto médio (MAE) e R².
+
+PROCESSAMENTO DE LINGUAGEM NATURAL (PLN)
+Tokenização divide o texto em unidades (palavras, subpalavras). Stopwords são palavras muito frequentes e pouco informativas (de, a, o, que), muitas vezes removidas.
+Stemming reduz a palavra a um radical por regras, cortando sufixos (o resultado pode não ser uma palavra real); lematização reduz à forma de dicionário (lema), considerando a classe gramatical (ex.: "fizeram" → "fazer").
+Bag-of-words representa o texto pela contagem das palavras, ignorando a ordem. TF-IDF pondera a frequência do termo no documento (TF) pela raridade do termo na coleção (IDF): palavras comuns em todos os documentos recebem peso baixo. N-gramas são sequências de n palavras.
+Word embeddings (ex.: Word2Vec) representam palavras como vetores densos em que palavras de sentido parecido ficam próximas.
+Tarefas: análise de sentimentos, classificação de textos, reconhecimento de entidades nomeadas (NER: pessoas, lugares, organizações), etiquetagem morfossintática (POS tagging), tradução automática e chatbots.

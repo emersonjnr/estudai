@@ -1,0 +1,36 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Python 3.9 para IA/ML e Analytics: linguagem, NumPy, Pandas, SciPy, Matplotlib e Scikit-learn (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conferir toda questão gerada; versões citadas no edital)
+---
+PYTHON (3.9)
+Linguagem interpretada, de tipagem dinâmica e forte; blocos são definidos pela indentação.
+Tipos: list (mutável, ordenada, [1, 2]), tuple (imutável, (1, 2)), dict (pares chave-valor, {"a": 1}), set (sem repetição, sem ordem, {1, 2}). Strings são imutáveis.
+Fatiamento: lista[início:fim:passo], com fim exclusivo. Ex.: [10, 20, 30, 40][1:3] resulta em [20, 30]; lista[::-1] inverte; índices negativos contam do fim (lista[-1] é o último).
+Compreensão de lista: [x * 2 for x in range(5) if x % 2 == 0] resulta em [0, 4, 8]. range(5) gera 0, 1, 2, 3, 4.
+Operadores: // é divisão inteira (7 // 2 = 3), % é resto (7 % 2 = 1), ** é potência (2 ** 3 = 8), / sempre devolve float (6 / 3 = 2.0).
+Novidades do Python 3.9: operadores de união de dicionários | e |= (d1 | d2 cria um novo dicionário; em chaves repetidas vale o valor de d2); métodos str.removeprefix() e str.removesuffix(); anotações genéricas com os tipos nativos, como list[int] e dict[str, float].
+Funções: def nome(parâmetros):, com valores padrão e *args/**kwargs; lambda cria função anônima de uma expressão. f-strings formatam texto: f"{nome} tem {idade} anos".
+Exceções: try/except/else/finally; raise lança uma exceção.
+
+NUMPY
+Biblioteca para computação numérica com o ndarray, arranjo multidimensional de elementos do mesmo tipo.
+Atributos: shape (dimensões), ndim (número de eixos), dtype (tipo), size (quantidade de elementos).
+Operações vetorizadas aplicam a conta elemento a elemento sem laço explícito (a + b, a * 2). Broadcasting permite operar arranjos de formatos compatíveis diferentes (somar um vetor a cada linha de uma matriz).
+Funções: np.array, np.arange, np.zeros, np.ones, np.linspace, reshape, np.mean, np.std, np.sum(eixo). axis=0 opera ao longo das linhas (resultado por coluna); axis=1 ao longo das colunas (resultado por linha). Produto matricial: a @ b ou np.dot.
+
+PANDAS
+Series: arranjo unidimensional com rótulos (índice). DataFrame: tabela bidimensional com colunas nomeadas.
+Leitura e escrita: pd.read_csv, pd.read_excel, df.to_csv. Exploração: df.head(), df.info(), df.describe(), df.shape.
+Seleção: df["coluna"]; df.loc[linhas, colunas] seleciona por rótulo (o fim do intervalo é incluído); df.iloc[linhas, colunas] seleciona por posição inteira (o fim é excluído). Filtro booleano: df[df["idade"] > 30].
+Dados ausentes: df.isna() / isnull() indica ausentes; df.dropna() remove; df.fillna(valor) preenche.
+Agrupamento: df.groupby("coluna")["valor"].mean(). Junção: pd.merge(df1, df2, on="chave", how="inner"/"left"/"right"/"outer"); pd.concat empilha DataFrames. df.apply aplica uma função; df.sort_values ordena.
+
+SCIPY E MATPLOTLIB
+SciPy amplia o NumPy com rotinas científicas: estatística (scipy.stats: distribuições, testes de hipótese), otimização (scipy.optimize), integração e álgebra linear.
+Matplotlib (módulo pyplot) gera gráficos: plt.plot (linha), plt.bar (barras), plt.hist (histograma), plt.scatter (dispersão), plt.xlabel, plt.title, plt.show().
+
+SCIKIT-LEARN
+Biblioteca de aprendizado de máquina com interface padronizada: estimadores têm fit (treinar) e predict (prever); transformadores têm fit, transform e fit_transform.
+train_test_split separa dados de treino e teste. Pré-processamento: StandardScaler (padroniza para média 0 e desvio 1), MinMaxScaler, OneHotEncoder. Pipeline encadeia etapas de pré-processamento e o modelo.
+Modelos: LinearRegression, LogisticRegression, DecisionTreeClassifier, RandomForestClassifier, KNeighborsClassifier, KMeans, PCA. Avaliação: sklearn.metrics (accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, mean_squared_error) e cross_val_score (validação cruzada).
+Para evitar vazamento de dados, o escalonador deve ser ajustado (fit) só nos dados de treino e depois aplicado (transform) ao teste.

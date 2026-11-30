@@ -1,0 +1,43 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Banco de dados relacional: SGBD, modelagem entidade-relacionamento, modelo relacional, normalização, SQL e PostgreSQL (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conceitos clássicos; conferir toda questão gerada)
+---
+SGBD E CONCEITOS
+Banco de dados é uma coleção organizada de dados relacionados. O Sistema Gerenciador de Banco de Dados (SGBD) é o software que permite definir, criar, consultar, atualizar e administrar o banco, controlando concorrência, segurança, integridade e recuperação após falhas.
+Independência de dados: a independência lógica permite mudar o esquema conceitual sem alterar os programas; a independência física permite mudar o armazenamento sem alterar o esquema conceitual. A arquitetura ANSI/SPARC tem três níveis: externo (visões), conceitual e interno.
+Transação é uma unidade lógica de trabalho com as propriedades ACID: Atomicidade (tudo ou nada), Consistência (leva o banco de um estado válido a outro), Isolamento (transações concorrentes não interferem entre si) e Durabilidade (depois do COMMIT, o resultado persiste mesmo com falha). ROLLBACK desfaz a transação.
+Dicionário de dados (catálogo) guarda os metadados: descrições de tabelas, colunas, tipos, restrições e usuários.
+
+MODELAGEM CONCEITUAL: ENTIDADE-RELACIONAMENTO (Peter Chen, 1976)
+Entidade é um objeto do mundo real com existência própria (ex.: Cliente). Atributo descreve a entidade (ex.: nome). Relacionamento associa entidades (ex.: Cliente possui Conta).
+Atributo simples não se divide; atributo composto se divide em partes (endereço = rua, número, cidade); atributo multivalorado pode ter vários valores (telefones); atributo derivado é calculado a partir de outro (idade a partir da data de nascimento); atributo identificador (chave) distingue cada ocorrência.
+Cardinalidade: 1:1, 1:N e N:N. Entidade fraca depende de outra (entidade forte) para ser identificada, ex.: Dependente depende de Funcionário. Generalização/especialização representa herança (Pessoa → Pessoa Física e Pessoa Jurídica).
+Na passagem para o modelo relacional, um relacionamento N:N vira uma tabela associativa com as chaves das duas entidades; no 1:N, a chave do lado 1 vai como chave estrangeira para a tabela do lado N.
+
+MODELO RELACIONAL (E. F. Codd, 1970)
+Os dados ficam em relações (tabelas). Cada linha é uma tupla; cada coluna é um atributo com um domínio de valores. A ordem das linhas não tem significado.
+Superchave identifica unicamente cada tupla; chave candidata é uma superchave mínima; a chave primária é a candidata escolhida e não aceita valores nulos (integridade de entidade). Chave estrangeira referencia a chave primária de outra tabela (integridade referencial): o valor deve existir na tabela referenciada ou ser nulo.
+Ações referenciais: ON DELETE CASCADE apaga as linhas dependentes; ON DELETE SET NULL coloca nulo; RESTRICT/NO ACTION impede a exclusão.
+
+NORMALIZAÇÃO
+Objetivo: reduzir redundância e anomalias de inserção, atualização e exclusão.
+1FN: todos os atributos são atômicos (sem atributos multivalorados ou grupos repetidos).
+2FN: está na 1FN e todo atributo não chave depende da chave primária INTEIRA (sem dependência parcial). Só pode ser violada quando a chave é composta.
+3FN: está na 2FN e nenhum atributo não chave depende de outro atributo não chave (sem dependência transitiva). Ex.: em Funcionário(matrícula, nome, cod_depto, nome_depto), nome_depto depende de cod_depto, que não é chave: viola a 3FN; a solução é criar a tabela Departamento.
+FNBC (Boyce-Codd): para toda dependência funcional X → Y não trivial, X é superchave. Toda tabela na FNBC está na 3FN, mas nem toda 3FN está na FNBC.
+Desnormalização é introduzir redundância de propósito para ganhar desempenho em consultas, comum em data warehouses.
+
+SQL (padrão ISO; SQL:2008 é a revisão de 2008)
+Subconjuntos: DDL (definição: CREATE, ALTER, DROP, TRUNCATE), DML (manipulação: INSERT, UPDATE, DELETE, MERGE), DQL (consulta: SELECT), DCL (controle: GRANT, REVOKE) e DTL/TCL (transações: COMMIT, ROLLBACK, SAVEPOINT).
+O SQL:2008 acrescentou, entre outros, TRUNCATE TABLE, gatilhos INSTEAD OF e a cláusula FETCH FIRST n ROWS ONLY para limitar linhas.
+Ordem lógica de execução do SELECT: FROM (e JOINs) → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → limite (FETCH/LIMIT). Por isso WHERE não enxerga apelidos criados no SELECT e não pode usar funções de agregação; filtros sobre agregados vão no HAVING.
+Funções de agregação: COUNT, SUM, AVG, MIN, MAX. COUNT(*) conta linhas; COUNT(coluna) ignora nulos. Comparações com NULL usam IS NULL / IS NOT NULL (coluna = NULL nunca é verdadeiro).
+JOINs: INNER JOIN devolve só as linhas com correspondência; LEFT JOIN devolve todas as linhas da tabela da esquerda e nulos onde não há correspondência; RIGHT JOIN, o inverso; FULL OUTER JOIN, todas de ambos os lados; CROSS JOIN faz o produto cartesiano.
+Operadores de conjunto: UNION (remove duplicatas), UNION ALL (mantém duplicatas), INTERSECT e EXCEPT.
+Subconsultas: IN, EXISTS, ANY, ALL; subconsulta correlacionada referencia a consulta externa e é avaliada para cada linha.
+CTE: WITH nome AS (SELECT …) define uma consulta nomeada; WITH RECURSIVE permite consultas recursivas (hierarquias).
+Funções de janela: ROW_NUMBER(), RANK(), DENSE_RANK(), SUM(...) OVER (PARTITION BY ... ORDER BY ...) calculam sobre um conjunto de linhas sem agrupar o resultado.
+Visão (VIEW) é uma consulta armazenada usada como tabela virtual. Índice acelera buscas e junções, mas deixa inserções e atualizações mais lentas.
+
+POSTGRESQL
+SGBD objeto-relacional de código aberto. Usa MVCC (controle de concorrência multiversão): leitores não bloqueiam escritores. Tem tipos JSON e JSONB (binário, indexável), arrays, SERIAL/IDENTITY para autoincremento, esquemas (schemas) para organizar objetos e a ferramenta de linha de comando psql. LIMIT n OFFSET m limita e pula linhas; também aceita FETCH FIRST n ROWS ONLY.

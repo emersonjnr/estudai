@@ -1,0 +1,29 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Java SE 11 e Java EE 8, TypeScript 4.0 e Ansible (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conferir toda questão gerada; versões citadas no edital)
+---
+JAVA: FUNDAMENTOS
+Linguagem orientada a objetos, compilada para bytecode executado pela JVM ("escreva uma vez, rode em qualquer lugar"). JDK contém o compilador javac e ferramentas; JRE executa os programas.
+Pilares da orientação a objetos: encapsulamento (esconder o estado com modificadores de acesso e expor métodos), herança (extends), polimorfismo (o mesmo método se comporta conforme o objeto real; sobrescrita com @Override) e abstração (classes abstratas e interfaces).
+Java tem herança simples de classes (uma classe estende só uma) e uma classe pode implementar várias interfaces (implements). Desde o Java 8, interfaces podem ter métodos default e static.
+Modificadores de acesso: public (todos), protected (mesmo pacote e subclasses), padrão sem modificador (mesmo pacote) e private (só a própria classe). final em classe impede herança; em método impede sobrescrita; em variável impede nova atribuição. static pertence à classe, não ao objeto.
+Tipos primitivos (int, long, double, boolean, char…) e classes empacotadoras (Integer, Double…), com autoboxing. String é imutável; comparar conteúdo de Strings com equals, não com ==.
+Exceções verificadas (checked, ex.: IOException) precisam ser tratadas ou declaradas com throws; não verificadas (unchecked, subclasses de RuntimeException, ex.: NullPointerException) não precisam.
+Coleções: List (ordenada, aceita repetidos: ArrayList, LinkedList), Set (sem repetidos: HashSet, TreeSet ordenado) e Map (chave-valor: HashMap, TreeMap). Streams e expressões lambda (Java 8) permitem filtrar, mapear e reduzir coleções.
+
+JAVA SE 11 (versão LTS de 2018)
+var em parâmetros de expressões lambda (a inferência local com var veio no Java 10). Novos métodos de String: isBlank(), lines(), strip(), stripLeading(), stripTrailing() e repeat(n). Files.readString e Files.writeString. Cliente HTTP padronizado (java.net.http.HttpClient), com suporte a HTTP/2. Execução direta de um arquivo-fonte único: java Programa.java. Os módulos Java EE e CORBA foram removidos do JDK.
+
+JAVA EE 8 (2017)
+Plataforma corporativa sobre o Java SE (depois mantida pela Eclipse como Jakarta EE). Principais especificações da versão 8: Servlet 4.0 (suporte a HTTP/2 e server push), JAX-RS 2.1 (serviços REST), CDI 2.0 (injeção de dependências), JPA 2.2 (persistência objeto-relacional), Bean Validation 2.0, JSON-B 1.0 (conversão entre objetos Java e JSON) e JSON-P 1.1, além da Security API 1.0.
+
+TYPESCRIPT 4.0 (2020)
+TypeScript é um superconjunto do JavaScript com tipagem estática opcional, compilado (transpilado) para JavaScript pelo tsc. Os tipos são verificados em tempo de compilação e não existem em tempo de execução.
+Tipos: string, number, boolean, arrays (number[]), tuplas ([string, number]), any (desliga a verificação), unknown (exige verificar o tipo antes de usar), never, void, união (string | number), interseção (A & B), literais ("sim" | "não") e genéricos (Array<T>, function f<T>(x: T): T). interface e type descrevem a forma de objetos; propriedades opcionais usam "?".
+Novidades da versão 4.0: tipos de tupla variádicos (variadic tuple types); elementos de tupla rotulados ([nome: string, idade: number]); inferência do tipo de propriedades de classe a partir do construtor (com noImplicitAny); operadores de atribuição com curto-circuito &&=, ||= e ??=; e a variável do catch pode ser anotada como unknown.
+
+ANSIBLE
+Ferramenta de automação de infraestrutura e gerenciamento de configuração, sem agente (agentless): conecta-se aos servidores gerenciados por SSH (ou WinRM no Windows) e só exige o Ansible instalado no nó de controle.
+Inventário lista os hosts gerenciados, organizados em grupos. Playbook é um arquivo YAML com uma ou mais plays; cada play aplica tarefas (tasks) a um grupo de hosts. Cada tarefa chama um módulo (ex.: apt, yum, copy, template, service, user).
+Idempotência: executar o mesmo playbook várias vezes leva ao mesmo estado final, sem mudanças desnecessárias. Handlers são tarefas executadas só quando notificadas por outra tarefa que fez mudança (ex.: reiniciar um serviço depois de alterar a configuração). Roles organizam playbooks em estrutura reutilizável; variáveis e templates usam Jinja2.
+Comandos: ansible-playbook site.yml executa um playbook; ansible all -m ping executa um módulo avulso (comando ad hoc).

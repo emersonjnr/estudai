@@ -1,0 +1,22 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Desenvolvimento mobile: Java/Kotlin e Android (API 30), Swift e iOS (Xcode 10), React Native 0.59 (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conferir toda questão gerada; versões citadas no edital)
+---
+ANDROID
+Sistema operacional móvel do Google. Aplicativos nativos são escritos em Kotlin (linguagem preferida pelo Google desde 2019) ou Java, construídos com o Gradle e desenvolvidos no Android Studio.
+A API de nível 30 corresponde ao Android 11 (2020). Cada versão do Android tem um nível de API; o app declara minSdkVersion (mínimo suportado) e targetSdkVersion.
+AndroidManifest.xml declara os componentes do app e as permissões. Componentes: Activity (uma tela com interface), Service (tarefa em segundo plano, sem interface), BroadcastReceiver (responde a eventos do sistema) e ContentProvider (compartilha dados entre apps). Intent é a mensagem usada para iniciar uma Activity ou Service ou para comunicar eventos.
+Ciclo de vida da Activity: onCreate (criação, onde se define o layout), onStart (fica visível), onResume (em primeiro plano, interagindo com o usuário), onPause (perde o foco), onStop (deixa de ser visível) e onDestroy (destruída).
+
+KOTLIN
+val declara referência imutável (não pode receber outro valor); var declara variável mutável. Segurança contra nulos: tipos não aceitam null por padrão; String? aceita null. Operador de chamada segura ?. (devolve null em vez de lançar exceção), operador Elvis ?: (valor alternativo quando é null) e !! (afirma que não é null; lança exceção se for).
+data class gera automaticamente equals, hashCode, toString e copy. Coroutines tratam código assíncrono de forma sequencial (suspend fun). Kotlin é interoperável com Java na JVM.
+
+iOS E SWIFT
+iOS é o sistema móvel da Apple; apps são desenvolvidos no Xcode (só no macOS), em Swift (ou Objective-C). O Xcode 10 (2018) trouxe o Swift 4.2 e o SDK do iOS 12.
+Swift: let declara constante e var declara variável. Opcionais (String?) representam ausência de valor (nil); desembrulho seguro com if let ou guard let; desembrulho forçado com ! (falha se for nil); operador de coalescência ?? dá um valor padrão. struct é tipo por valor; class é tipo por referência. Protocolos definem requisitos, como interfaces.
+UIKit é o framework de interface clássico; UIViewController controla uma tela. Ciclo de vida: viewDidLoad (a view foi carregada, chamado uma vez), viewWillAppear, viewDidAppear, viewWillDisappear e viewDidDisappear. Info.plist guarda configurações e descrições de permissões. Apps são distribuídos pela App Store.
+
+REACT NATIVE (0.59)
+Framework do Facebook (Meta) para criar apps móveis nativos para Android e iOS com JavaScript e React, compartilhando a maior parte do código. Os componentes (View, Text, Image, ScrollView, FlatList) viram componentes nativos de verdade, diferente de um app híbrido que roda em uma WebView.
+A versão 0.59 (2019) trouxe suporte aos React Hooks (useState, useEffect), do React 16.8. Estilos são definidos em JavaScript com StyleSheet.create e layout por Flexbox (a direção padrão é column). A comunicação com o código nativo era feita por uma ponte (bridge) assíncrona. Recarregamento rápido (hot reloading) agiliza o desenvolvimento.
