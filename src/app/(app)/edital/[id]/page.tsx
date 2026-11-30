@@ -65,6 +65,7 @@ async function Topic({
       {(isNew || fromJourney || primerInfo?.primer) && primerInfo && (
         <PrimerCard
           userTopicId={topic.id}
+          topicId={topic.topic_id ?? null}
           title={topic.title}
           initial={primerInfo.primer}
           grounded={primerInfo.grounded}
