@@ -40,7 +40,7 @@ async function run(a: { id: string; client: SupabaseClient }, b: { id: string; c
     .select("id, slug, situation, positions!inner(careers!inner(slug))")
     .eq("positions.careers.slug", "educacao");
   check("catálogo visível para aluno logado", (cat.data?.length ?? 0) >= 1, cat.error?.message ?? `${cat.data?.length} editais`);
-  const pg = cat.data?.find((e) => e.slug.startsWith("praia-grande"));
+  const pg = cat.data?.find((e) => e.slug === "praia-grande-2026-003-professor-adjunto-i");
   check("Praia Grande no catálogo", !!pg);
 
   const rpc = await db.rpc("create_user_exam_from_catalog", { p_exam_id: pg?.id ?? cat.data?.[0]?.id, p_exam_date: null });
@@ -48,8 +48,9 @@ async function run(a: { id: string; client: SupabaseClient }, b: { id: string; c
 
   const parts = await db.from("user_parts").select("id, name").eq("user_exam_id", rpc.data);
   const topics = await db.from("user_topics").select("id, title, user_parts!inner(user_exam_id)").eq("user_parts.user_exam_id", rpc.data);
-  check("partes copiadas (modelo IBAM)", parts.data?.length === 3, parts.error?.message ?? `${parts.data?.length}`);
-  check("assuntos copiados", topics.data?.length === 57, topics.error?.message ?? `${topics.data?.length}`);
+  check("partes copiadas (edital conferido: LP, Pedagógicos e Legislação, Específicos)", parts.data?.length === 3, parts.error?.message ?? `${parts.data?.length}`);
+  const { count: catalogTopics } = await db.from("exam_topics").select("topic_id", { count: "exact", head: true }).eq("exam_id", pg?.id ?? "");
+  check("assuntos copiados (todos os do catálogo)", !!catalogTopics && topics.data?.length === catalogTopics, topics.error?.message ?? `${topics.data?.length} de ${catalogTopics}`);
   const topicId = topics.data?.[0]?.id;
 
   const add = await db.from("user_topics").insert({ user_part_id: parts.data?.[0]?.id, title: "Assunto do teste" }).select("id").single();

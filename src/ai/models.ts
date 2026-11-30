@@ -59,6 +59,8 @@ export const TASK_MODEL = {
   classificar_topico: luna(400),
   // Organizar em questões o TEXTO de uma prova (o texto sai do PDF sem IA): barato.
   estruturar_prova_texto: luna(8000),
+  // Conteúdo programático de um edital → assuntos (os números da prova são conferidos à mão).
+  estruturar_edital_texto: luna(8000),
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
@@ -84,6 +86,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   classificar_topico: groq("openai/gpt-oss-20b", 1000),
   // Transcrever texto em questões: o modelo menor basta (e tem cota diária própria).
   estruturar_prova_texto: groq("openai/gpt-oss-20b", 6000),
+  estruturar_edital_texto: groq("openai/gpt-oss-20b", 6000),
 };
 
 export type AiMode = "dev" | "prod";

@@ -1,0 +1,1553 @@
+{
+  "lp": {
+    "materia": "Língua Portuguesa (comum a todos os professores)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 951,
+    "assuntos": [
+      {
+        "titulo": "Leitura e interpretação de textos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Leitura, compreensão e interpretação de textos verbais, não verbais e multissemióticos de diferentes gêneros e esferas de circulação"
+      },
+      {
+        "titulo": "Coesão, coerência e progressão textual",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "coesão e coerência; relações lógico-semânticas; referenciação, substituição, repetição, conectores e progressão textual"
+      },
+      {
+        "titulo": "Sentido das palavras e efeitos de sentido",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "denotação e conotação; sinonímia, antonímia, polissemia e ambiguidade"
+      },
+      {
+        "titulo": "Variação linguística, norma-padrão e adequação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "variação linguística, norma-padrão e adequação da linguagem à situação comunicativa"
+      },
+      {
+        "titulo": "Ortografia, acentuação e pontuação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ortografia oficial e acentuação gráfica; pontuação"
+      },
+      {
+        "titulo": "Classes de palavras, formação e flexão",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "classes de palavras, flexões, emprego e efeitos de sentido; estrutura e formação de palavras"
+      },
+      {
+        "titulo": "Pronomes e colocação pronominal",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "pronomes e colocação pronominal"
+      },
+      {
+        "titulo": "Sintaxe da oração e do período",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "sintaxe da oração e do período; coordenação e subordinação"
+      },
+      {
+        "titulo": "Concordância, regência e crase",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "concordância nominal e verbal; regência nominal e verbal; crase"
+      },
+      {
+        "titulo": "Reescrita e equivalência de sentido",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "reescrita de frases e períodos, equivalência de sentido, correção gramatical, clareza e precisão"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "ped": {
+    "materia": "Conhecimentos Pedagógicos (comum; inclui documentos curriculares e bibliografia comum)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 4200,
+    "assuntos": [
+      {
+        "titulo": "Educação como direito social e função da escola pública",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação como direito social e função social da escola pública; princípios e finalidades da Educação Básica"
+      },
+      {
+        "titulo": "Concepções de educação, escola, currículo, conhecimento, ensino e aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "concepções de educação, escola, currículo, conhecimento, ensino e aprendizagem; desenvolvimento integral dos estudantes"
+      },
+      {
+        "titulo": "Piaget, Vigotski e Wallon: desenvolvimento e aprendizagem",
+        "tipo": "autor_obra",
+        "prioridade": "alta",
+        "trecho_do_edital": "contribuições de Piaget, Vigotski e Wallon e relações entre aprendizagem, desenvolvimento e interação social"
+      },
+      {
+        "titulo": "Didática, planejamento e organização do trabalho docente",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Didática, mediação pedagógica e organização do trabalho docente; planejamento de ensino: diagnóstico, objetivos, conteúdos, metodologias, recursos, tempos, espaços e avaliação"
+      },
+      {
+        "titulo": "Currículo, interdisciplinaridade e temas contemporâneos transversais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "currículo, interdisciplinaridade, contextualização e temas contemporâneos transversais"
+      },
+      {
+        "titulo": "Computação na Educação Básica – Complemento à BNCC",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Computação na Educação Básica – Complemento à BNCC, aprovado pela Resolução CNE/CEB nº 1/2022."
+      },
+      {
+        "titulo": "Projeto político-pedagógico e gestão democrática",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Projeto político-pedagógico, autonomia da escola, gestão democrática, participação da comunidade escolar"
+      },
+      {
+        "titulo": "Metodologias de ensino, metodologias ativas e práticas investigativas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Metodologias de ensino, metodologias ativas e práticas investigativas"
+      },
+      {
+        "titulo": "Educação inclusiva, equidade e acessibilidade curricular",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação inclusiva, equidade, atendimento à diversidade, acessibilidade curricular, adaptações razoáveis e desenho universal para a aprendizagem"
+      },
+      {
+        "titulo": "Educação para as relações étnico-raciais e combate às discriminações",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "educação para as relações étnico-raciais; combate ao racismo e às discriminações; valorização da História e das culturas afro-brasileira, africana, indígena e quilombola"
+      },
+      {
+        "titulo": "Avaliação, recuperação e acompanhamento das aprendizagens",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Avaliação diagnóstica, formativa e somativa; recuperação contínua, recomposição e acompanhamento das aprendizagens"
+      },
+      {
+        "titulo": "Convivência escolar, cultura de paz e prevenção de violências",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Convivência, cultura de paz, prevenção e enfrentamento de violências, bullying, cyberbullying, discriminações e práticas excludentes"
+      },
+      {
+        "titulo": "Saberes docentes, formação continuada e ética profissional",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Saberes docentes, formação continuada, ética profissional, trabalho coletivo e compromisso com a aprendizagem"
+      },
+      {
+        "titulo": "Educação digital, letramento e cidadania digital",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "pensamento computacional, mundo digital, cultura digital e direitos digitais; letramento digital, informacional e midiático"
+      },
+      {
+        "titulo": "Uso seguro e pedagógico das tecnologias no ambiente escolar",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "privacidade, proteção de dados pessoais e direitos de crianças e adolescentes em ambientes digitais; prevenção de riscos, assédio, intimidação sistemática virtual"
+      },
+      {
+        "titulo": "Base Nacional Comum Curricular – BNCC",
+        "tipo": "documento",
+        "prioridade": "alta",
+        "trecho_do_edital": "Base Nacional Comum Curricular – BNCC. Brasília, DF: MEC, 2018."
+      },
+      {
+        "titulo": "Currículo Paulista: Educação Infantil e Ensino Fundamental",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Currículo Paulista: etapas Educação Infantil e Ensino Fundamental. São Paulo: SEDUC/UNDIME-SP, 2019."
+      },
+      {
+        "titulo": "Currículo da Educação Básica do Município de Praia Grande",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Currículo da Educação Básica do Município de Praia Grande. Versão final. Praia Grande, 2023."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "BACICH, Lilian; MORAN, José (org.)",
+        "obra": "Metodologias ativas para uma educação inovadora: uma abordagem teórico-prática",
+        "ano": 2018,
+        "capitulos": null
+      },
+      {
+        "autor": "LA TAILLE, Yves de; OLIVEIRA, Marta Kohl de; DANTAS, Heloysa",
+        "obra": "Piaget, Vygotsky, Wallon: teorias psicogenéticas em discussão",
+        "ano": 1992,
+        "capitulos": null
+      },
+      {
+        "autor": "LIBÂNEO, José Carlos",
+        "obra": "Didática",
+        "ano": 2017,
+        "capitulos": null
+      },
+      {
+        "autor": "LUCKESI, Cipriano Carlos",
+        "obra": "Avaliação da aprendizagem escolar: estudos e proposições",
+        "ano": 2022,
+        "capitulos": null
+      },
+      {
+        "autor": "MOLL, Jaqueline (org.)",
+        "obra": "Caminhos da educação integral no Brasil: direito a outros tempos e espaços educativos",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "TARDIF, Maurice",
+        "obra": "Saberes docentes e formação profissional",
+        "ano": 2014,
+        "capitulos": null
+      },
+      {
+        "autor": "VEIGA, Ilma Passos Alencastro (org.)",
+        "obra": "Projeto político-pedagógico da escola: uma construção possível",
+        "ano": 2011,
+        "capitulos": null
+      }
+    ]
+  },
+  "leg": {
+    "materia": "Legislação de Ensino (comum)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 5001,
+    "assuntos": [
+      {
+        "titulo": "LDB – Lei 9.394/1996 (arts. 1º a 14, 21 a 34, 37 a 38, 58 a 67; arts. 4º, 26, 26-A e 79-B)",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lei Federal nº 9.394, de 20 de dezembro de 1996 – Lei de Diretrizes e Bases da Educação Nacional: arts. 1º a 14; 21 a 34;"
+      },
+      {
+        "titulo": "ECA – Lei 8.069/1990 (arts. 4º a 6º, 15 a 18-B, 53 a 59 e 70 a 70-B)",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lei Federal n∫ 8.069, de 13 de julho de 1990 – Estatuto da Criança e do Adolescente: arts. 4∫ a 6∫;"
+      },
+      {
+        "titulo": "Plano Nacional de Educação – Lei 15.388/2026",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lei Federal nº 15.388, de 14 de abril de 2026 – Plano Nacional de Educação: diretrizes, objetivos, metas e estratégias"
+      },
+      {
+        "titulo": "Política Nacional de Educação Especial Inclusiva – Decreto 12.686/2025, alterado pelo Decreto 12.773/2025",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Decreto Federal nº 12.686, de 20 de outubro de 2025, que institui a Política Nacional de Educação Especial Inclusiva"
+      },
+      {
+        "titulo": "Regulamentação da Política Nacional de Educação Especial Inclusiva – Portaria MEC 421/2026, alterada pela Portaria 550/2026",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Portaria MEC nº 421, de 15 de maio de 2026, que regulamenta a Política Nacional de Educação Especial Inclusiva"
+      },
+      {
+        "titulo": "Direitos da Pessoa com Transtorno do Espectro Autista – Lei 12.764/2012 (arts. 1º a 3º)",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 12.764, de 27 de dezembro de 2012, que institui a Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista: arts. 1∫ a 3∫."
+      },
+      {
+        "titulo": "História e Cultura Afro-Brasileira e Dia Nacional da Consciência Negra – Lei 10.639/2003",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 10.639, de 9 de janeiro de 2003, que incluiu na LDB a obrigatoriedade da temática História e Cultura Afro-Brasileira"
+      },
+      {
+        "titulo": "História e Cultura Afro-Brasileira e Indígena – Lei 11.645/2008",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 11.645, de 10 de março de 2008, que conferiu nova redação ao art. 26-A da LDB"
+      },
+      {
+        "titulo": "Diretrizes para a Educação das Relações Étnico-Raciais – Resolução CNE/CP 1/2004",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CP nº 1, de 17 de junho de 2004, que institui Diretrizes Curriculares Nacionais"
+      },
+      {
+        "titulo": "Política Nacional de Equidade e Educação Escolar Quilombola – Portaria MEC 470/2024",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Portaria MEC nº 470, de 14 de maio de 2024, que institui a Política Nacional de Equidade"
+      },
+      {
+        "titulo": "Diretrizes para a Educação Escolar Indígena – Resolução CNE/CEB 5/2012",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 5, de 22 de junho de 2012, que define Diretrizes Curriculares Nacionais para a Educação Escolar Indígena"
+      },
+      {
+        "titulo": "Diretrizes para a Educação Escolar Quilombola – Resolução CNE/CEB 8/2012",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 8, de 20 de novembro de 2012, que define Diretrizes Curriculares Nacionais para a Educação Escolar Quilombola"
+      },
+      {
+        "titulo": "Qualidade e Equidade para a Educação Infantil – Resolução CNE/CEB 1/2024",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 1, de 17 de outubro de 2024, que institui as Diretrizes Operacionais Nacionais de Qualidade e Equidade para a Educação Infantil."
+      },
+      {
+        "titulo": "Diretrizes Operacionais para a EJA – Resolução CNE/CEB 3/2025, alterada pela Resolução 6/2025",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 3, de 8 de abril de 2025, que institui as Diretrizes Operacionais Nacionais para a Educação de Jovens e Adultos"
+      },
+      {
+        "titulo": "Política Nacional de Educação Digital – Lei 14.533/2023",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lei Federal nº 14.533, de 11 de janeiro de 2023 – Política Nacional de Educação Digital: eixos da inclusão digital, educação digital escolar"
+      },
+      {
+        "titulo": "Normas sobre Computação na Educação Básica – Resolução CNE/CEB 1/2022",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 1, de 4 de outubro de 2022, que institui as Normas sobre Computação na Educação Básica – Complemento à BNCC."
+      },
+      {
+        "titulo": "Uso de aparelhos eletrônicos pessoais nas escolas – Lei 15.100/2025",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 15.100, de 13 de janeiro de 2025, sobre o uso, por estudantes, de aparelhos eletrônicos portáteis pessoais"
+      },
+      {
+        "titulo": "Regulamentação da Lei 15.100/2025 – Decreto 12.385/2025",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Decreto Federal n∫ 12.385, de 18 de fevereiro de 2025, que regulamenta a Lei Federal n∫ 15.100/2025."
+      },
+      {
+        "titulo": "Dispositivos digitais e educação digital e midiática – Resolução CNE/CEB 2/2025",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CNE/CEB nº 2, de 21 de março de 2025, que institui as Diretrizes Operacionais Nacionais sobre o uso de dispositivos digitais"
+      },
+      {
+        "titulo": "Estatuto Digital da Criança e do Adolescente – Lei 15.211/2025 (arts. 1º a 8º)",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 15.211, de 17 de setembro de 2025 – Estatuto Digital da Criança e do Adolescente: arts. 1º a 8º"
+      },
+      {
+        "titulo": "Direitos da Criança e do Adolescente no Ambiente Digital – Decreto 12.880/2026 (arts. 3º a 6º)",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Decreto Federal nº 12.880, de 18 de março de 2026: arts. 3º a 6º, Política Nacional de Promoção e Proteção dos Direitos"
+      },
+      {
+        "titulo": "Proteção de dados de crianças e adolescentes – LGPD, Lei 13.709/2018 (art. 14)",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 13.709, de 14 de agosto de 2018 – Lei Geral de Proteção de Dados Pessoais: art. 14"
+      },
+      {
+        "titulo": "Proteção contra violência em estabelecimentos educacionais – Lei 14.811/2024 (arts. 1º a 3º)",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Federal nº 14.811, de 12 de janeiro de 2024: arts. 1º a 3º, medidas de proteção à criança e ao adolescente"
+      },
+      {
+        "titulo": "Plano de Carreira e Estatuto do Magistério de Praia Grande – Lei Complementar 845/2020",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Complementar Municipal nº 845, de 1º de abril de 2020, que dispõe sobre o Plano de Carreira do Magistério"
+      },
+      {
+        "titulo": "Constituição Federal de 1988 (art. 37; arts. 205 a 214 e 227)",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Constituição da República Federativa do Brasil de 1988: art. 37; arts. 205 a 214; art. 227."
+      },
+      {
+        "titulo": "Lei Brasileira de Inclusão – Lei 13.146/2015 (arts. 27 a 30)",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lei Federal nº 13.146, de 6 de julho de 2015 – Lei Brasileira de Inclusão da Pessoa com Deficiência: arts. 27 a 30."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "adj1": {
+    "materia": "Conhecimentos Específicos – Professor Adjunto I (Educação Infantil e Anos Iniciais)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2893,
+    "assuntos": [
+      {
+        "titulo": "Concepções de infância, criança, desenvolvimento e aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "concepções de infância, criança, desenvolvimento, aprendizagem, educação e cuidado"
+      },
+      {
+        "titulo": "Direitos de aprendizagem e campos de experiências na Educação Infantil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "direitos de aprendizagem e desenvolvimento; campos de experiências e objetivos de aprendizagem"
+      },
+      {
+        "titulo": "Tempos, espaços, materiais, rotinas, brincadeiras e interações",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "organização de tempos, espaços, materiais e rotinas; brincadeiras, interações, múltiplas linguagens"
+      },
+      {
+        "titulo": "Observação, avaliação e transição na Educação Infantil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "observação, escuta e documentação pedagógica; qualidade e equidade; avaliação mediante acompanhamento e registro, sem finalidade de promoção ou classificação; transição para o Ensino Fundamental."
+      },
+      {
+        "titulo": "Alfabetização, letramento e sistema de escrita alfabética",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "alfabetização e letramento; consciência fonológica; sistema de escrita alfabética; relações fonema-grafema"
+      },
+      {
+        "titulo": "Oralidade, leitura, produção escrita, gêneros e literatura infantil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "oralidade, leitura, produção escrita e análise linguística; gêneros textuais; literatura infantil."
+      },
+      {
+        "titulo": "Matemática nos anos iniciais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "números e operações, pensamento algébrico, geometria, grandezas e medidas, probabilidade e estatística, resolução de problemas e letramento matemático."
+      },
+      {
+        "titulo": "Ciências da Natureza, História, Geografia, Arte e Educação Física",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Objetos de conhecimento e habilidades de Ciências da Natureza, História, Geografia, Arte e Educação Física."
+      },
+      {
+        "titulo": "Interdisciplinaridade, projetos e sequências didáticas",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Interdisciplinaridade, projetos e sequências didáticas."
+      },
+      {
+        "titulo": "EJA: direito à educação, sujeitos e educação popular",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "EJA: direito à educação; sujeitos, trajetórias, conhecimentos e necessidades de jovens, adultos e idosos; educação popular"
+      },
+      {
+        "titulo": "EJA: currículo, práticas sociais, metodologias e acesso",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "alfabetização, letramento e numeramento; educação, trabalho, cultura e práticas sociais; currículo contextualizado; metodologias e avaliação; acesso, permanência, participação e aprendizagem."
+      },
+      {
+        "titulo": "Planejamento, avaliação, recuperação e acompanhamento da aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Planejamento e avaliação diagnóstica e formativa; recuperação contínua, recomposição e acompanhamento; registros e documentação."
+      },
+      {
+        "titulo": "Educação Especial Inclusiva, AEE e acessibilidade curricular",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Educação Especial Inclusiva, AEE, trabalho colaborativo, desenho universal para a aprendizagem, acessibilidade curricular, tecnologia assistiva, flexibilizações e adaptações razoáveis"
+      },
+      {
+        "titulo": "Relação escola, família e comunidade e educação digital",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "relação escola, família e comunidade; educação digital, midiática e computação em abordagem adequada à infância e aos anos iniciais."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "David L. Gallahue; John C. Ozmun; Jackie D. Goodway",
+        "obra": "Compreendendo o desenvolvimento motor: bebês, crianças, adolescentes e adultos",
+        "ano": 2013,
+        "capitulos": null
+      },
+      {
+        "autor": "Sonia Kramer",
+        "obra": "A infância e sua singularidade",
+        "ano": 2007,
+        "capitulos": "p. 13–23"
+      },
+      {
+        "autor": "Delia Lerner",
+        "obra": "Ler e escrever na escola: o real, o possível e o necessário",
+        "ano": 2002,
+        "capitulos": null
+      },
+      {
+        "autor": "Artur Gomes de Morais",
+        "obra": "Consciência fonológica na Educação Infantil e no ciclo de alfabetização",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "Artur Gomes de Morais",
+        "obra": "Sistema de escrita alfabética",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Kátia Stocco Smole; Maria Ignez Diniz (org.)",
+        "obra": "Ler, escrever e resolver problemas: habilidades básicas para aprender Matemática",
+        "ano": 2001,
+        "capitulos": null
+      },
+      {
+        "autor": "Magda Soares",
+        "obra": "Alfaletrar: toda criança pode aprender a ler e a escrever",
+        "ano": 2020,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-ciencias": {
+    "materia": "Conhecimentos Específicos – Professor III Ciências Físicas e Biológicas",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2412,
+    "assuntos": [
+      {
+        "titulo": "Ensino de Ciências nos anos finais e na EJA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Ensino de Ciências da Natureza nos anos finais do Ensino Fundamental e na Educação de Jovens e Adultos; alfabetização científica"
+      },
+      {
+        "titulo": "Natureza, história e filosofia das ciências e relações com a sociedade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "natureza da ciência; história e filosofia das ciências; relações ciência, tecnologia, sociedade e ambiente"
+      },
+      {
+        "titulo": "Matéria, substâncias, misturas e transformações",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "estrutura e propriedades da matéria; substâncias, misturas e separação; transformações físicas e químicas"
+      },
+      {
+        "titulo": "Energia, calor, ondas, eletricidade, magnetismo e movimento",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "energia, calor e temperatura; ondas, luz e som; eletricidade e magnetismo; força e movimento"
+      },
+      {
+        "titulo": "Organização celular, diversidade e evolução dos seres vivos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "organização celular; diversidade e classificação dos seres vivos; evolução"
+      },
+      {
+        "titulo": "Genética, corpo humano, saúde, reprodução e sexualidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "genética e hereditariedade; anatomia e fisiologia humana; saúde, alimentação, imunização, prevenção de doenças, reprodução e sexualidade em abordagem científica e adequada à etapa"
+      },
+      {
+        "titulo": "Ecologia, ciclos biogeoquímicos e biodiversidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ecologia, relações ecológicas, ciclos biogeoquímicos e biodiversidade"
+      },
+      {
+        "titulo": "Universo, Sistema Solar e movimentos da Terra e da Lua",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "origem e estrutura do Universo; Sistema Solar; movimentos da Terra e da Lua; estações do ano"
+      },
+      {
+        "titulo": "Atmosfera, hidrosfera, geosfera, clima e dinâmica do planeta",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "atmosfera, hidrosfera, geosfera; clima, recursos naturais e dinâmica do planeta"
+      },
+      {
+        "titulo": "Educação ambiental e sustentabilidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Educação ambiental, sustentabilidade, saneamento, resíduos, consumo consciente, mudanças climáticas e questões socioambientais locais e globais"
+      },
+      {
+        "titulo": "Ensino por investigação e comunicação científica",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "problematização, hipóteses, observação, experimentação, modelização, análise e representação de dados, argumentação e comunicação de resultados"
+      },
+      {
+        "titulo": "Planejamento de atividades práticas e segurança experimental",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "planejamento de sequências, projetos e atividades práticas; segurança em laboratório e em atividades experimentais"
+      },
+      {
+        "titulo": "Leitura e interpretação de textos, imagens, tabelas e gráficos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "leitura de textos científicos, imagens, tabelas, gráficos e situações-problema"
+      },
+      {
+        "titulo": "Interdisciplinaridade, inclusão, avaliação e especificidades da EJA",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "interdisciplinaridade, inclusão, acessibilidade curricular, avaliação e especificidades da EJA"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "CARVALHO, Anna Maria Pessoa de (org.)",
+        "obra": "Ensino de Ciências por investigação: condições para implementação em sala de aula",
+        "ano": 2013,
+        "capitulos": null
+      },
+      {
+        "autor": "DELIZOICOV, Demétrio; ANGOTTI, José André; PERNAMBUCO, Marta Maria",
+        "obra": "Ensino de Ciências: fundamentos e métodos",
+        "ano": 2018,
+        "capitulos": null
+      },
+      {
+        "autor": "SASSERON, Lúcia Helena; CARVALHO, Anna Maria Pessoa de",
+        "obra": "Alfabetização científica: uma revisão bibliográfica",
+        "ano": 2011,
+        "capitulos": null
+      },
+      {
+        "autor": "VILANOVA, Rita; MARTINS, Isabel",
+        "obra": "Educação em Ciências e Educação de Jovens e Adultos: pela necessidade do diálogo entre campos e práticas",
+        "ano": 2008,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-ed-especial-di": {
+    "materia": "Conhecimentos Específicos – Professor III Educação Especial (Deficiência Intelectual)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2624,
+    "assuntos": [
+      {
+        "titulo": "Educação Especial inclusiva: fundamentos, direitos e enfrentamento do capacitismo",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação Especial na perspectiva inclusiva: fundamentos, direitos, modelos de compreensão da deficiência, barreiras e enfrentamento do capacitismo."
+      },
+      {
+        "titulo": "Deficiência intelectual e compreensão das necessidades educacionais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Deficiência intelectual: conceituação, desenvolvimento, funcionamento intelectual, comportamento adaptativo, comunicação, linguagem, interação social, aprendizagem, autonomia e participação"
+      },
+      {
+        "titulo": "Política Nacional de Educação Especial Inclusiva e Rede Nacional",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Política Nacional de Educação Especial Inclusiva e Rede Nacional de Educação Especial Inclusiva."
+      },
+      {
+        "titulo": "Atendimento Educacional Especializado: organização, oferta e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Atendimento Educacional Especializado – AEE: caráter complementar ou suplementar, objetivos, organização, planejamento, execução, registro, acompanhamento e avaliação"
+      },
+      {
+        "titulo": "Avaliação pedagógica, estudo de caso, PAEE e PEI",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Avaliação pedagógica e estudo de caso; identificação de potencialidades, barreiras e necessidades de apoio; Plano de Atendimento Educacional Especializado – PAEE e Plano Educacional Individualizado – PEI"
+      },
+      {
+        "titulo": "Acessibilidade curricular e recursos de apoio à aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Acessibilidade curricular, adaptações razoáveis, desenho universal para a aprendizagem, recursos pedagógicos acessíveis, tecnologia assistiva e comunicação aumentativa e alternativa"
+      },
+      {
+        "titulo": "Estratégias pedagógicas e apoios para estudantes com deficiência intelectual",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estratégias pedagógicas para estudantes com deficiência intelectual: mediação, apoios graduados, análise de tarefas, instrução clara e sistemática, recursos visuais"
+      },
+      {
+        "titulo": "Alfabetização, numeramento, autonomia e participação social",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ensino de conceitos, alfabetização, numeramento, habilidades acadêmicas funcionais, autonomia e participação social."
+      },
+      {
+        "titulo": "Materiais acessíveis e avaliação inclusiva individualizada",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Produção e adaptação de materiais; avaliação inclusiva e acompanhamento individualizado"
+      },
+      {
+        "titulo": "Ensino colaborativo e articulação com família e rede intersetorial",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ensino colaborativo; articulação com professores da classe comum, família, equipe escolar e rede intersetorial."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Rita Bersch",
+        "obra": "Introdução à tecnologia assistiva",
+        "ano": 2017,
+        "capitulos": null
+      },
+      {
+        "autor": "Maria Teresa Eglér Mantoan",
+        "obra": "Inclusão escolar: o que é? Por quê? Como fazer?",
+        "ano": 2015,
+        "capitulos": null
+      },
+      {
+        "autor": "Enicéia Gonçalves Mendes; Carla Ariela Rios Vilaronga; Ana Paula Zerbato",
+        "obra": "Ensino colaborativo como apoio à inclusão escolar: unindo esforços entre educação comum e especial",
+        "ano": 2014,
+        "capitulos": null
+      },
+      {
+        "autor": "Márcia Denise Pletsch",
+        "obra": "Repensando a inclusão escolar: diretrizes políticas, práticas curriculares e deficiência intelectual",
+        "ano": 2014,
+        "capitulos": null
+      },
+      {
+        "autor": "Ana Paula Zerbato; Enicéia Gonçalves Mendes",
+        "obra": "Desenho universal para a aprendizagem como estratégia de inclusão escolar",
+        "ano": 2018,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-ed-fisica": {
+    "materia": "Conhecimentos Específicos – Professor III Educação Física",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1897,
+    "assuntos": [
+      {
+        "titulo": "Fundamentos da Educação Física escolar e cultura corporal de movimento",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação Física escolar: fundamentos históricos, sociais, culturais e pedagógicos; cultura corporal de movimento"
+      },
+      {
+        "titulo": "Corpo, movimento, ludicidade, expressão e aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "corpo, movimento, ludicidade, expressão e aprendizagem"
+      },
+      {
+        "titulo": "Educação Física na Educação Infantil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Educação Infantil: experiências corporais, brincadeiras, interações, gestos e movimentos em articulação com os campos de experiências"
+      },
+      {
+        "titulo": "Brincadeiras, jogos e esportes no Ensino Fundamental e na EJA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Ensino Fundamental e EJA: brincadeiras e jogos; esportes de marca, precisão, campo e taco, rede/parede, invasão, técnico-combinatórios e de combate"
+      },
+      {
+        "titulo": "Ginásticas, danças, lutas e práticas corporais de aventura e culturais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ginásticas; danças; lutas; práticas corporais de aventura; práticas corporais de povos indígenas e de matrizes africanas e afro-brasileiras"
+      },
+      {
+        "titulo": "Corpo, atividade física, saúde, lazer e qualidade de vida",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Corpo, atividade física, saúde, lazer e qualidade de vida"
+      },
+      {
+        "titulo": "Esporte escolar, participação, cooperação e competição",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "esporte escolar, participação, cooperação, competição e respeito às diferenças"
+      },
+      {
+        "titulo": "Planejamento, metodologias, organização e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Planejamento, metodologias, organização de espaços, tempos e materiais e avaliação"
+      },
+      {
+        "titulo": "Inclusão, acessibilidade e adaptação das práticas para estudantes com deficiência",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Inclusão, acessibilidade e adaptação das práticas para estudantes com deficiência"
+      },
+      {
+        "titulo": "Segurança e prevenção de acidentes nas práticas corporais",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "segurança e prevenção de acidentes"
+      },
+      {
+        "titulo": "Interdisciplinaridade, ética, convivência e diversidade cultural",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Interdisciplinaridade, projetos, ética, convivência, diversidade cultural e enfrentamento de preconceitos e discriminações"
+      },
+      {
+        "titulo": "Uso crítico e pedagógico de recursos digitais na Educação Física",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "uso crítico e pedagogicamente adequado de recursos digitais, sem prejuízo da experiência corporal e da interação presencial"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Suraya Cristina Darido; Irene Conceição Andrade Rangel (coord.)",
+        "obra": "Educação Física na escola: implicações para a prática pedagógica",
+        "ano": 2011,
+        "capitulos": null
+      },
+      {
+        "autor": "Fernando Jaime González; Alex Branco Fraga",
+        "obra": "Afazeres da Educação Física na escola: planejar, ensinar, partilhar",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Elenor Kunz",
+        "obra": "Transformação didático-pedagógica do esporte",
+        "ano": 2020,
+        "capitulos": null
+      },
+      {
+        "autor": "Marcos Garcia Neira",
+        "obra": "Educação Física cultural: inspiração e prática pedagógica",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "Carmen Lúcia Soares et al.",
+        "obra": "Metodologia do ensino de Educação Física",
+        "ano": 2012,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-geografia": {
+    "materia": "Conhecimentos Específicos – Professor III Geografia",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1972,
+    "assuntos": [
+      {
+        "titulo": "Educação geográfica, conceitos e raciocínio geográfico",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação geográfica nos anos finais do Ensino Fundamental e na Educação de Jovens e Adultos; espaço geográfico, lugar, paisagem, território, região, rede, escala e natureza; pensamento espacial e raciocínio geográfico."
+      },
+      {
+        "titulo": "Cartografia e geotecnologias",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Cartografia: orientação, localização, coordenadas geográficas, projeções, escalas, legendas, mapas temáticos, croquis, plantas, gráficos, tabelas, fotografias, imagens orbitais e geotecnologias."
+      },
+      {
+        "titulo": "Elementos e dinâmicas da Geografia física",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Geografia física: estrutura geológica, relevo, solos, clima, hidrografia, vegetação, biomas e dinâmica ambiental"
+      },
+      {
+        "titulo": "Riscos, mudanças climáticas e sustentabilidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "riscos, desastres, mudanças climáticas, recursos naturais e sustentabilidade."
+      },
+      {
+        "titulo": "População, migrações e urbanização",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "população, demografia, migrações, urbanização, redes urbanas"
+      },
+      {
+        "titulo": "Economia, globalização e desigualdades socioespaciais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "industrialização, agropecuária, energia, transportes, comércio, serviços, trabalho, globalização, geopolítica, desigualdades socioespaciais e direito à cidade."
+      },
+      {
+        "titulo": "Brasil, Estado de São Paulo e Baixada Santista",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Formação territorial e regionalização do Brasil; Estado de São Paulo; Município de Praia Grande e Região Metropolitana da Baixada Santista"
+      },
+      {
+        "titulo": "Metodologias e práticas de ensino de Geografia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ensino de Geografia: problematização, investigação, estudo do meio, trabalho de campo, leitura e produção de representações espaciais"
+      },
+      {
+        "titulo": "Inclusão, avaliação e tecnologias no ensino de Geografia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "interdisciplinaridade, inclusão, acessibilidade curricular, avaliação e especificidades da EJA; uso crítico de dados e tecnologias digitais."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Sonia Castellar; Jerusa Vilhena",
+        "obra": "Ensino de Geografia",
+        "ano": 2010,
+        "capitulos": null
+      },
+      {
+        "autor": "Antônio Carlos Castrogiovanni et al. (org.)",
+        "obra": "Ensino de Geografia: práticas e textualizações no cotidiano",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Lana de Souza Cavalcanti",
+        "obra": "Geografia, escola e construção de conhecimentos",
+        "ano": 1998,
+        "capitulos": null
+      },
+      {
+        "autor": "Elza Yasuko Passini",
+        "obra": "Alfabetização cartográfica e a aprendizagem de Geografia",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Milton Santos",
+        "obra": "A natureza do espaço: técnica e tempo, razão e emoção",
+        "ano": 2006,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-historia": {
+    "materia": "Conhecimentos Específicos – Professor III História",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1866,
+    "assuntos": [
+      {
+        "titulo": "Ensino de História nos anos finais e na EJA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Ensino de História nos anos finais do Ensino Fundamental e na Educação de Jovens e Adultos."
+      },
+      {
+        "titulo": "Conhecimento histórico: conceitos, fontes e relações temporais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "tempo, temporalidades, duração, simultaneidade, permanências e mudanças; sujeitos históricos; memória, identidade, patrimônio, fontes, evidências, narrativas, causalidades, comparação, contextualização e relações entre passado e presente."
+      },
+      {
+        "titulo": "História Antiga, Medieval, Moderna e Contemporânea",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "História Antiga, Medieval, Moderna e Contemporânea em articulação com os objetos de conhecimento e habilidades curriculares da etapa."
+      },
+      {
+        "titulo": "História da África, diásporas e culturas afro-brasileiras",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "História da África e dos povos africanos; diásporas, escravização, resistências e culturas afro-brasileiras"
+      },
+      {
+        "titulo": "História e culturas dos povos indígenas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "história e culturas dos povos indígenas antes e depois da colonização, direitos e protagonismos contemporâneos."
+      },
+      {
+        "titulo": "História do Brasil: da colonização às transformações contemporâneas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "História do Brasil: povos originários; colonização; escravidão; independência; Império; abolição; República; cidadania, trabalho, migrações, democracia, autoritarismos, movimentos sociais e transformações contemporâneas."
+      },
+      {
+        "titulo": "História local e regional: Praia Grande, Baixada Santista e São Paulo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "História local e regional: Município de Praia Grande, Baixada Santista e Estado de São Paulo."
+      },
+      {
+        "titulo": "Direitos humanos, diversidade e grupos historicamente silenciados",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Direitos humanos, diversidade e grupos historicamente silenciados."
+      },
+      {
+        "titulo": "Investigação histórica e uso de diferentes fontes e recursos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "investigação, problematização, uso de relatos orais, documentos, imagens, objetos, mapas, literatura, patrimônio e recursos digitais"
+      },
+      {
+        "titulo": "Narrativas, argumentação, interdisciplinaridade, inclusão e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "produção de narrativas e argumentação; interdisciplinaridade, inclusão, avaliação e especificidades da EJA."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Circe Maria Fernandes Bittencourt",
+        "obra": "Ensino de História: fundamentos e métodos",
+        "ano": 2023,
+        "capitulos": null
+      },
+      {
+        "autor": "Luis Fernando Cerri",
+        "obra": "Ensino de História e consciência histórica: implicações didáticas de uma discussão contemporânea",
+        "ano": 2011,
+        "capitulos": null
+      },
+      {
+        "autor": "Leila Leite Hernandez",
+        "obra": "A África na sala de aula: visita à História contemporânea",
+        "ano": 2005,
+        "capitulos": null
+      },
+      {
+        "autor": "Maria Auxiliadora Schmidt; Marlene Cainelli",
+        "obra": "Ensinar História",
+        "ano": 2009,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-arte": {
+    "materia": "Conhecimentos Específicos – Professor III Educação Artística",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1961,
+    "assuntos": [
+      {
+        "titulo": "Arte como conhecimento, linguagem e produção cultural",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Arte como área de conhecimento, linguagem, expressão, experiência estética e produção cultural"
+      },
+      {
+        "titulo": "Linguagens artísticas, elementos e processos de criação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Artes visuais, dança, música, teatro e artes integradas: elementos constitutivos, materialidades, técnicas, suportes, processos de criação"
+      },
+      {
+        "titulo": "História da arte e manifestações artísticas em diferentes culturas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "História das artes e manifestações artísticas em diferentes tempos e culturas, com ênfase nas produções brasileiras, africanas, afro-brasileiras, indígenas"
+      },
+      {
+        "titulo": "Cultura visual, leitura de imagens e patrimônio cultural",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Cultura visual, leitura de imagens, educação do olhar, repertório e crítica; patrimônio cultural material e imaterial"
+      },
+      {
+        "titulo": "Criação, fruição, reflexão e mediação cultural",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Processos de criação individual e coletiva; fruição, reflexão, estesia, expressão e mediação cultural"
+      },
+      {
+        "titulo": "Ensino de Arte, planejamento e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Ensino de Arte nos anos finais do Ensino Fundamental e na EJA: planejamento, sequências, projetos, interdisciplinaridade, documentação e avaliação"
+      },
+      {
+        "titulo": "Abordagem Triangular e práticas contemporâneas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Abordagem Triangular e práticas contemporâneas"
+      },
+      {
+        "titulo": "Inclusão, acessibilidade e adaptação de materiais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "inclusão, acessibilidade e adaptação de materiais"
+      },
+      {
+        "titulo": "Tecnologias digitais e produção multimodal em Arte",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "tecnologias digitais e produção multimodal"
+      },
+      {
+        "titulo": "Direitos autorais, uso ético de imagens e diversidade cultural",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "direitos autorais, uso ético de imagens e respeito à diversidade cultural"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Ana Mae Barbosa; Fernanda Pereira da Cunha (org.)",
+        "obra": "Abordagem Triangular no ensino das artes e culturas visuais",
+        "ano": 2010,
+        "capitulos": null
+      },
+      {
+        "autor": "Maria Heloísa Corrêa de Toledo Ferraz; Maria Felisminda de Rezende e Fusari",
+        "obra": "Metodologia do ensino de Arte: fundamentos e proposições",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "Rosa Iavelberg",
+        "obra": "Para gostar de aprender Arte: sala de aula e formação de professores",
+        "ano": 2003,
+        "capitulos": null
+      },
+      {
+        "autor": "Isabel A. Marques",
+        "obra": "Dançando na escola",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Maura Penna",
+        "obra": "Música(s) e seu ensino",
+        "ano": 2018,
+        "capitulos": null
+      },
+      {
+        "autor": "Viola Spolin",
+        "obra": "Jogos teatrais na sala de aula: um manual para o professor",
+        "ano": 2007,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-ingles": {
+    "materia": "Conhecimentos Específicos – Professor III Inglês",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2037,
+    "assuntos": [
+      {
+        "titulo": "Inglês como língua franca e diversidade linguística",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Inglês como língua franca; interculturalidade, diversidade linguística, variação e usos sociais"
+      },
+      {
+        "titulo": "Letramentos, multiletramentos e letramento crítico",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "letramentos, multiletramentos e letramento crítico"
+      },
+      {
+        "titulo": "Compreensão de textos e construção de sentidos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Compreensão de textos escritos, orais, digitais e multimodais; identificação de tema, finalidade, informações explícitas e implícitas, inferências"
+      },
+      {
+        "titulo": "Gêneros textuais e situações comunicativas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "gêneros e situações comunicativas"
+      },
+      {
+        "titulo": "Produção e interação oral e escrita",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Produção e interação oral e escrita; planejamento, textualização, revisão e adequação ao contexto"
+      },
+      {
+        "titulo": "Vocabulário, semântica e pronúncia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Vocabulário, semântica, formação de palavras, pronúncia, ritmo e entonação"
+      },
+      {
+        "titulo": "Morfossintaxe da língua inglesa em contexto",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "tempos e aspectos verbais, verbos modais, voz ativa e passiva, condicionais, discurso direto e indireto"
+      },
+      {
+        "titulo": "Abordagens comunicativas, ensino por tarefas, gêneros e projetos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Abordagem comunicativa, ensino por tarefas, gêneros e projetos"
+      },
+      {
+        "titulo": "Planejamento, materiais didáticos e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "planejamento, sequências, seleção e produção de materiais e avaliação diagnóstica e formativa"
+      },
+      {
+        "titulo": "Literatura e manifestações culturais de países e comunidades de língua inglesa",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "literatura e manifestações culturais de países e comunidades de Língua Inglesa, sem estereótipos"
+      },
+      {
+        "titulo": "Recursos digitais, educação midiática, inclusão e acessibilidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "recursos digitais e audiovisuais, educação midiática, inclusão e acessibilidade"
+      },
+      {
+        "titulo": "Especificidades da Educação de Jovens e Adultos",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "especificidades da EJA"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Ana Paula Martinez Duboc",
+        "obra": "Atitude curricular: letramentos críticos nas brechas da sala de aula de línguas estrangeiras",
+        "ano": 2015,
+        "capitulos": null
+      },
+      {
+        "autor": "Jeremy Harmer",
+        "obra": "The practice of English language teaching",
+        "ano": 2015,
+        "capitulos": null
+      },
+      {
+        "autor": "Diane Larsen-Freeman; Marti Anderson",
+        "obra": "Techniques and principles in language teaching",
+        "ano": 2011,
+        "capitulos": null
+      },
+      {
+        "autor": "I. S. P. Nation",
+        "obra": "Learning vocabulary in another language",
+        "ano": 2013,
+        "capitulos": null
+      },
+      {
+        "autor": "Roxane Rojo; Eduardo Moura (org.)",
+        "obra": "Multiletramentos na escola",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "Scott Thornbury",
+        "obra": "How to teach grammar",
+        "ano": 1999,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-lingua-portuguesa": {
+    "materia": "Conhecimentos Específicos – Professor III Língua Portuguesa",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2377,
+    "assuntos": [
+      {
+        "titulo": "Concepções de linguagem, língua, texto, discurso e gramática",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Concepções de linguagem, língua, texto, discurso, gramática, alfabetização e letramento"
+      },
+      {
+        "titulo": "Alfabetização, letramento e ensino de Língua Portuguesa na EJA",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "alfabetização e letramento; ensino de Língua Portuguesa nos anos finais do Ensino Fundamental e na Educação de Jovens e Adultos."
+      },
+      {
+        "titulo": "Práticas de linguagem e estratégias de leitura",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Práticas de linguagem: leitura/escuta, produção de textos, oralidade e análise linguística/semiótica; estratégias de leitura, inferência, compreensão, interpretação, argumentação e formação do leitor crítico"
+      },
+      {
+        "titulo": "Gêneros, campos de atuação e situações comunicativas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "gêneros orais, escritos, digitais e multissemióticos; campos de atuação e situações comunicativas."
+      },
+      {
+        "titulo": "Produção textual e etapas do processo de escrita",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Produção textual conforme finalidade, interlocutor, suporte e circulação; planejamento, textualização, revisão, reescrita, edição e retextualização."
+      },
+      {
+        "titulo": "Textualidade, coesão, coerência e progressão temática",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Textualidade: coesão, coerência, intertextualidade, referenciação, progressão temática e relações lógico-semânticas."
+      },
+      {
+        "titulo": "Fonética, fonologia, ortografia e acentuação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fonética e fonologia; ortografia e acentuação"
+      },
+      {
+        "titulo": "Morfologia, formação de palavras e classes gramaticais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "morfologia e formação de palavras; classes de palavras"
+      },
+      {
+        "titulo": "Sintaxe da oração e do período",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "sintaxe da oração e do período; coordenação e subordinação"
+      },
+      {
+        "titulo": "Concordância, regência, crase, colocação pronominal e pontuação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "concordância, regência, crase, colocação pronominal e pontuação"
+      },
+      {
+        "titulo": "Semântica, pragmática e efeitos de sentido",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "semântica, pragmática, efeitos de sentido e figuras de linguagem"
+      },
+      {
+        "titulo": "Literaturas de língua portuguesa e formação do leitor",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "gêneros, movimentos, autores e obras em articulação com a formação do leitor; repertórios afro-brasileiros, africanos, indígenas e juvenis."
+      },
+      {
+        "titulo": "Multiletramentos, educação midiática e uso ético das tecnologias",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Multiletramentos, educação midiática e uso ético das tecnologias"
+      },
+      {
+        "titulo": "Planejamento, avaliação, inclusão e acessibilidade no ensino",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "planejamento, projetos, avaliação, recomposição, inclusão, acessibilidade e especificidades da EJA."
+      },
+      {
+        "titulo": "Variação linguística, norma-padrão e preconceito linguístico",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "variação linguística, norma-padrão e enfrentamento do preconceito linguístico."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Marcos Bagno",
+        "obra": "Preconceito linguístico",
+        "ano": 2015,
+        "capitulos": null
+      },
+      {
+        "autor": "Evanildo Bechara",
+        "obra": "Moderna gramática portuguesa",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "Teresa Colomer",
+        "obra": "Andar entre livros: a leitura literária na escola",
+        "ano": 2007,
+        "capitulos": null
+      },
+      {
+        "autor": "Angela Kleiman",
+        "obra": "Texto e leitor: aspectos cognitivos da leitura",
+        "ano": 2011,
+        "capitulos": null
+      },
+      {
+        "autor": "Ingedore Villaça Koch; Vanda Maria Elias",
+        "obra": "Ler e compreender: os sentidos do texto",
+        "ano": 2015,
+        "capitulos": null
+      },
+      {
+        "autor": "Luiz Antônio Marcuschi",
+        "obra": "Da fala para a escrita: atividades de retextualização",
+        "ano": 2023,
+        "capitulos": null
+      },
+      {
+        "autor": "Roxane Rojo",
+        "obra": "Letramentos múltiplos, escola e inclusão social",
+        "ano": 2009,
+        "capitulos": null
+      },
+      {
+        "autor": "Luiz Carlos Travaglia",
+        "obra": "Gramática e interação: uma proposta para o ensino de gramática",
+        "ano": 2023,
+        "capitulos": null
+      }
+    ]
+  },
+  "p3-matematica": {
+    "materia": "Conhecimentos Específicos – Professor III Matemática",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2438,
+    "assuntos": [
+      {
+        "titulo": "Educação matemática, numeramento e letramento matemático",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Educação Matemática nos anos finais do Ensino Fundamental e na Educação de Jovens e Adultos; numeramento, letramento matemático"
+      },
+      {
+        "titulo": "Números e operações",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Números: naturais, inteiros, racionais, irracionais e reais; sistemas de numeração; divisibilidade; frações, decimais, razão, proporção, porcentagem, juros simples"
+      },
+      {
+        "titulo": "Álgebra, proporcionalidade, sequências e funções",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Álgebra: linguagem algébrica, expressões, produtos notáveis, fatoração, equações, inequações e sistemas; proporcionalidade; sequências; funções afim e quadrática em nível adequado à etapa."
+      },
+      {
+        "titulo": "Geometria plana e espacial",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Geometria: figuras planas e espaciais, propriedades, construções, congruência, semelhança, Teorema de Pitágoras, perímetro, área, volume, localização, plano cartesiano, simetria e transformações."
+      },
+      {
+        "titulo": "Grandezas, medidas e sistema monetário",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Grandezas e medidas; sistema monetário."
+      },
+      {
+        "titulo": "Estatística e probabilidade",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estatística e probabilidade: coleta, organização, representação e interpretação de dados; tabelas e gráficos; média, mediana e moda; princípios elementares de probabilidade."
+      },
+      {
+        "titulo": "Resolução de problemas e processos investigativos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução e elaboração de problemas; investigação, modelagem, experimentação, comunicação, argumentação e validação"
+      },
+      {
+        "titulo": "História da Matemática, etnomatemática e práticas socioculturais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "história da Matemática, etnomatemática e práticas socioculturais"
+      },
+      {
+        "titulo": "Jogos, materiais manipuláveis, tecnologias e representações",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "jogos, materiais manipuláveis, tecnologias e diferentes representações."
+      },
+      {
+        "titulo": "Planejamento e organização do ensino de Matemática",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Planejamento, sequências, projetos e interdisciplinaridade; mediação e sistematização"
+      },
+      {
+        "titulo": "Avaliação, análise de erros e acompanhamento da aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "avaliação diagnóstica e formativa; análise de estratégias e erros; registros, acompanhamento e recomposição"
+      },
+      {
+        "titulo": "Inclusão, acessibilidade, educação digital e especificidades da EJA",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "inclusão, acessibilidade, educação digital e especificidades da EJA."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Marcelo Almeida Bairral; Mercedes Carvalho (org.)",
+        "obra": "Dispositivos móveis no ensino de Matemática: tablets & smartphones",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "Helena Noronha Cury",
+        "obra": "Análise de erros: o que podemos aprender com as respostas dos alunos",
+        "ano": 2007,
+        "capitulos": null
+      },
+      {
+        "autor": "Ubiratan D’Ambrosio",
+        "obra": "Educação matemática: da teoria à prática",
+        "ano": 2018,
+        "capitulos": null
+      },
+      {
+        "autor": "Maria da Conceição Ferreira Reis Fonseca",
+        "obra": "Educação matemática de jovens e adultos: especificidades, desafios e contribuições",
+        "ano": 2007,
+        "capitulos": null
+      },
+      {
+        "autor": "Lourdes de la Rosa Onuchic; Norma Suely Gomes Allevato; Fabiane Cristina Höpner Noguti; Andresa Maria Justulin (org.)",
+        "obra": "Resolução de problemas: teoria e prática",
+        "ano": 2021,
+        "capitulos": null
+      },
+      {
+        "autor": "Kátia Stocco Smole; Maria Ignez Diniz",
+        "obra": "Ler, escrever e resolver problemas: habilidades básicas para aprender Matemática",
+        "ano": 2001,
+        "capitulos": null
+      }
+    ]
+  }
+}

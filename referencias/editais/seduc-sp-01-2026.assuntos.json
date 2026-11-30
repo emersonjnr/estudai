@@ -1,0 +1,1975 @@
+{
+  "gestao": {
+    "materia": "Gestão de sala de aula (10 questões, comuns a todos)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 3241,
+    "assuntos": [
+      {
+        "titulo": "Planejamento e organização do trabalho pedagógico",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Planejamento do ensino e organização do trabalho pedagógico."
+      },
+      {
+        "titulo": "Gestão do tempo e do espaço pedagógico",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Organização e gestão do tempo e do espaço pedagógico."
+      },
+      {
+        "titulo": "Condução do ensino e engajamento dos estudantes",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estratégias de condução do ensino e de engajamento dos estudantes na aprendizagem."
+      },
+      {
+        "titulo": "Metodologias ativas, participação e colaboração",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Metodologias ativas e estratégias de participação e colaboração em sala de aula."
+      },
+      {
+        "titulo": "Mediação de conflitos e gestão do comportamento",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Mediação de conflitos e gestão do comportamento discente."
+      },
+      {
+        "titulo": "Ambiente de aprendizagem, respeito e cooperação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Construção de um ambiente de aprendizagem pautado no respeito mútuo, na cooperação e na responsabilidade."
+      },
+      {
+        "titulo": "Comunicação, orientação e intervenção docente",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estratégias de comunicação, orientação e intervenção docente em sala de aula."
+      },
+      {
+        "titulo": "Avaliação e acompanhamento da aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Práticas avaliativas e estratégias de acompanhamento da aprendizagem."
+      },
+      {
+        "titulo": "Inclusão, diversidade e adequação das práticas pedagógicas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Inclusão, diversidade e adequação das práticas pedagógicas às necessidades dos estudantes."
+      },
+      {
+        "titulo": "Cognição, memória e prática em Willingham",
+        "tipo": "autor_obra",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Capítulo 1 – A mente não foi projetada para pensar"
+      },
+      {
+        "titulo": "Técnicas de planejamento, participação e gestão da sala em Lemov",
+        "tipo": "autor_obra",
+        "prioridade": "alta",
+        "trecho_do_edital": "Técnica 2 – Planeje para o erro (p. 49–53); 1.2. Técnica 4 – Planeje em dobro (p. 58–62)."
+      },
+      {
+        "titulo": "Articulação entre planejamento, currículo, ensino e avaliação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Articulação entre planejamento, currículo, metodologias de ensino, práticas didáticas e avaliação, em consonância com as diretrizes educacionais vigentes."
+      },
+      {
+        "titulo": "Gestão da sala de aula, normas, tempo e motivação em Weinstein e Novodvorsky",
+        "tipo": "autor_obra",
+        "prioridade": "media",
+        "trecho_do_edital": "Capítulo 4 – Estabelecendo normas de comportamento; 2. Capítulo 7 – Aproveitando ao máximo o tempo de sala de aula;"
+      },
+      {
+        "titulo": "Planejamento reverso e avaliação em Wiggins e McTighe",
+        "tipo": "autor_obra",
+        "prioridade": "media",
+        "trecho_do_edital": "Capítulo 1 – Planejamento reverso; 2. Capítulo 7 – Pensando como um avaliador."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "Carol Simon Weinstein; Ingrid Novodvorsky",
+        "obra": "Gestão da sala de aula: lições da pesquisa e da prática para trabalhar com adolescentes",
+        "ano": 2015,
+        "capitulos": "Capítulo 4 – Estabelecendo normas de comportamento; Capítulo 7 – Aproveitando ao máximo o tempo de sala de aula; Capítulo 8 – Aumentando a motivação dos alunos."
+      },
+      {
+        "autor": "Grant Wiggins; Jay McTighe",
+        "obra": "Planejamento para a compreensão: alinhando currículo, avaliação e ensino por meio da prática do planejamento reverso",
+        "ano": 2019,
+        "capitulos": "Capítulo 1 – Planejamento reverso; Capítulo 7 – Pensando como um avaliador."
+      },
+      {
+        "autor": "Daniel T. Willingham",
+        "obra": "Por que os alunos não gostam da escola? Respostas da ciência cognitiva para tornar a sala de aula mais atrativa e efetiva",
+        "ano": 2011,
+        "capitulos": "Capítulo 1 – A mente não foi projetada para pensar; Capítulo 3 – A memória é o resíduo do pensamento; Capítulo 5 – É preciso praticar para adquirir habilidades."
+      },
+      {
+        "autor": "Doug Lemov",
+        "obra": "Aula nota 10 3.0: 63 técnicas para melhorar a gestão da sala de aula",
+        "ano": 2023,
+        "capitulos": "Capítulo 2: técnicas 2 e 4; Capítulo 3: técnicas 6 e 12; Capítulo 4: técnicas 15, 16 e 17; Capítulo 5: técnica 26; Capítulo 7: técnicas 33 e 34; Capítulo 8: técnica 38; Capítulo 9: técnica 43; Capítulo 11: técnicas 52, 53, 54, 55 e 58; Capítulo 12: técnicas 59 e 60."
+      }
+    ]
+  },
+  "ciencias": {
+    "materia": "Conhecimentos específicos – Ciências",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2173,
+    "assuntos": [
+      {
+        "titulo": "Misturas, propriedades dos materiais, estados físicos e modelo de partículas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estados físicos da matéria e mudanças de estado; modelo de partículas."
+      },
+      {
+        "titulo": "Transformações físicas e químicas e materiais sintéticos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Transformações físicas e químicas da matéria; materiais sintéticos, suas aplicações e propriedades."
+      },
+      {
+        "titulo": "Modelos atômicos e estrutura da matéria",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Modelos atômicos e estrutura da matéria."
+      },
+      {
+        "titulo": "Equações químicas, balanceamento e leis ponderais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Transformações químicas: representação, balanceamento de equações e leis ponderais."
+      },
+      {
+        "titulo": "Calor, temperatura e propagação do calor",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Calor, temperatura, formas de propagação do calor e equilíbrio térmico."
+      },
+      {
+        "titulo": "Máquinas simples, máquinas térmicas e combustíveis",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Máquinas simples, máquinas térmicas e história dos combustíveis."
+      },
+      {
+        "titulo": "Energia, circuitos elétricos e consumo consciente",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fontes e formas de energia; transformações de energia; circuitos elétricos; consumo e uso consciente da energia elétrica."
+      },
+      {
+        "titulo": "Radiações eletromagnéticas, aplicações, benefícios e riscos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Radiações eletromagnéticas e suas aplicações na saúde, benefícios e riscos."
+      },
+      {
+        "titulo": "Células e níveis de organização biológica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Célula como unidade estrutural e funcional dos seres vivos; níveis de organização biológica."
+      },
+      {
+        "titulo": "Anatomia, fisiologia e integração dos sistemas do corpo humano",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Anatomia e fisiologia humana; sistemas do corpo humano e sua integração."
+      },
+      {
+        "titulo": "Nutrição, saúde e prevenção de doenças",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Nutrição, alimentação, saúde, prevenção de doenças, programas e indicadores de saúde pública."
+      },
+      {
+        "titulo": "Reprodução, sexualidade e saúde sexual e reprodutiva",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Processos reprodutivos, sexualidade, puberdade e saúde sexual e reprodutiva."
+      },
+      {
+        "titulo": "Hereditariedade e evolução",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Hereditariedade, mecanismos básicos de transmissão de características, ideias evolucionistas, seleção natural e evidências da evolução."
+      },
+      {
+        "titulo": "Ecossistemas, relações ecológicas e biodiversidade",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Diversidade dos ecossistemas; relações ecológicas; cadeias e teias alimentares; fluxo de energia e biodiversidade."
+      },
+      {
+        "titulo": "Impactos ambientais, sustentabilidade e alterações climáticas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fenômenos naturais, riscos e desastres; ações humanas e impactos ambientais; conservação da biodiversidade e sustentabilidade."
+      },
+      {
+        "titulo": "Terra, movimentos, fases da Lua e estações do ano",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sistema Sol, Terra e Lua: movimentos relativos, fases da Lua, eclipses e estações do ano."
+      },
+      {
+        "titulo": "Sistema Solar e Universo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Composição, estrutura e localização do Sistema Solar no Universo."
+      },
+      {
+        "titulo": "Tempo atmosférico, clima e variáveis meteorológicas",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Tempo atmosférico, clima e variáveis meteorológicas."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "educacao-fisica": {
+    "materia": "Conhecimentos específicos – Educação Física",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2588,
+    "assuntos": [
+      {
+        "titulo": "Esportes paralímpicos e inclusão de pessoas com deficiência",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Esportes paralímpicos: modalidades, regras, adaptações e inclusão de pessoas com deficiência."
+      },
+      {
+        "titulo": "Esportes pouco praticados no Brasil",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Esportes pouco praticados no Brasil: características, regras e estratégias."
+      },
+      {
+        "titulo": "Transformações do esporte, mídia e indústria cultural",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Organização, transformações históricas, profissionalização, espetacularização e mídia no esporte."
+      },
+      {
+        "titulo": "Jogos e brincadeiras populares e tradicionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Jogos e brincadeiras populares e tradicionais: características e manifestações culturais."
+      },
+      {
+        "titulo": "Jogos de tabuleiro, jogos eletrônicos e cultura digital",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Jogos de tabuleiro e jogos eletrônicos: regras, estratégias e transformações relacionadas às tecnologias."
+      },
+      {
+        "titulo": "Lutas do Brasil e do mundo",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Lutas do Brasil e do mundo: fundamentos, estratégias, regras, contextos históricos e culturais e procedimentos de segurança."
+      },
+      {
+        "titulo": "Danças urbanas e danças de salão",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Danças urbanas e danças de salão: ritmos, gestos, técnicas, coreografias e contextos socioculturais."
+      },
+      {
+        "titulo": "Identidade cultural, diversidade e preconceitos nas práticas corporais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Práticas corporais, identidade cultural, estereótipos e preconceitos."
+      },
+      {
+        "titulo": "Ginásticas de condicionamento, conscientização corporal e para todos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ginástica de condicionamento físico, ginástica de conscientização corporal e ginástica para todos."
+      },
+      {
+        "titulo": "Capacidades físicas e práticas corporais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Capacidades físicas e suas relações com as práticas corporais."
+      },
+      {
+        "titulo": "Práticas corporais de aventura e segurança",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Práticas corporais de aventura na natureza e urbanas: características, equipamentos, segurança, prevenção de riscos e impactos ambientais."
+      },
+      {
+        "titulo": "Aventura, lazer, espaços e acesso às práticas corporais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Lazer, participação social e acesso às práticas corporais em diferentes espaços e contextos."
+      },
+      {
+        "titulo": "Atividade física, exercício, aptidão física e sedentarismo",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Atividade física, exercício físico, aptidão física e sedentarismo: conceitos e relações."
+      },
+      {
+        "titulo": "Treinamento físico e adaptações do organismo ao exercício",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Capacidades físicas, treinamento físico, princípios do treinamento e adaptações do organismo ao exercício."
+      },
+      {
+        "titulo": "Composição corporal, imagem corporal e padrões de beleza",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Composição corporal, imagem corporal e padrões de beleza."
+      },
+      {
+        "titulo": "Atividade física, qualidade de vida e prevenção de doenças",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Atividade física, qualidade de vida e prevenção de doenças crônicas não transmissíveis."
+      },
+      {
+        "titulo": "Saúde coletiva e fatores sociais, culturais e ambientais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Saúde individual e coletiva, práticas corporais e fatores sociais, culturais e ambientais que influenciam sua realização."
+      },
+      {
+        "titulo": "Modalidades e classificação dos esportes",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Esportes de invasão ou territoriais. Esportes de marca e de precisão. Esportes de rede ou parede, de quadra dividida e de campo e taco."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "fisica": {
+    "materia": "Conhecimentos específicos – Física",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2167,
+    "assuntos": [
+      {
+        "titulo": "Cinemática",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "grandezas do movimento, referencial, posição, deslocamento, velocidade e aceleração"
+      },
+      {
+        "titulo": "Dinâmica, trabalho e energia",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Leis de Newton, forças e suas aplicações; trabalho, potência e energia mecânica"
+      },
+      {
+        "titulo": "Hidrostática e hidrodinâmica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "pressão, densidade, empuxo, princípios de Pascal e de Arquimedes"
+      },
+      {
+        "titulo": "Gravitação universal e leis de Kepler",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "leis de Kepler, Lei da Gravitação Universal, campo gravitacional e movimentos de corpos celestes"
+      },
+      {
+        "titulo": "Astronomia e evolução do Universo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "modelos cosmológicos, expansão do Universo, estrelas, galáxias e sistema solar"
+      },
+      {
+        "titulo": "Termologia",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "temperatura, calor, equilíbrio térmico, escalas termométricas e processos de propagação do calor"
+      },
+      {
+        "titulo": "Termodinâmica e máquinas térmicas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "gases, trabalho e energia térmica; leis da Termodinâmica, transformações gasosas e máquinas térmicas"
+      },
+      {
+        "titulo": "Ondulatória",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "natureza, classificação e características das ondas; frequência, período, comprimento de onda"
+      },
+      {
+        "titulo": "Acústica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "natureza e propagação do som, altura, intensidade e timbre; fenômenos sonoros e aplicações tecnológicas"
+      },
+      {
+        "titulo": "Óptica geométrica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "propagação da luz, reflexão, refração, espelhos, lentes e formação de imagens"
+      },
+      {
+        "titulo": "Eletrostática",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "carga elétrica, processos de eletrização, força elétrica, campo elétrico e potencial elétrico"
+      },
+      {
+        "titulo": "Eletrodinâmica e circuitos elétricos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "corrente elétrica, tensão, resistência, potência e energia elétrica; Leis de Ohm, circuitos elétricos e consumo de energia"
+      },
+      {
+        "titulo": "Magnetismo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "ímãs, campo magnético e interação entre campos magnéticos e correntes elétricas"
+      },
+      {
+        "titulo": "Eletromagnetismo e aplicações",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "indução eletromagnética, produção e transformação de energia elétrica, geradores, motores e aplicações tecnológicas"
+      },
+      {
+        "titulo": "Física quântica",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "quantização da energia, dualidade onda-partícula e efeito fotoelétrico"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "geografia": {
+    "materia": "Conhecimentos específicos – Geografia",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2864,
+    "assuntos": [
+      {
+        "titulo": "Cartografia, orientação, coordenadas, escalas e mapas temáticos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Cartografia: representações da Terra, orientação, coordenadas geográficas, escalas e mapas temáticos."
+      },
+      {
+        "titulo": "Leitura e interpretação de representações espaciais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Leitura e interpretação de mapas, gráficos, tabelas, imagens de satélite e outras representações espaciais."
+      },
+      {
+        "titulo": "Diversidade regional e desigualdades socioespaciais no Brasil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Diversidade regional, desigualdades socioespaciais e articulação entre as regiões brasileiras."
+      },
+      {
+        "titulo": "População brasileira, indicadores demográficos e migrações",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "População brasileira: distribuição, indicadores demográficos, diversidade étnico-racial e migrações."
+      },
+      {
+        "titulo": "Urbanização, redes urbanas e problemas socioambientais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Urbanização no Brasil e no mundo: redes urbanas, metropolização e problemas socioambientais urbanos."
+      },
+      {
+        "titulo": "Espaço agrário brasileiro e transformações no campo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Espaço agrário brasileiro: estrutura fundiária, atividades agropecuárias e transformações no campo."
+      },
+      {
+        "titulo": "Atividades econômicas e organização do espaço geográfico",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Atividades econômicas e organização do espaço geográfico: extrativismo, agropecuária, indústria, comércio e serviços."
+      },
+      {
+        "titulo": "Demografia mundial, transição demográfica e pirâmides etárias",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Demografia mundial: distribuição populacional, indicadores demográficos, transição demográfica e pirâmides etárias."
+      },
+      {
+        "titulo": "Migrações, deslocamentos forçados e refugiados",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fluxos migratórios: migrações voluntárias e forçadas, refugiados e fatores econômicos, políticos, sociais e ambientais associados aos deslocamentos populacionais."
+      },
+      {
+        "titulo": "Geopolítica contemporânea, disputas territoriais e conflitos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Geopolítica contemporânea: disputas territoriais, conflitos e relações de poder, com destaque para o Oriente Médio, a Rússia, a China e a Índia."
+      },
+      {
+        "titulo": "Conceitos geográficos e produção do espaço",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Paisagem, lugar, espaço geográfico e território. Transformações das paisagens e produção do espaço geográfico pelas sociedades."
+      },
+      {
+        "titulo": "Estrutura terrestre, relevo, clima e mudanças climáticas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estrutura da Terra, processos endógenos e exógenos e formas de relevo. Clima, fatores e elementos climáticos, mudanças climáticas, eventos extremos e desastres."
+      },
+      {
+        "titulo": "Hidrosfera, recursos naturais, biomas e sustentabilidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Hidrosfera: ciclo hidrológico, bacias hidrográficas e usos da água. Recursos naturais, biomas, biodiversidade e fontes de energia. Relações entre sociedade e natureza, impactos ambientais e uso sustentável dos recursos naturais."
+      },
+      {
+        "titulo": "Formação territorial e regionalização do Brasil",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Formação histórica e organização do território brasileiro. Regiões brasileiras e regionalização: critérios do IBGE e complexos regionais."
+      },
+      {
+        "titulo": "Capitalismo, globalização, economia global e blocos econômicos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Capitalismo, globalização e redes de produção, circulação e consumo. Economia global, divisão internacional do trabalho e blocos econômicos."
+      },
+      {
+        "titulo": "Industrialização, indústria 4.0 e desigualdades de desenvolvimento",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Industrialização, indústria 4.0, inovações tecnológicas e transformações no mundo do trabalho. Desigualdades socioeconômicas e diferenças no desenvolvimento entre países e regiões."
+      },
+      {
+        "titulo": "Estado, nação, território, soberania e relações internacionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estado, nação, território, fronteiras e soberania. Geopolítica, relações internacionais e organismos internacionais, com destaque para a Organização das Nações Unidas – ONU."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "lingua-inglesa": {
+    "materia": "Conhecimentos específicos – Língua Inglesa",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 3882,
+    "assuntos": [
+      {
+        "titulo": "Vocabulário para interação, apresentações, rotinas, lazer e planos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Palavras e expressões utilizadas na interação em sala de aula (classroom language)."
+      },
+      {
+        "titulo": "Compreensão e produção oral e escrita em situações comunicativas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Produção e compreensão de textos orais e escritos em diferentes situações comunicativas."
+      },
+      {
+        "titulo": "Pronomes pessoais e possessivos, genitivo e verbo to be",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Pronomes pessoais do caso reto (subject pronouns), adjetivos possessivos (possessive adjectives), genitivo (genitive case) e verbo to be."
+      },
+      {
+        "titulo": "Presente simples, auxiliares do e does e advérbios de frequência",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Presente simples (simple present), regras de formação da terceira pessoa do singular e advérbios de frequência."
+      },
+      {
+        "titulo": "There is e there are e preposições de tempo e lugar",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estruturas there is e there are para descrição de lugares."
+      },
+      {
+        "titulo": "Passado simples: verbos, perguntas e negativas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Passado simples (simple past): verbos regulares e irregulares, formação de perguntas e negativas com did e didn't."
+      },
+      {
+        "titulo": "Futuro com will e going to e verbos modais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Formas de expressão do futuro: will e going to."
+      },
+      {
+        "titulo": "Comparativos, superlativos e substantivos contáveis e incontáveis",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Formas comparativas e superlativas dos adjetivos."
+      },
+      {
+        "titulo": "Prefixos e sufixos na formação de palavras",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Prefixos e sufixos comuns da língua inglesa e seus efeitos na formação e no significado das palavras."
+      },
+      {
+        "titulo": "Pronomes relativos e orações condicionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Pronomes relativos (that, which, where, who e when)."
+      },
+      {
+        "titulo": "Gêneros e tipos de textos para leitura e compreensão",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Leitura e compreensão de textos instrucionais, descritivos, informativos, narrativos e de diferentes gêneros da esfera social."
+      },
+      {
+        "titulo": "Estratégias de leitura: inferência, skimming e scanning",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estratégias de leitura: identificação do tema, localização de informações explícitas, inferência de informações implícitas e uso de pistas contextuais, palavras cognatas e elementos linguísticos e visuais."
+      },
+      {
+        "titulo": "Finalidade, público, contexto e organização textual; fato e opinião",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Identificação de finalidade comunicativa, público-alvo, contexto de produção e circulação e organização dos textos."
+      },
+      {
+        "titulo": "Planejamento, produção, revisão e edição de textos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Planejamento, organização, produção, revisão e edição de textos em língua inglesa."
+      },
+      {
+        "titulo": "Produção de relatos, descrições, narrativas, biografias e textos informativos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Produção de relatos pessoais, descrições, narrativas, biografias, textos informativos e textos relacionados à vida social."
+      },
+      {
+        "titulo": "Textos digitais e multimodais",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Produção e compreensão de textos digitais e multimodais, considerando a articulação entre linguagem verbal, imagens e outros recursos semióticos."
+      },
+      {
+        "titulo": "Língua inglesa, diversidade cultural, identidade e contextos sociais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Relações entre língua, cultura, identidade e contextos sociais."
+      },
+      {
+        "titulo": "Argumentação, persuasão e análise crítica da mídia",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Análise crítica de informações, discursos e conteúdos que circulam na mídia e em ambientes digitais."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "lingua-portuguesa": {
+    "materia": "Conhecimentos específicos – Língua Portuguesa",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2698,
+    "assuntos": [
+      {
+        "titulo": "Gêneros discursivos e campos de atuação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Gêneros discursivos e condições de produção, circulação e recepção dos textos."
+      },
+      {
+        "titulo": "Construção de sentidos explícitos e implícitos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Construção de sentidos explícitos e implícitos: inferências, pressupostos e subentendidos."
+      },
+      {
+        "titulo": "Linguagem verbal e não verbal em textos multissemióticos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Relações entre linguagem verbal e não verbal em textos multissemióticos."
+      },
+      {
+        "titulo": "Coesão e coerência textual",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Coesão textual: mecanismos de referenciação, incluindo anáfora e catáfora, e de sequenciação, incluindo conectores e operadores argumentativos."
+      },
+      {
+        "titulo": "Modalização e estratégias argumentativas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Modalização: marcas linguísticas de opinião, certeza, dúvida e avaliação. 2.4. Estratégias argumentativas: tese, argumentos, contra-argumentação e refutação."
+      },
+      {
+        "titulo": "Intertextualidade: citação, alusão e paródia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Intertextualidade: citação, alusão e paródia."
+      },
+      {
+        "titulo": "Variação linguística e adequação aos contextos de uso",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Variação linguística: variedades diatópicas, diastráticas e diafásicas e adequação aos contextos de uso."
+      },
+      {
+        "titulo": "Figuras de linguagem e pontuação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Figuras de linguagem como recursos expressivos, incluindo metáfora, metonímia e ironia. 3.3. Pontuação como recurso sintático, semântico e discursivo."
+      },
+      {
+        "titulo": "Funções sintáticas e período composto",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Relações sintáticas no período simples: funções sintáticas. 3.5. Período composto por coordenação e subordinação."
+      },
+      {
+        "titulo": "Regência verbal e nominal e uso da crase",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Regência verbal e nominal e uso da crase."
+      },
+      {
+        "titulo": "Ortografia oficial e acentuação gráfica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ortografia oficial e acentuação gráfica."
+      },
+      {
+        "titulo": "Concordância verbal e nominal e colocação pronominal",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Concordância verbal e nominal. 3.9. Colocação pronominal."
+      },
+      {
+        "titulo": "Gêneros literários e literatura como prática social",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Gêneros literários e suas características. 4.2. Literatura como prática social e discursiva: funções estéticas, culturais e ideológicas."
+      },
+      {
+        "titulo": "Texto literário, contexto histórico e movimentos culturais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Relações entre texto literário, contexto histórico e movimentos culturais."
+      },
+      {
+        "titulo": "Construção literária e diálogos com outras manifestações culturais",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Procedimentos de construção dos textos literários e efeitos de sentido produzidos por seus recursos expressivos."
+      },
+      {
+        "titulo": "Produção de textos de diferentes gêneros discursivos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Produção de textos de diferentes gêneros discursivos, considerando finalidade, interlocutores, contexto de circulação e características do gênero."
+      },
+      {
+        "titulo": "Planejamento, revisão, reescrita e adequação textual",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Planejamento, organização, textualização, revisão e reescrita de textos."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "matematica": {
+    "materia": "Conhecimentos específicos – Matemática",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1262,
+    "assuntos": [
+      {
+        "titulo": "Conjuntos numéricos reais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Conjuntos numéricos reais: números naturais, inteiros, racionais e irracionais."
+      },
+      {
+        "titulo": "Frações, porcentagem, potenciação, radiciação e notação científica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Frações e porcentagem. 1.3. Potenciação, radiciação e notação científica."
+      },
+      {
+        "titulo": "Grandezas diretamente e inversamente proporcionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Grandezas diretamente e inversamente proporcionais."
+      },
+      {
+        "titulo": "Expressões algébricas e equações polinomiais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Expressões algébricas. 2.2. Equações polinomiais do 1º e do 2º grau."
+      },
+      {
+        "titulo": "Sistemas de equações lineares",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sistemas de equações lineares."
+      },
+      {
+        "titulo": "Funções polinomiais, exponenciais, logarítmicas e trigonométricas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Funções: funções polinomiais do 1º e do 2º grau, funções exponenciais, logarítmicas e trigonométricas."
+      },
+      {
+        "titulo": "Sequências numéricas, padrões e regularidades",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sequências numéricas: identificação de padrões e regularidades."
+      },
+      {
+        "titulo": "Grandezas e medidas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Grandezas e medidas: comprimento, tempo, massa, temperatura, volume e capacidade."
+      },
+      {
+        "titulo": "Figuras geométricas planas, área e perímetro",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Figuras geométricas planas: características de triângulos, quadriláteros e polígonos. 3.3. Área e perímetro de figuras geométricas planas."
+      },
+      {
+        "titulo": "Semelhança de triângulos, Teorema de Pitágoras e trigonometria",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Semelhança de triângulos, Teorema de Pitágoras e trigonometria no triângulo retângulo."
+      },
+      {
+        "titulo": "Geometria espacial: prismas, pirâmides, cilindros e cones",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Geometria espacial: prismas, pirâmides, cilindros e cones."
+      },
+      {
+        "titulo": "Análise combinatória",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Análise combinatória."
+      },
+      {
+        "titulo": "Probabilidade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Probabilidade."
+      },
+      {
+        "titulo": "Estatística: gráficos, tabelas e medidas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estatística: gráficos e tabelas, medidas de tendência central e medidas de dispersão."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "quimica": {
+    "materia": "Conhecimentos específicos – Química",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 989,
+    "assuntos": [
+      {
+        "titulo": "Funções inorgânicas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Funções inorgânicas."
+      },
+      {
+        "titulo": "Soluções, equilíbrio químico e propriedades coligativas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estudo das soluções químicas: concentração, equilíbrio químico e propriedades coligativas."
+      },
+      {
+        "titulo": "Termodinâmica química",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Termodinâmica química."
+      },
+      {
+        "titulo": "Cinética química",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Cinética química."
+      },
+      {
+        "titulo": "Eletroquímica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Eletroquímica."
+      },
+      {
+        "titulo": "Nomenclatura, cadeias, grupos e propriedades dos compostos orgânicos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Nomenclatura, estudo das cadeias carbônicas, grupos orgânicos e propriedades dos compostos orgânicos."
+      },
+      {
+        "titulo": "Reações, estereoquímica, síntese orgânica e polímeros",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Mecanismos de reação, estereoquímica, síntese orgânica e química dos polímeros."
+      },
+      {
+        "titulo": "Química ambiental e ecotoxicologia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Química ambiental: química atmosférica, química da água, química do solo e ecotoxicologia."
+      },
+      {
+        "titulo": "Química nuclear, radioisótopos e decaimento radioativo",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Química nuclear: radioisótopos, decaimento radioativo e aplicações."
+      },
+      {
+        "titulo": "Estrutura e função de biomoléculas",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Estrutura e função de biomoléculas."
+      },
+      {
+        "titulo": "Estrutura atômica e ligações químicas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estrutura atômica. Ligações químicas."
+      },
+      {
+        "titulo": "Transformações químicas e estequiometria",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Transformações químicas. Estequiometria."
+      },
+      {
+        "titulo": "Química analítica qualitativa e quantitativa e métodos clássicos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Química analítica qualitativa e quantitativa. Métodos clássicos de análise química."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "arte": {
+    "materia": "Conhecimentos específicos – Arte",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2842,
+    "assuntos": [
+      {
+        "titulo": "Elementos da linguagem visual e relações compositivas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Elementos da linguagem visual (ponto, linha, forma, cor, espaço e volume) e relações compositivas."
+      },
+      {
+        "titulo": "Práticas e materialidades bidimensionais e tridimensionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Práticas e materialidades bidimensionais e tridimensionais: pintura, desenho, escultura, gravura, colagem, mosaico e muralismo."
+      },
+      {
+        "titulo": "Procedimentos contemporâneos, intervenções espaciais e cultura digital",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Procedimentos contemporâneos, intervenções espaciais e cultura digital: instalação, performance, lambe-lambe, audiovisual, fotografia, design e mídias digitais."
+      },
+      {
+        "titulo": "Curadoria, expografia e mediação cultural",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Curadoria, expografia e mediação cultural em espaços formais e não formais."
+      },
+      {
+        "titulo": "Movimento, consciência corporal e composição coreográfica",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Elementos constitutivos do movimento (tempo, espaço, peso e fluxo), fatores do movimento e kinesfera."
+      },
+      {
+        "titulo": "Danças tradicionais e populares e matrizes culturais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Danças tradicionais, populares brasileiras e matrizes culturais (indígenas, afro-brasileiras e regionais: Frevo, Jongo, Siriri e Carimbó)."
+      },
+      {
+        "titulo": "Danças contemporâneas, urbanas e cultura juvenil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Danças contemporâneas, danças urbanas e cultura juvenil; relações entre corpo, tecnologia e mídias digitais."
+      },
+      {
+        "titulo": "Parâmetros do som, elementos musicais e paisagens sonoras",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Parâmetros do som (altura, intensidade, timbre e duração), elementos constitutivos da música e paisagens sonoras."
+      },
+      {
+        "titulo": "Notação musical, composição, arranjo e tecnologias digitais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Notação musical (convencional e não convencional), processos de composição, arranjo e tecnologias digitais de produção musical."
+      },
+      {
+        "titulo": "Matrizes culturais, manifestações e relações entre música e sociedade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Matrizes culturais da música brasileira (indígena e afro-brasileira; funções sociais e rituais) e manifestações da música popular e instrumental/clássica."
+      },
+      {
+        "titulo": "Jogos teatrais, improvisação e processos colaborativos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Jogos teatrais, improvisação e processos colaborativos."
+      },
+      {
+        "titulo": "Elementos e materialidades da cena teatral",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Elementos e materialidades da cena: atuação, direção, dramaturgia, cenografia, figurino, iluminação e sonoplastia."
+      },
+      {
+        "titulo": "Formas animadas, circo, história do riso e gêneros teatrais",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Formas animadas (sombras, fantoches e máscaras), circo, história do riso e gêneros teatrais."
+      },
+      {
+        "titulo": "Teatro contemporâneo, performatividade e interfaces audiovisuais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Teatro contemporâneo, ator propositor, performatividade e interfaces entre teatro, cinema e audiovisual."
+      },
+      {
+        "titulo": "Teoria e história da arte e produções decoloniais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Teoria e história da arte: movimentos artísticos, problematização de narrativas eurocêntricas e produções decoloniais e contemporâneas."
+      },
+      {
+        "titulo": "Sistema das artes, circulação e direitos de imagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sistema das artes: circuitos de produção, circulação, difusão, mercado, instâncias de legitimação, autoria e direitos de imagem."
+      },
+      {
+        "titulo": "Cultura, identidades, patrimônio e relações étnico-raciais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Cultura, identidades e territorialidade: fronteiras entre arte, artesanato, folclore e design; patrimônio cultural material e imaterial; Educação para as Relações Étnico-Raciais – ERER."
+      },
+      {
+        "titulo": "Fundamentos e práticas pedagógicas do ensino da arte",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fundamentos e práticas pedagógicas do ensino da arte: Abordagem Triangular (fazer, apreciar, contextualizar), dimensões do conhecimento, avaliação formativa e acessibilidade pedagógica."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "biologia": {
+    "materia": "Conhecimentos específicos – Biologia",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 3452,
+    "assuntos": [
+      {
+        "titulo": "Organização e composição das células",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Organização geral das células procarióticas e eucarióticas; características das células animais e vegetais."
+      },
+      {
+        "titulo": "Ciclo celular, mitose e meiose",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ciclo celular, mitose e meiose: etapas, regulação e importância biológica."
+      },
+      {
+        "titulo": "Fotossíntese, respiração celular e fermentação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Metabolismo energético: fotossíntese, respiração celular e fermentação."
+      },
+      {
+        "titulo": "Genética mendeliana, cruzamentos e heredogramas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Leis de Mendel; cruzamentos, probabilidades e análise de heredogramas."
+      },
+      {
+        "titulo": "Ligação gênica, recombinação e variabilidade genética",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ligação gênica, recombinação e variabilidade genética."
+      },
+      {
+        "titulo": "Bases moleculares da hereditariedade e expressão gênica",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Bases moleculares da hereditariedade: replicação do DNA, transcrição, tradução e expressão gênica."
+      },
+      {
+        "titulo": "Biotecnologia, engenharia genética e transgenia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Biotecnologia e engenharia genética: DNA recombinante, organismos geneticamente modificados, transgenia, edição gênica"
+      },
+      {
+        "titulo": "Origem da vida: hipóteses e experimentos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Hipóteses e experimentos relacionados à origem da vida."
+      },
+      {
+        "titulo": "Teorias evolutivas, evidências e evolução humana",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Evidências da evolução: registros fósseis e anatomia comparada."
+      },
+      {
+        "titulo": "Classificação biológica, taxonomia e filogenia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fundamentos de classificação biológica: taxonomia, nomenclatura, sistemática e filogenia."
+      },
+      {
+        "titulo": "Bactérias, fungos, vírus e protozoários",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Bactérias: organização celular, diversidade, metabolismo, reprodução e importância ecológica, econômica e sanitária."
+      },
+      {
+        "titulo": "Diversidade vegetal e adaptações ao ambiente terrestre",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Diversidade e classificação dos principais grupos vegetais."
+      },
+      {
+        "titulo": "Morfologia e anatomia dos órgãos vegetais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Morfologia e anatomia de raízes, caules, folhas, flores, frutos e sementes."
+      },
+      {
+        "titulo": "Anatomia e fisiologia humana e comparada",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Anatomia e fisiologia dos sistemas humanos."
+      },
+      {
+        "titulo": "Conceitos ecológicos e ciclos biogeoquímicos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conceitos fundamentais de ecologia."
+      },
+      {
+        "titulo": "Impactos ambientais e mudanças climáticas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Poluição da água, do solo e do ar; fontes, efeitos, prevenção e controle."
+      },
+      {
+        "titulo": "Saúde pública, prevenção e saneamento",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Processo saúde-doença; determinantes sociais e ambientais da saúde."
+      },
+      {
+        "titulo": "Bioética e implicações dos organismos geneticamente modificados",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Implicações éticas, sociais e ambientais dos organismos geneticamente modificados e da transgenia."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "filosofia": {
+    "materia": "Conhecimentos específicos – Filosofia",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2110,
+    "assuntos": [
+      {
+        "titulo": "Atitude filosófica: questionamento, diálogo, argumentação e crítica",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "A atitude filosófica e seus principais elementos: questionamento, diálogo, argumentação e crítica."
+      },
+      {
+        "titulo": "Argumentos inválidos e falácias informais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Identificação de argumentos inválidos e de falácias informais."
+      },
+      {
+        "titulo": "Ser e arché entre os pré-socráticos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "As investigações sobre a natureza do ser e a arché entre os pré-socráticos."
+      },
+      {
+        "titulo": "Empirismo, racionalismo e criticismo na filosofia moderna",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Debates entre empirismo, racionalismo e criticismo sobre a origem, a natureza e os limites do conhecimento humano na filosofia moderna."
+      },
+      {
+        "titulo": "Revolução científica, falseabilidade e programas de investigação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Os conceitos de revolução científica, falseabilidade e programas de investigação científica."
+      },
+      {
+        "titulo": "Ética da responsabilidade, bioética e sociedade tecnológica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "A ética da responsabilidade, o conceito de bioética e os desafios éticos da sociedade tecnológica contemporânea."
+      },
+      {
+        "titulo": "Filosofia antiga e autonomia da política em Maquiavel",
+        "tipo": "autor_obra",
+        "prioridade": "media",
+        "trecho_do_edital": "A política na filosofia antiga e a autonomia da política em Maquiavel."
+      },
+      {
+        "titulo": "Contratualismo clássico e legitimidade do poder soberano",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "O problema da legitimidade do poder soberano na tradição do contratualismo clássico."
+      },
+      {
+        "titulo": "Dignidade humana como princípio dos Direitos Humanos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "O conceito de dignidade humana como princípio dos Direitos Humanos."
+      },
+      {
+        "titulo": "Cidadania moderna e gerações de direitos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "A evolução da cidadania moderna e a fundamentação filosófica das diferentes gerações de direitos."
+      },
+      {
+        "titulo": "Esfera pública, totalitarismo, poder disciplinar e biopolítica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Esfera pública, totalitarismo e as formas de poder disciplinar e biopolítico no pensamento político contemporâneo."
+      },
+      {
+        "titulo": "Liberdade e existência no existencialismo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Liberdade e existência no existencialismo."
+      },
+      {
+        "titulo": "Pós-modernidade, capitalismo tardio e subjetividade contemporânea",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Pós-modernidade, capitalismo tardio e as transformações da subjetividade e da cultura contemporâneas."
+      },
+      {
+        "titulo": "Origem da filosofia, consequências políticas e mythos e logos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "As diferentes hipóteses sobre a origem da filosofia e suas consequências políticas. A distinção entre mythos e logos."
+      },
+      {
+        "titulo": "Teses, argumentos, silogismos e argumentos indutivos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "A distinção entre teses e argumentos em um discurso filosófico. A distinção entre silogismos e argumentos indutivos."
+      },
+      {
+        "titulo": "Monismo, dualismo, realismo e nominalismo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "A dicotomia entre monismo e dualismo. A dicotomia entre realismo e nominalismo."
+      },
+      {
+        "titulo": "Ética e princípios da ação moral",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "A ética como campo de investigação filosófica da fundamentação das condutas humanas. Os princípios da ação moral nas éticas das virtudes, do dever e das consequências."
+      },
+      {
+        "titulo": "Condição humana, subjetividade, humanidade, natureza e cultura",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "A condição humana e a constituição da subjetividade. A pluralidade de concepções de humanidade, natureza e cultura."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "historia": {
+    "materia": "Conhecimentos específicos – História",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 6439,
+    "assuntos": [
+      {
+        "titulo": "Conhecimento histórico, origens humanas e primeiras sociedades",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conhecimento histórico: fontes, historiografia, memória, temporalidades e diferentes interpretações do passado."
+      },
+      {
+        "titulo": "Grécia e Roma na Antiguidade",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Grécia Antiga: formação das pólis, democracia, cidadania, cultura e relações sociais."
+      },
+      {
+        "titulo": "Mundo medieval, Renascimento e Reformas Religiosas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sociedade medieval: feudalismo, relações de poder, economia e organização social."
+      },
+      {
+        "titulo": "Sociedades africanas e povos indígenas nas Américas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sociedades africanas anteriores à colonização europeia: diversidade política, econômica e cultural."
+      },
+      {
+        "titulo": "Expansão marítima e colonização das Américas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Expansão marítima europeia: interesses econômicos e políticos, rotas comerciais e tecnologias de navegação."
+      },
+      {
+        "titulo": "Tráfico transatlântico, escravidão e diáspora africana",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Tráfico transatlântico de africanos escravizados e sua relação com a economia colonial."
+      },
+      {
+        "titulo": "Iluminismo, revoluções e Revolução Industrial",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Iluminismo: pensamento político e filosófico, liberdade, igualdade e crítica ao Antigo Regime."
+      },
+      {
+        "titulo": "Independência do Brasil e Primeiro Reinado",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Crise do sistema colonial português, movimentos emancipacionistas e Independência do Brasil."
+      },
+      {
+        "titulo": "Constituição Política do Império do Brasil – 1824",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Primeiro Reinado: organização política, Constituição de 1824 e conflitos sociais."
+      },
+      {
+        "titulo": "Período Regencial e consolidação do Estado nacional",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Período Regencial: disputas políticas, revoltas provinciais e organização do Estado."
+      },
+      {
+        "titulo": "Segundo Reinado, escravidão e crise do Império",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Segundo Reinado: organização política, economia cafeeira e transformações sociais."
+      },
+      {
+        "titulo": "Imperialismo e neocolonialismo",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Segunda Revolução Industrial, expansão capitalista e disputas imperialistas."
+      },
+      {
+        "titulo": "Primeira República e conflitos sociais no Brasil",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Organização política da Primeira República: federalismo, coronelismo e domínio das oligarquias."
+      },
+      {
+        "titulo": "Guerras Mundiais, Revolução Russa e regimes totalitários",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Primeira Guerra Mundial: causas, desenvolvimento e consequências."
+      },
+      {
+        "titulo": "Era Vargas e República brasileira de 1930 a 1964",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Revolução de 1930, centralização política e transformações do Estado brasileiro."
+      },
+      {
+        "titulo": "Guerra Fria, ditaduras e redemocratização",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Guerra Fria: bipolaridade, disputas ideológicas, conflitos internacionais e corrida armamentista."
+      },
+      {
+        "titulo": "Constituição Federal de 1988",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Abertura política, Diretas Já, redemocratização e Constituição Federal de 1988."
+      },
+      {
+        "titulo": "Nova República, globalização e desafios contemporâneos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Nova República: transformações políticas, econômicas e sociais do Brasil a partir de 1985."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "sociologia": {
+    "materia": "Conhecimentos específicos – Sociologia",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2121,
+    "assuntos": [
+      {
+        "titulo": "Estranhamento, desnaturalização e senso comum",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estranhamento e desnaturalização na construção do olhar sociológico e a distinção em relação ao senso comum."
+      },
+      {
+        "titulo": "Teorias sociológicas clássicas: Durkheim, Weber e Marx",
+        "tipo": "autor_obra",
+        "prioridade": "alta",
+        "trecho_do_edital": "Teorias sociológicas clássicas de Émile Durkheim, Max Weber e Karl Marx."
+      },
+      {
+        "titulo": "Métodos e técnicas de pesquisa nas Ciências Sociais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Métodos e técnicas de pesquisa nas Ciências Sociais."
+      },
+      {
+        "titulo": "Cultura, etnocentrismo, relativismo e trocas culturais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conceitos de cultura nas Ciências Sociais e suas principais abordagens e significados."
+      },
+      {
+        "titulo": "Socialização e formação das identidades",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "O processo de socialização e a formação das identidades."
+      },
+      {
+        "titulo": "Diversidade cultural no Brasil e culturas indígenas e afro-brasileiras",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Diversidade cultural no Brasil e as culturas indígenas e afro-brasileiras."
+      },
+      {
+        "titulo": "Indústria cultural e meios de comunicação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Indústria cultural e meios de comunicação na sociedade contemporânea."
+      },
+      {
+        "titulo": "Desigualdades no Brasil, mobilidade, exclusão e racismo estrutural",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Desigualdades no Brasil, mobilidade social, exclusão e racismo estrutural."
+      },
+      {
+        "titulo": "Conflitos, preconceito, discriminação e intolerância",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Relações sociais e conflitos e as tensões entre indivíduos e grupos."
+      },
+      {
+        "titulo": "Direitos Humanos: dignidade, igualdade e não discriminação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fundamentos dos Direitos Humanos e os princípios de dignidade, igualdade e não discriminação."
+      },
+      {
+        "titulo": "Cidadania civil, política e social e sua construção histórica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "As dimensões civil, política e social da cidadania e sua construção histórica."
+      },
+      {
+        "titulo": "Movimentos sociais e ação coletiva",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Movimentos sociais e ação coletiva, protagonismo e enfrentamento das desigualdades."
+      },
+      {
+        "titulo": "Estado moderno e divisão dos poderes",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estado moderno, seus princípios constitutivos e a divisão dos poderes."
+      },
+      {
+        "titulo": "Democracia, participação e ciclo das políticas públicas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Democracia e políticas públicas, formas de participação e ciclo das políticas."
+      },
+      {
+        "titulo": "Cultura política brasileira, patrimonialismo, autoritarismo e populismo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Cultura política brasileira, patrimonialismo, autoritarismo e populismo."
+      },
+      {
+        "titulo": "Globalização, modernidade, desencaixe e reflexividade",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "A globalização como intensificação da modernidade, com os conceitos de desencaixe e reflexividade."
+      },
+      {
+        "titulo": "Trabalho contemporâneo, reestruturação produtiva e precarização",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "O mundo do trabalho na contemporaneidade, reestruturação produtiva, transformações tecnológicas e precarização."
+      },
+      {
+        "titulo": "Surgimento da Sociologia e conhecimento científico",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "O contexto de surgimento da sociologia. A Sociologia no campo das Ciências Humanas e a especificidade do conhecimento científico."
+      },
+      {
+        "titulo": "Produção das diferenças, estratificação e marcadores sociais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Produção social das diferenças e estratificação e a desigualdade como fenômeno estrutural. Marcadores sociais da diferença."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "anos-iniciais": {
+    "materia": "Conhecimentos específicos – Ensino Fundamental Anos Iniciais (Língua Portuguesa e Matemática)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1225,
+    "assuntos": [
+      {
+        "titulo": "Sistema de numeração decimal e funções dos números",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Sistema de numeração decimal: leitura, escrita, composição e decomposição de números naturais"
+      },
+      {
+        "titulo": "Resolução de problemas aditivos e multiplicativos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Resolução de situações-problema envolvendo o campo aditivo e o campo multiplicativo"
+      },
+      {
+        "titulo": "Conjuntos numéricos: naturais e racionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Conjuntos numéricos: números naturais e racionais"
+      },
+      {
+        "titulo": "Frações: representação, comparação, equivalência e operações",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Frações: representação, comparação, equivalência e operações"
+      },
+      {
+        "titulo": "Sequências numéricas, padrões e regularidades",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sequências numéricas, padrões e regularidades"
+      },
+      {
+        "titulo": "Grandezas e medidas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Grandezas e medidas: comprimento, massa, capacidade, tempo e temperatura"
+      },
+      {
+        "titulo": "Figuras geométricas planas e espaciais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Figuras geométricas planas e espaciais: características e classificação"
+      },
+      {
+        "titulo": "Área e perímetro de figuras planas",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Área e perímetro de figuras geométricas planas"
+      },
+      {
+        "titulo": "Probabilidade e estatística: gráficos e tabelas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Probabilidade e estatística: leitura, interpretação e construção de gráficos e tabelas"
+      },
+      {
+        "titulo": "Gêneros discursivos orais, escritos e multissemióticos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Gêneros discursivos orais, escritos e multissemióticos"
+      },
+      {
+        "titulo": "Alfabetização, letramento e métodos de alfabetização",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conceito de alfabetização e letramento"
+      },
+      {
+        "titulo": "Consciência fonológica e sistema de escrita alfabética",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Consciência fonológica"
+      },
+      {
+        "titulo": "Análise linguística e ortografia",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Análise linguística"
+      },
+      {
+        "titulo": "Fluência leitora",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fluência leitora"
+      },
+      {
+        "titulo": "Práticas, estratégias e compreensão em leitura",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Práticas de leitura"
+      },
+      {
+        "titulo": "Produção textual, análise de textos e compreensão",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Produção textual, análise de textos e compreensão"
+      },
+      {
+        "titulo": "Oralidade",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Oralidade"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "ee-di": {
+    "materia": "Conhecimentos específicos – Educação Especial: Deficiência Intelectual (DI)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 5676,
+    "assuntos": [
+      {
+        "titulo": "Educação inclusiva, direitos, diversidade e combate à infantilização",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fundamentos, princípios e concepções de educação inclusiva e a evolução histórica do conceito de deficiência."
+      },
+      {
+        "titulo": "Barreiras à inclusão e atuação do Professor Especializado",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Barreiras cognitivas e atitudinais à inclusão: estratégias para identificação e superação no contexto escolar."
+      },
+      {
+        "titulo": "DUA e planejamento curricular inclusivo",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fundamentos, princípios e diretrizes do Desenho Universal para a Aprendizagem – DUA aplicados a dificuldades de abstração e raciocínio lógico."
+      },
+      {
+        "titulo": "Acessibilidade pedagógica, recursos e flexibilização do ensino",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Flexibilização de recursos, materiais multimídia, métodos simplificados e formas alternativas de expressão e avaliação da aprendizagem."
+      },
+      {
+        "titulo": "Avaliação processual e formativa de estudantes com DI",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Avaliação processual e formativa da aprendizagem de estudantes com Deficiência Intelectual – DI"
+      },
+      {
+        "titulo": "Estudo de Caso, PAEE e identificação de necessidades educacionais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Identificação das necessidades educacionais através do Estudo de Caso e elaboração do Plano de Atendimento Educacional Especializado – PAEE para estudantes com DI."
+      },
+      {
+        "titulo": "Estratégias pedagógicas, tecnologia assistiva e adaptações de materiais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Recursos de acessibilidade, tecnologia assistiva de baixo custo e adaptações de materiais didáticos para o letramento e raciocínio matemático."
+      },
+      {
+        "titulo": "Independência, transição para a vida adulta e trabalho colaborativo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Organização de ambientes de aprendizagem que favoreçam a transição para a vida adulta e a independência."
+      },
+      {
+        "titulo": "Estratégias específicas para DI, comunicação funcional e habilidades adaptativas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estratégias pedagógicas para o desenvolvimento da linguagem, da comunicação funcional, da autonomia e das habilidades adaptativas dos estudantes no contexto escolar."
+      },
+      {
+        "titulo": "Documentação pedagógica: PAEE, PEI e relatório às famílias",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Plano Educacional Individualizado – PEI: planejamento de estratégias de acessibilidade curricular, objetivos de aprendizagem, recursos pedagógicos e acompanhamento do desenvolvimento acadêmico dos estudantes com DI."
+      },
+      {
+        "titulo": "Resolução SEDUC nº 129/2025",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 1 – Implementação da Política de Educação Especial do Estado de São Paulo"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "CARVALHO, Rosita Edler",
+        "obra": "Educação inclusiva: com os pingos nos “is”",
+        "ano": 2012,
+        "capitulos": null
+      },
+      {
+        "autor": "SASSAKI, Romeu Kazumi",
+        "obra": "Inclusão: construindo uma sociedade para todos",
+        "ano": 1997,
+        "capitulos": null
+      },
+      {
+        "autor": "SEBASTIÁN-HEREDERO, Eladio; PRAIS, Jacqueline Lidiane de Souza; VITALIANO, Célia Regina",
+        "obra": "Desenho Universal para a Aprendizagem (DUA): uma abordagem curricular inclusiva",
+        "ano": 2022,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 1 – Implementação da Política de Educação Especial do Estado de São Paulo e Resolução SEDUC nº 129/2025",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 2 – Atendimento Educacional Especializado – AEE – Parte 1",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 3 – Atendimento Educacional Especializado (AEE) – Parte 2",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 4 – Dos papéis e responsabilidades",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 5 – Das comissões de Recursos Pedagógicos, da Acessibilidade e de Tecnologia Assistiva",
+        "ano": 2026,
+        "capitulos": null
+      }
+    ]
+  },
+  "ee-tea": {
+    "materia": "Conhecimentos específicos – Educação Especial: Transtorno do Espectro Autista (TEA)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 6508,
+    "assuntos": [
+      {
+        "titulo": "Educação inclusiva e neurodiversidade",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Fundamentos, princípios e concepções de educação inclusiva sob a ótica da Neurodiversidade."
+      },
+      {
+        "titulo": "Equidade, singularidades e participação escolar no TEA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Inclusão escolar e equidade na educação de estudantes com Transtorno do Espectro Autista – TEA"
+      },
+      {
+        "titulo": "Acessibilidade, barreiras e ambientes escolares inclusivos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Barreiras sensoriais, ambientais e comunicacionais no contexto escolar: identificação, prevenção e estratégias pedagógicas"
+      },
+      {
+        "titulo": "Desenho Universal para a Aprendizagem aplicado ao TEA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Princípios do DUA (Engajamento, Representação e Expressão) adaptados a interesses restritos e hiperfoco."
+      },
+      {
+        "titulo": "Planejamento curricular, flexibilidade e avaliação no TEA",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Avaliação da aprendizagem no TEA: instrumentos que priorizem o desempenho acadêmico sem penalizar dificuldades de interação social."
+      },
+      {
+        "titulo": "Estratégias pedagógicas baseadas em evidências e autorregulação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Estratégias pedagógicas fundamentadas em evidências científicas para a compreensão das manifestações comportamentais"
+      },
+      {
+        "titulo": "Comunicação Aumentativa e Alternativa, Tecnologia Assistiva e PECS",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Comunicação Aumentativa e Alternativa – CAA e Tecnologia Assistiva: recursos, estratégias pedagógicas e sistemas de comunicação por troca de figuras – PECS"
+      },
+      {
+        "titulo": "Rotinas visuais, ambientes estruturados e acolhimento",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Organização de rotinas visuais, espaços de acolhimento e ambientes estruturados e previsíveis"
+      },
+      {
+        "titulo": "Trabalho colaborativo e articulação com as famílias",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Trabalho colaborativo entre os profissionais da equipe escolar e articulação com as famílias"
+      },
+      {
+        "titulo": "Características educacionais e necessidades de apoio no TEA",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "singularidades no desenvolvimento, diferentes necessidades de apoio, diversidade dos perfis cognitivos e suas implicações"
+      },
+      {
+        "titulo": "Comunicação, interação social e convivência escolar",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Estratégias pedagógicas inclusivas para o desenvolvimento da comunicação, das habilidades de interação social e do fortalecimento dos vínculos entre os estudantes"
+      },
+      {
+        "titulo": "Dupla excepcionalidade: TEA e altas habilidades ou superdotação",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Ocorrência de dupla excepcionalidade: inclusão de estudantes com TEA e Altas Habilidades ou Superdotação associadas."
+      },
+      {
+        "titulo": "Prevenção de discriminação, isolamento, exclusão e bullying",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Prevenção de práticas discriminatórias, isolamento e exclusão escolar."
+      },
+      {
+        "titulo": "Estudo de Caso e identificação de apoios necessários",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "identificação das potencialidades, necessidades educacionais específicas, barreiras à aprendizagem e à participação e definição dos apoios necessários."
+      },
+      {
+        "titulo": "PAEE e PEI: planejamento do atendimento e da aprendizagem",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Plano de Atendimento Educacional Especializado – PAEE: planejamento dos objetivos, estratégias, recursos de acessibilidade, serviços e formas de acompanhamento do atendimento."
+      },
+      {
+        "titulo": "Relatório de acolhimento e acompanhamento bimestral da família",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "registro do acolhimento, das orientações à família, dos avanços observados e do acompanhamento das ações pedagógicas desenvolvidas."
+      },
+      {
+        "titulo": "Resolução SEDUC nº 129/2025",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Resolução SEDUC nº 129/2025: Parte 1 – Implementação da Política de Educação Especial do Estado de São Paulo"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": [
+      {
+        "autor": "CUNHA, Eugênio",
+        "obra": "Autismo na escola: um jeito diferente de aprender, um jeito diferente de ensinar – ideias e práticas pedagógicas",
+        "ano": 2020,
+        "capitulos": null
+      },
+      {
+        "autor": "SEBASTIÁN-HEREDERO, Eladio; PRAIS, Jacqueline Lidiane de Souza; VITALIANO, Célia Regina",
+        "obra": "Desenho Universal para a Aprendizagem (DUA): uma abordagem curricular inclusiva",
+        "ano": 2022,
+        "capitulos": null
+      },
+      {
+        "autor": "VIRGOLIM, Angela M. R.",
+        "obra": "Altas habilidades/superdotação: um diálogo pedagógico urgente",
+        "ano": 2019,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 1 – Implementação da Política de Educação Especial do Estado de São Paulo e Resolução SEDUC nº 129/2025",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 2 – Atendimento Educacional Especializado (AEE) – Parte 1",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 3 – Atendimento Educacional Especializado (AEE) – Parte 2",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 4 – Dos papéis e responsabilidades",
+        "ano": 2026,
+        "capitulos": null
+      },
+      {
+        "autor": "SÃO PAULO (Estado). Secretaria da Educação. Diretoria de Educação Especial e Inclusão",
+        "obra": "Documentos orientadores da Resolução SEDUC nº 129/2025: Parte 5 – Das comissões de Recursos Pedagógicos, da Acessibilidade e de Tecnologia Assistiva",
+        "ano": 2026,
+        "capitulos": null
+      }
+    ]
+  }
+}

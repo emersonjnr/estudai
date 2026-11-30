@@ -1,0 +1,69 @@
+{
+  "concurso": "SEDUC-SP – Concurso Público PEFM, Edital 01/2026 (FGV) – Professor de Ensino Fundamental e Médio",
+  "fonte": {
+    "edital": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_pefm_2027_retificado_02-25.11.2026.pdf",
+    "conferido_a_mao": "versão retificada de 25/11/2026; Capítulos 9 a 11 (provas), Anexo III (vagas), Anexo III-B (PSS) e Anexo VI (conteúdo)"
+  },
+  "base_slug": "seduc-sp-2026-01-pefm",
+  "base_unpublish": true,
+  "nota": "Estrutura conferida no Edital 01/2026 da FGV (versão retificada de 25/11/2026). Prova em 25/04/2027: 30 objetivas de 5 alternativas (10 de gestão de sala de aula + 20 do componente) e 2 discursivas, em 4 horas. Para passar na objetiva: 15 de 30 pontos. Depois: aula gravada em vídeo e títulos. Inscrições até 15/02/2027.",
+  "nota_pss": "Este componente não tem vagas efetivas: a nota vale para a lista de contratação temporária (PSS).",
+  "prova": {
+    "options_count": 5,
+    "duration_minutes": 180,
+    "duration_note": "4 horas para objetiva + discursiva juntas; o simulado usa 3 horas para as 30 objetivas",
+    "min_score_pct": 50,
+    "regra_minima": "mínimo de 15,0 dos 30,0 pontos na objetiva; a discursiva só é corrigida para quem passa nesse mínimo",
+    "essay": {
+      "tipo": "discursiva",
+      "questoes": 2,
+      "linhas_por_questao": 20,
+      "pontos": 20,
+      "minimo": "nota acima de zero em cada questão",
+      "criterios": { "pertinencia_ao_tema": 2, "dominio_do_conteudo": 4, "fundamentacao_metodologica": 2, "organizacao_coesao": 1, "norma_padrao": 1 },
+      "observacao": "critérios por questão (até 10 pontos cada); temas do Currículo Paulista e aspectos metodológicos do componente"
+    },
+    "outras_etapas": "Prova Prática de Simulação de Aula (vídeo de 5 a 7 min, 30 pontos, mínimo 15) e Avaliação de Títulos e Experiência (20 pontos, classificatória)",
+    "parts": [
+      { "name": "Gestão de sala de aula", "questions": 10, "weight": 1, "sections": ["gestao"] },
+      { "name": "Conhecimentos específicos", "questions": 20, "weight": 1, "sections": ["$especifico"] }
+    ]
+  },
+  "exams": [
+    { "slug": "seduc-sp-2026-01-pefm-ciencias", "title": "SEDUC-SP 01/2026 – PEFM · Ciências", "especifico": "ciencias", "vacancies": 449 },
+    { "slug": "seduc-sp-2026-01-pefm-educacao-fisica", "title": "SEDUC-SP 01/2026 – PEFM · Educação Física", "especifico": "educacao-fisica", "vacancies": 415 },
+    { "slug": "seduc-sp-2026-01-pefm-fisica", "title": "SEDUC-SP 01/2026 – PEFM · Física", "especifico": "fisica", "vacancies": 452 },
+    { "slug": "seduc-sp-2026-01-pefm-geografia", "title": "SEDUC-SP 01/2026 – PEFM · Geografia", "especifico": "geografia", "vacancies": 320 },
+    { "slug": "seduc-sp-2026-01-pefm-lingua-inglesa", "title": "SEDUC-SP 01/2026 – PEFM · Língua Inglesa", "especifico": "lingua-inglesa", "vacancies": 430 },
+    { "slug": "seduc-sp-2026-01-pefm-lingua-portuguesa", "title": "SEDUC-SP 01/2026 – PEFM · Língua Portuguesa", "especifico": "lingua-portuguesa", "vacancies": 1197 },
+    { "slug": "seduc-sp-2026-01-pefm-matematica", "title": "SEDUC-SP 01/2026 – PEFM · Matemática", "especifico": "matematica", "vacancies": 1262 },
+    { "slug": "seduc-sp-2026-01-pefm-quimica", "title": "SEDUC-SP 01/2026 – PEFM · Química", "especifico": "quimica", "vacancies": 231 },
+    { "slug": "seduc-sp-2026-01-pefm-educacao-especial-di", "title": "SEDUC-SP 01/2026 – PEFM · Educação Especial (DI)", "especifico": "ee-di", "vacancies": 138 },
+    { "slug": "seduc-sp-2026-01-pefm-educacao-especial-tea", "title": "SEDUC-SP 01/2026 – PEFM · Educação Especial (TEA)", "especifico": "ee-tea", "vacancies": 106 },
+    { "slug": "seduc-sp-2026-01-pefm-arte", "title": "SEDUC-SP 01/2026 – PEFM · Arte (só PSS)", "especifico": "arte", "vacancies": null, "pss_only": true },
+    { "slug": "seduc-sp-2026-01-pefm-biologia", "title": "SEDUC-SP 01/2026 – PEFM · Biologia (só PSS)", "especifico": "biologia", "vacancies": null, "pss_only": true },
+    { "slug": "seduc-sp-2026-01-pefm-filosofia", "title": "SEDUC-SP 01/2026 – PEFM · Filosofia (só PSS)", "especifico": "filosofia", "vacancies": null, "pss_only": true },
+    { "slug": "seduc-sp-2026-01-pefm-historia", "title": "SEDUC-SP 01/2026 – PEFM · História (só PSS)", "especifico": "historia", "vacancies": null, "pss_only": true },
+    { "slug": "seduc-sp-2026-01-pefm-sociologia", "title": "SEDUC-SP 01/2026 – PEFM · Sociologia (só PSS)", "especifico": "sociologia", "vacancies": null, "pss_only": true },
+    { "slug": "seduc-sp-2026-01-pefm-anos-iniciais", "title": "SEDUC-SP 01/2026 – PEFM · Anos Iniciais (só PSS)", "especifico": "anos-iniciais", "vacancies": null, "pss_only": true }
+  ],
+  "sections": [
+    { "key": "gestao", "prefix": "seduc26-gestao", "materia": "Gestão de sala de aula (10 questões, comuns a todos)", "start": "Bloco I – Gestão de sala de aula", "end": "Bloco II – Conhecimentos específicos" },
+    { "key": "ciencias", "prefix": "seduc26-cie", "materia": "Conhecimentos específicos – Ciências", "start": "1. CIÊNCIAS\n", "end": "2. EDUCAÇÃO FÍSICA\n" },
+    { "key": "educacao-fisica", "prefix": "seduc26-ef", "materia": "Conhecimentos específicos – Educação Física", "start": "2. EDUCAÇÃO FÍSICA\n", "end": "3. FÍSICA\n" },
+    { "key": "fisica", "prefix": "seduc26-fis", "materia": "Conhecimentos específicos – Física", "start": "3. FÍSICA\n", "end": "4. GEOGRAFIA\n" },
+    { "key": "geografia", "prefix": "seduc26-geo", "materia": "Conhecimentos específicos – Geografia", "start": "4. GEOGRAFIA\n", "end": "5. LÍNGUA INGLESA\n" },
+    { "key": "lingua-inglesa", "prefix": "seduc26-ing", "materia": "Conhecimentos específicos – Língua Inglesa", "start": "5. LÍNGUA INGLESA\n", "end": "6. LÍNGUA PORTUGUESA\n" },
+    { "key": "lingua-portuguesa", "prefix": "seduc26-lp", "materia": "Conhecimentos específicos – Língua Portuguesa", "start": "6. LÍNGUA PORTUGUESA\n", "end": "7. MATEMÁTICA\n" },
+    { "key": "matematica", "prefix": "seduc26-mat", "materia": "Conhecimentos específicos – Matemática", "start": "7. MATEMÁTICA\n", "end": "8. QUÍMICA\n" },
+    { "key": "quimica", "prefix": "seduc26-qui", "materia": "Conhecimentos específicos – Química", "start": "8. QUÍMICA\n", "end": "9. ARTE\n" },
+    { "key": "arte", "prefix": "seduc26-arte", "materia": "Conhecimentos específicos – Arte", "start": "9. ARTE\n", "end": "10. BIOLOGIA\n" },
+    { "key": "biologia", "prefix": "seduc26-bio", "materia": "Conhecimentos específicos – Biologia", "start": "10. BIOLOGIA\n", "end": "11. FILOSOFIA\n" },
+    { "key": "filosofia", "prefix": "seduc26-filo", "materia": "Conhecimentos específicos – Filosofia", "start": "11. FILOSOFIA\n", "end": "12. HISTÓRIA\n" },
+    { "key": "historia", "prefix": "seduc26-his", "materia": "Conhecimentos específicos – História", "start": "12. HISTÓRIA\n", "end": "13. SOCIOLOGIA\n" },
+    { "key": "sociologia", "prefix": "seduc26-soc", "materia": "Conhecimentos específicos – Sociologia", "start": "13. SOCIOLOGIA\n", "end": "14. ENSINO FUNDAMENTAL" },
+    { "key": "anos-iniciais", "prefix": "seduc26-ai", "materia": "Conhecimentos específicos – Ensino Fundamental Anos Iniciais (Língua Portuguesa e Matemática)", "start": "14. ENSINO FUNDAMENTAL", "end": "CONTEÚDOS PROGRAMÁTICOS ESPECÍFICOS E BIBLIOGRÁFICOS – EDUCAÇÃO ESPECIAL" },
+    { "key": "ee-di", "prefix": "seduc26-di", "materia": "Conhecimentos específicos – Educação Especial: Deficiência Intelectual (DI)", "start": "1. EDUCAÇÃO ESPECIAL – DEFICIÊNCIA INTELECTUAL", "end": "2. EDUCAÇÃO ESPECIAL – TRANSTORNO" },
+    { "key": "ee-tea", "prefix": "seduc26-tea", "materia": "Conhecimentos específicos – Educação Especial: Transtorno do Espectro Autista (TEA)", "start": "2. EDUCAÇÃO ESPECIAL – TRANSTORNO", "end": "PROVA DISCURSIVA\n" }
+  ]
+}
