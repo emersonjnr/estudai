@@ -41,6 +41,7 @@
 - 2026-11-29: documento de arquitetura, ADRs 001–004 e levantamento das fontes de provas.
 
 ### Alterado
+- 2026-11-30: "Agora as questões" do primeiro contato abre um bloco de questões do próprio assunto (antes levava à Central); sem questões revisadas do assunto, oferece provas anteriores ou registrar a sessão.
 - 2026-11-30: a Jornada não passa mais do tempo do dia: num dia de 1h, um assunto de prioridade alta (90 min) vira uma sessão de 1h (antes aparecia 1h30). As etapas do Método Reverso na Central seguem o tempo da sessão (proporção 5:4:3; 1h → 25/20/15 min), em vez de 50/40/30 fixos.
 - 2026-11-30: Provas anteriores contava e sorteava só as primeiras 1000 questões (o Supabase corta cada resposta em 1000 linhas); agora lê em páginas (`src/lib/data/paged.ts`). Revisão das 34 respostas da IA: 29 aprovadas, 5 rejeitadas (enunciado incompleto, lei municipal não conferível, autores não confirmados).
 - Migração 0005: permissões explícitas da API (projetos novos do Supabase não liberam tabelas criadas por SQL), corrigindo "Não consegui salvar" e catálogo vazio.
