@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useState } from "react";
 import { startExam, type ActionResult } from "@/lib/data/actions";
 import { CAREERS, STATUS_LABEL } from "@/content/careers";
 import { TAB_LABEL, type ExamTab } from "@/domain/exam-tabs";
@@ -20,6 +20,7 @@ export interface CatalogExam {
   structure: "propria" | "modelo" | "nenhuma";
   note: string | null;
   board: string | null;
+  career: string;
 }
 
 const TABS: ExamTab[] = ["abertos", "em_breve", "previstos", "concluidos"];
@@ -48,15 +49,26 @@ export function StartForm({
   preferAdd: boolean;
 }) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(startExam, null);
-  const counts = useMemo(
-    () => Object.fromEntries(TABS.map((t) => [t, exams.filter((e) => e.tab === t).length])) as Record<ExamTab, number>,
-    [exams],
-  );
-  const [tab, setTab] = useState<ExamTab>(() => TABS.find((t) => counts[t] > 0) ?? "abertos");
+  const available = CAREERS.filter((c) => c.status === "disponivel");
+  const [career, setCareer] = useState(available[0]?.slug ?? "educacao");
+  const ofCareer = exams.filter((e) => e.career === career);
+  const [tab, setTab] = useState<ExamTab>(() => TABS.find((t) => ofCareer.some((e) => e.tab === t)) ?? "abertos");
   const [mode, setMode] = useState<"catalogo" | "manual">(exams.length ? "catalogo" : "manual");
-  const [examId, setExamId] = useState(() => exams.find((e) => e.tab === tab)?.id ?? "");
+  const [examId, setExamId] = useState(() => ofCareer.find((e) => e.tab === tab)?.id ?? "");
   const [keep, setKeep] = useState<"substituir" | "adicionar">(preferAdd && canAdd ? "adicionar" : "substituir");
-  const visible = exams.filter((e) => e.tab === tab);
+  const visible = ofCareer.filter((e) => e.tab === tab);
+  const tabCount = (t: ExamTab) => ofCareer.filter((e) => e.tab === t).length;
+  function pickCareer(slug: string) {
+    setCareer(slug);
+    const list = exams.filter((e) => e.career === slug);
+    const firstTab = TABS.find((t) => list.some((e) => e.tab === t)) ?? "abertos";
+    setTab(firstTab);
+    const first = list.find((e) => e.tab === firstTab);
+    if (first) {
+      setMode("catalogo");
+      setExamId(first.id);
+    } else setMode("manual");
+  }
   const selected = exams.find((e) => e.id === examId);
 
   return (
@@ -66,21 +78,27 @@ export function StartForm({
 
       <fieldset className="paper-card flex flex-col gap-2">
         <legend className="text-lg font-bold">① Sua carreira</legend>
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div role="radiogroup" aria-label="Carreira" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {CAREERS.map((c) => {
             const on = c.status === "disponivel";
+            const selected = career === c.slug;
             return (
-              <li
+              <button
                 key={c.slug}
-                className={`rounded-xl border-2 p-2 text-sm ${on ? "border-[var(--ink)] font-semibold" : "border-[var(--rule)] opacity-60"}`}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                disabled={!on}
+                onClick={() => pickCareer(c.slug)}
+                className={`rounded-xl border-2 p-2 text-left text-sm ${selected ? "border-[var(--ink)] font-semibold" : on ? "border-[var(--rule)]" : "border-[var(--rule)] opacity-60"}`}
               >
                 <span aria-hidden>{c.icon}</span> {c.name}
-                <span className="block text-xs text-muted">{on ? "✓ escolhida" : STATUS_LABEL[c.status]}</span>
-              </li>
+                <span className="block text-xs text-muted">{selected ? "✓ escolhida" : on ? c.examples : STATUS_LABEL[c.status]}</span>
+              </button>
             );
           })}
-        </ul>
-        <p className="text-sm text-muted">Por enquanto só Professores está liberada. As outras carreiras chegam aos poucos.</p>
+        </div>
+        <p className="text-sm text-muted">As outras carreiras chegam aos poucos, com o mesmo método.</p>
       </fieldset>
 
       <fieldset className="paper-card flex flex-col gap-3">
@@ -96,12 +114,12 @@ export function StartForm({
               aria-selected={tab === t}
               onClick={() => {
                 setTab(t);
-                const firstOfTab = exams.find((e) => e.tab === t);
+                const firstOfTab = ofCareer.find((e) => e.tab === t);
                 if (firstOfTab && mode === "catalogo") setExamId(firstOfTab.id);
               }}
               className={`rounded-lg px-2 py-2 text-sm font-semibold ${tab === t ? "bg-[var(--card)] text-ink shadow" : "text-[var(--text)]"}`}
             >
-              {TAB_LABEL[t]} <span className="text-xs">({counts[t]})</span>
+              {TAB_LABEL[t]} <span className="text-xs">({tabCount(t)})</span>
             </button>
           ))}
         </div>

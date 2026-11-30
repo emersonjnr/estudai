@@ -22,7 +22,9 @@
     "smoke:mock": "tsx scripts/smoke-mock.mts",
     "radar": "tsx scripts/radar-run.mts",
     "smoke:radar": "tsx scripts/smoke-radar.mts",
-    "questions:mutirao": "tsx scripts/questions/mutirao.mts"
+    "questions:mutirao": "tsx scripts/questions/mutirao.mts",
+    "corpus:organize": "tsx scripts/corpus/extract-text.mts",
+    "corpus:prepare": "tsx scripts/corpus/prepare-existing.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",
@@ -36,6 +38,7 @@
     "sanitize-html": "^2.18.2",
     "server-only": "^0.0.1",
     "ts-fsrs": "^6.0.1",
+    "unpdf": "^2.2.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

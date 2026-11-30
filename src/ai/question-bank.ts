@@ -14,6 +14,7 @@ import { checkQuestion } from "./checks";
 import * as gerar from "./prompts/gerar-questoes";
 import { placeBlock } from "@/domain/answer-position";
 import { log } from "@/lib/log";
+import { styleSummary } from "@/corpus/style";
 
 export interface GenerateInput {
   boardSlug: string;
@@ -40,10 +41,20 @@ export async function loadBoardProfile(db: SupabaseClient, boardSlug: string) {
   const { data, error } = await db.from("exam_boards").select("id, name, style_profile").eq("slug", boardSlug).single();
   if (error || !data) throw new Error(`Banca "${boardSlug}" não encontrada.`);
   const sp = (data.style_profile ?? {}) as { alternativas?: number; caracteristicas?: string[] };
+  // Estatística das provas REAIS da banca (só os formatos; nenhum texto de questão vai para o prompt).
+  const { data: real } = await db
+    .from("source_questions")
+    .select("question_style, source_exams!inner(board_id)")
+    .eq("source_exams.board_id", data.id)
+    .limit(3000);
+  const observed = styleSummary((real ?? []).map((r) => r.question_style as string | null));
   const perfil: gerar.PerfilBanca = {
     nome: data.name,
     alternativas: sp.alternativas ?? 4,
-    caracteristicas: sp.caracteristicas?.length ? sp.caracteristicas : ["estilo ainda não mapeado: use questões objetivas claras"],
+    caracteristicas: [
+      ...(sp.caracteristicas?.length ? sp.caracteristicas : ["estilo ainda não mapeado: use questões objetivas claras"]),
+      ...(observed ? [observed] : []),
+    ],
   };
   return { boardId: data.id as string, perfil };
 }

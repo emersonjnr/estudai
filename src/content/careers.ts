@@ -27,8 +27,9 @@ export const CAREERS: Career[] = [
     slug: "bancaria",
     name: "Bancários",
     icon: "🏦",
-    examples: "Banco do Brasil – Escriturário, Caixa",
-    status: "em_desenvolvimento",
+    examples: "Banco do Brasil – Escriturário (Agente Comercial)",
+    region: "Nacional",
+    status: "disponivel",
   },
   {
     slug: "saude",
