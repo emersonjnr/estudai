@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { BookOpenCheck, ClipboardCheck, Compass, Flame, Layers, Target } from "lucide-react";
 import { getJourney } from "@/lib/data/journey";
 import { fmtMinutes } from "@/domain/plan";
+import { greetingName } from "@/domain/names";
 import { daysBetween, streak, todayISO } from "@/domain/study";
 import { PageHero, HeroChip } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
@@ -46,7 +47,7 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
     month: "long",
     timeZone: "America/Sao_Paulo",
   }).format(new Date(nowMs));
-  const name = (profile?.display_name as string | null)?.split(" ")[0];
+  const name = greetingName(profile?.display_name as string | null);
   const hours = profile?.hours_per_day ? String(profile.hours_per_day).replace(".", ",") : null;
 
   return (
@@ -65,6 +66,14 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
         }
         aside={exam.exam_date ? <Countdown date={exam.exam_date} initialNow={nowMs} /> : undefined}
       >
+        {!name && (
+          <Link
+            href="/conta"
+            className="chip border-[color-mix(in_srgb,var(--marker)_60%,transparent)] bg-[color-mix(in_srgb,var(--marker)_12%,transparent)]"
+          >
+            ✏️ Como quer ser chamado? Coloque seu nome
+          </Link>
+        )}
         <HeroChip>
           <Flame aria-hidden className="size-3.5" /> {st} {st === 1 ? "dia seguido" : "dias seguidos"}
         </HeroChip>

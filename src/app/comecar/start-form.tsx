@@ -67,6 +67,7 @@ export function StartForm({
   canAdd,
   maxExams,
   preferAdd,
+  askName = false,
 }: {
   exams: CatalogExam[];
   loadError?: boolean;
@@ -74,6 +75,8 @@ export function StartForm({
   canAdd: boolean;
   maxExams: number;
   preferAdd: boolean;
+  /** Sem nome de verdade no perfil: pede "Como você quer ser chamado(a)?". */
+  askName?: boolean;
 }) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(startExam, null);
   const available = CAREERS.filter((c) => c.status === "disponivel");
@@ -282,8 +285,14 @@ export function StartForm({
       </fieldset>
 
       <fieldset className="paper-card flex flex-col gap-3">
-        <legend className="eyebrow float-left mb-1 text-ink">③ O seu tempo</legend>
-        <label className="flex flex-col gap-1 font-semibold">
+        <legend className="eyebrow float-left mb-1 text-ink">③ Você e o seu tempo</legend>
+        {askName && (
+          <label className="clear-left flex flex-col gap-1 font-semibold">
+            Como você quer ser chamado(a)?
+            <input name="name" className="field" placeholder="Seu nome e sobrenome" maxLength={60} autoComplete="name" />
+          </label>
+        )}
+        <label className="clear-left flex flex-col gap-1 font-semibold">
           Data da prova {mode === "catalogo" ? "(se mudou, ajuste aqui)" : "(se já souber)"}
           <input
             name="examDate"

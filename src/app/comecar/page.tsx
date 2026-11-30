@@ -6,6 +6,7 @@ import { getAccess } from "@/lib/data/access";
 import { log } from "@/lib/log";
 import { examTab, maxActiveExams } from "@/domain/exam-tabs";
 import { todayISO } from "@/domain/study";
+import { greetingName } from "@/domain/names";
 import { StartForm, type CatalogExam } from "./start-form";
 import { Compass } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
@@ -25,7 +26,7 @@ export default function ComecarPage({ searchParams }: PageProps<"/comecar">) {
 async function Catalog({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const { supabase, userId } = await requireUser();
-  const [{ data, error }, access, { data: mine }] = await Promise.all([
+  const [{ data, error }, access, { data: mine }, { data: prof }] = await Promise.all([
     supabase
       .from("exams")
       .select(
@@ -35,6 +36,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
       .neq("situation", "cancelado"),
     getAccess(supabase, userId),
     supabase.from("user_exams").select("id").eq("active", true),
+    supabase.from("profiles").select("display_name").eq("user_id", userId).maybeSingle(),
   ]);
   if (error) log.error("onboarding.catalog_query", { user: userId, code: error.code });
 
@@ -86,7 +88,15 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
         title={first ? "Vamos montar o seu plano" : "Escolher concurso"}
         subtitle={first ? "São 3 passos rapidinhos. Dá para mudar tudo depois." : "Escolha a carreira, o concurso e o seu cargo ou componente."}
       />
-      <StartForm exams={exams} loadError={!!error} hasCurrent={!first} canAdd={activeCount < max} maxExams={max} preferAdd={sp.adicionar === "1"} />
+      <StartForm
+        exams={exams}
+        loadError={!!error}
+        hasCurrent={!first}
+        canAdd={activeCount < max}
+        maxExams={max}
+        preferAdd={sp.adicionar === "1"}
+        askName={!greetingName(prof?.display_name as string | null)}
+      />
     </>
   );
 }
