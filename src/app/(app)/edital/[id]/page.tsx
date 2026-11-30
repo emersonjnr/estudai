@@ -8,20 +8,30 @@ import { TopicControls } from "./topic-controls";
 import { NotesEditor } from "./notes-editor";
 import { CardsPanel } from "./cards-panel";
 import { NotesToCards } from "./notes-to-cards";
+import { PrimerCard } from "./primer-card";
+import { getPrimerFor } from "@/lib/data/primers";
 
-export default function TopicPage({ params }: PageProps<"/edital/[id]">) {
+export default function TopicPage({ params, searchParams }: PageProps<"/edital/[id]">) {
   return (
     <Suspense fallback={<p className="text-muted">Abrindo o caderno…</p>}>
-      <Topic params={params} />
+      <Topic params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Topic({ params }: { params: Promise<{ id: string }> }) {
+async function Topic({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { id } = await params;
+  const fromJourney = (await searchParams).primeiro === "1";
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const { topic, notes, cards, sessions } = await getTopic(id);
+  const [{ topic, notes, cards, sessions }, primerInfo] = await Promise.all([getTopic(id), getPrimerFor(id)]);
   if (!topic) notFound();
+  const isNew = !topic.first_session_on;
 
   const acc = accuracyByTopic(sessions).get(topic.id);
   const revs = revisionDates(topic.first_session_on);
@@ -51,6 +61,17 @@ async function Topic({ params }: { params: Promise<{ id: string }> }) {
           )}
         </p>
       </header>
+
+      {(isNew || fromJourney || primerInfo?.primer) && primerInfo && (
+        <PrimerCard
+          userTopicId={topic.id}
+          title={topic.title}
+          initial={primerInfo.primer}
+          grounded={primerInfo.grounded}
+          canGenerate={!!primerInfo.topicId}
+          highlight={isNew || fromJourney}
+        />
+      )}
 
       <TopicControls topic={topic} revs={revs} />
 

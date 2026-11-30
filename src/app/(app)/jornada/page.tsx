@@ -39,7 +39,7 @@ const fmt = (iso: string, o: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("pt-BR", { ...o, timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 const short = (iso: string) => fmt(iso, { day: "2-digit", month: "short" }).replace(".", "");
 const KIND: Record<ActivityKind, { icon: LucideIcon; label: string; tint: string }> = {
-  estudo: { icon: BookOpen, label: "Estudo (Método Reverso)", tint: "bg-[color-mix(in_srgb,var(--ink)_12%,transparent)] text-ink" },
+  estudo: { icon: BookOpen, label: "1º contato + Método Reverso", tint: "bg-[color-mix(in_srgb,var(--ink)_12%,transparent)] text-ink" },
   revisao: { icon: RotateCcw, label: "Revisão", tint: "bg-[color-mix(in_srgb,var(--good)_14%,transparent)] text-good" },
   flashcards: { icon: Layers, label: "Flashcards", tint: "bg-[color-mix(in_srgb,var(--marker)_25%,transparent)]" },
   simulado: { icon: ClipboardCheck, label: "Simulado", tint: "bg-[color-mix(in_srgb,#8a5cd6_16%,transparent)] text-[#8a5cd6]" },
@@ -47,7 +47,8 @@ const KIND: Record<ActivityKind, { icon: LucideIcon; label: string; tint: string
 const REV_TEXT = { rev_24h: "Revisão de 24 horas", rev_7d: "Revisão de 7 dias", rev_30d: "Revisão de 30 dias" } as const;
 
 function startHref(a: Activity) {
-  if (a.kind === "estudo") return `/?assunto=${a.topicId}#sessao`;
+  // Assunto novo: começa pelo primeiro contato (teoria rápida) e de lá vai para as questões.
+  if (a.kind === "estudo") return `/edital/${a.topicId}?primeiro=1`;
   if (a.kind === "revisao") return `/edital/${a.topicId}`;
   if (a.kind === "flashcards") return "/treinar?escopo=hoje";
   return "/simulado";

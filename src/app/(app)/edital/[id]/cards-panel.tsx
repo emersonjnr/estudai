@@ -173,7 +173,14 @@ function NewCardForm({ topicId, prefillAnswer, onDone }: { topicId: string; pref
           <legend className="font-semibold">Alternativas (marque a certa)</legend>
           {options.map((o, i) => (
             <label key={i} className="flex items-center gap-2">
-              <input type="radio" name="correct" className="size-5" checked={correct === i} onChange={() => setCorrect(i)} aria-label={`Alternativa ${LETTERS[i]} é a certa`} />
+              <input
+                type="radio"
+                name="correct"
+                className="size-5"
+                checked={correct === i}
+                onChange={() => setCorrect(i)}
+                aria-label={`Alternativa ${LETTERS[i]} é a certa`}
+              />
               <span className="font-bold">{LETTERS[i]})</span>
               <input
                 className="field min-w-0 flex-1 py-2 text-base"

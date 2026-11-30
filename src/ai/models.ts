@@ -66,6 +66,8 @@ export const TASK_MODEL = {
   resolver_questoes: luna(6000),
   // IA+: interpretação do texto de apoio (cache por texto: 1 chamada serve a todos).
   analisar_texto: luna(2500),
+  // Teoria rápida de um assunto (uma vez por assunto, serve a todos os alunos).
+  primeiro_contato: luna(3000),
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
@@ -95,6 +97,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   ler_gabarito: groq("openai/gpt-oss-20b", 4000),
   resolver_questoes: groq("openai/gpt-oss-120b", 6000),
   analisar_texto: groq("openai/gpt-oss-20b", 3000),
+  primeiro_contato: groq("openai/gpt-oss-20b", 3500),
 };
 
 export type AiMode = "dev" | "prod";
