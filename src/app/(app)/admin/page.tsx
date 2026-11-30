@@ -49,6 +49,9 @@ async function Admin() {
         <Link href="/admin/provas" className="btn text-center">
           📄 Provas e editais (PDF)
         </Link>
+        <Link href="/admin/materiais" className="btn text-center">
+          📚 Materiais (fontes das questões)
+        </Link>
         <Link href="/admin/radar" className="btn text-center">
           🔎 Radar de editais
         </Link>
