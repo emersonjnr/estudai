@@ -6,6 +6,7 @@ import {
   Accessibility,
   BookOpenCheck,
   ClipboardCheck,
+  Compass,
   CreditCard,
   Layers,
   LayoutGrid,
@@ -35,6 +36,7 @@ const MAIN: Item[] = [
   },
 ];
 const TOOLS: Item[] = [
+  { href: "/jornada", label: "Jornada", icon: Compass },
   {
     href: "/edital",
     label: "Meu Edital",
@@ -138,7 +140,7 @@ export function SidebarView({ user, path }: { user: SidebarUser | null; path: st
   );
 }
 
-const TAB_ITEMS: Item[] = [MAIN[0], TOOLS[0], TOOLS[1], TOOLS[2], ACCOUNT[2]];
+const TAB_ITEMS: Item[] = [MAIN[0], TOOLS[0], TOOLS[1], TOOLS[2], ACCOUNT[2]]; // Central, Jornada, Edital, Cards, Conta
 
 export function TabBar() {
   return <TabBarView path={usePathname()} />;

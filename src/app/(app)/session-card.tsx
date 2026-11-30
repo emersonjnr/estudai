@@ -16,7 +16,13 @@ type Draft = { day: string; topicId: string; steps: boolean[]; q: string; ok: st
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 const empty = (): Draft => ({ day: today(), topicId: "", steps: [false, false, false], q: "", ok: "" });
 
-export function SessionCard({ topics }: { topics: { part: string; topics: { id: string; title: string }[] }[] }) {
+export function SessionCard({
+  topics,
+  initialTopicId,
+}: {
+  topics: { part: string; topics: { id: string; title: string }[] }[];
+  initialTopicId?: string;
+}) {
   const [d, setD] = useState<Draft>(empty);
   const [timer, setTimer] = useState<{ i: number; end: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -31,7 +37,10 @@ export function SessionCard({ topics }: { topics: { part: string; topics: { id: 
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved?.day === today()) setD(saved);
     } catch {}
-  }, []);
+    // Veio da Jornada ("Começar"): o assunto já vem escolhido.
+    const valid = initialTopicId && topics.some((g) => g.topics.some((t) => t.id === initialTopicId));
+    if (valid) setD((prev) => (prev.topicId === initialTopicId ? prev : { ...empty(), topicId: initialTopicId }));
+  }, [initialTopicId, topics]);
   useEffect(() => {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
@@ -97,13 +106,20 @@ export function SessionCard({ topics }: { topics: { part: string; topics: { id: 
         </label>
       ) : (
         <p className="rounded-xl bg-[var(--rule)] p-3 text-sm">
-          Primeiro escreva os assuntos do seu edital em <Link href="/edital" className="font-bold text-ink underline">Meu Edital</Link>.
+          Primeiro escreva os assuntos do seu edital em{" "}
+          <Link href="/edital" className="font-bold text-ink underline">
+            Meu Edital
+          </Link>
+          .
         </p>
       )}
 
       <ol className="flex flex-col gap-2">
         {STEPS.map((s, i) => (
-          <li key={i} className={`flex items-center gap-3 rounded-xl border-2 p-3 ${d.steps[i] ? "border-[var(--good)]" : "border-dashed border-[var(--rule)]"}`}>
+          <li
+            key={i}
+            className={`flex items-center gap-3 rounded-xl border-2 p-3 ${d.steps[i] ? "border-[var(--good)]" : "border-dashed border-[var(--rule)]"}`}
+          >
             <button
               aria-pressed={d.steps[i]}
               aria-label={`Marcar ${s.title} como feita`}
@@ -131,11 +147,27 @@ export function SessionCard({ topics }: { topics: { part: string; topics: { id: 
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1 font-semibold">
           Questões feitas
-          <input className="field py-2" type="number" inputMode="numeric" min={0} value={d.q} onChange={(e) => setD({ ...d, q: e.target.value })} placeholder="ex.: 15" />
+          <input
+            className="field py-2"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            value={d.q}
+            onChange={(e) => setD({ ...d, q: e.target.value })}
+            placeholder="ex.: 15"
+          />
         </label>
         <label className="flex flex-col gap-1 font-semibold">
           Acertos
-          <input className="field py-2" type="number" inputMode="numeric" min={0} value={d.ok} onChange={(e) => setD({ ...d, ok: e.target.value })} placeholder="ex.: 11" />
+          <input
+            className="field py-2"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            value={d.ok}
+            onChange={(e) => setD({ ...d, ok: e.target.value })}
+            placeholder="ex.: 11"
+          />
         </label>
       </div>
 

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpenCheck, ClipboardCheck, Flame, Layers, Sparkles, Target } from "lucide-react";
-import { getEdital } from "@/lib/data/queries";
+import { BookOpenCheck, ClipboardCheck, Compass, Flame, Layers, Target } from "lucide-react";
+import { getJourney } from "@/lib/data/journey";
+import { fmtMinutes } from "@/domain/plan";
 import { daysBetween, streak, todayISO } from "@/domain/study";
 import { PageHero, HeroChip } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
@@ -10,17 +11,18 @@ import { ToolCard } from "@/components/tool-card";
 import { SessionCard } from "./session-card";
 import { NotificationsCard } from "./notifications-card";
 
-export default function CentralPage() {
+export default function CentralPage({ searchParams }: PageProps<"/">) {
   return (
     <Suspense fallback={<p className="text-muted">Abrindo sua central…</p>}>
-      <Central />
+      <Central searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Central() {
-  const { supabase, userId, exam, parts, topics, sessions, cards } = await getEdital();
-  const { data: profile } = await supabase.from("profiles").select("display_name, hours_per_day").eq("user_id", userId).maybeSingle();
+async function Central({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const { exam, parts, topics, sessions, cards, profile, plan } = await getJourney();
+  const todayPlan = plan.days[0]?.activities ?? [];
 
   const today = todayISO();
   const nowMs = new Date().getTime();
@@ -76,14 +78,20 @@ async function Central() {
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <ToolCard
-            href="#sessao"
-            icon={Sparkles}
+            href="/jornada"
+            icon={Compass}
             art="ambar"
-            artLabel="Estudo do dia"
-            title="Método Reverso"
-            text="Questões primeiro, depois a análise dos erros e o seu micro-resumo."
-            metric={todays.length ? `${todays.length} ${todays.length > 1 ? "sessões" : "sessão"} hoje` : "Nenhuma sessão hoje ainda"}
-            cta="Começar agora"
+            artLabel="Jornada"
+            title="Seu cronograma"
+            text="O que estudar hoje, as revisões e os simulados, até o dia da prova."
+            metric={
+              todayPlan.length
+                ? `${todayPlan.length} ${todayPlan.length > 1 ? "atividades" : "atividade"} hoje · ${fmtMinutes(plan.days[0].minutes)}`
+                : todays.length
+                  ? "Tudo feito por hoje 🎉"
+                  : "Dia livre hoje"
+            }
+            cta="Abrir jornada"
           />
           <ToolCard
             href="/edital"
@@ -194,6 +202,7 @@ async function Central() {
 
       <div id="sessao" className="scroll-mt-4">
         <SessionCard
+          initialTopicId={typeof sp.assunto === "string" ? sp.assunto : undefined}
           topics={parts.map((p) => ({
             part: p.name,
             topics: topics.filter((t) => t.user_part_id === p.id).map((t) => ({ id: t.id, title: t.title })),

@@ -54,13 +54,21 @@ export async function startExam(_prev: ActionResult | null, form: FormData): Pro
 
   if (p.mode === "catalogo") {
     if (!uuid.safeParse(p.examId).success) return { ok: false, message: "Escolha um concurso da lista." };
-    const { error } = await supabase.rpc("create_user_exam_from_catalog", { p_exam_id: p.examId, p_exam_date: p.examDate, p_keep_others: p.keep === "adicionar" });
+    const { error } = await supabase.rpc("create_user_exam_from_catalog", {
+      p_exam_id: p.examId,
+      p_exam_date: p.examDate,
+      p_keep_others: p.keep === "adicionar",
+    });
     if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
     if (error) return fail("onboarding.catalog_failed", userId, error);
   } else {
     const title = text(120).safeParse(p.title);
     if (!title.success) return { ok: false, message: "Dê um nome para o seu edital (ex.: Professor PEB I – Guarujá)." };
-    const { error } = await supabase.rpc("create_manual_user_exam", { p_title: title.data, p_exam_date: p.examDate, p_keep_others: p.keep === "adicionar" });
+    const { error } = await supabase.rpc("create_manual_user_exam", {
+      p_title: title.data,
+      p_exam_date: p.examDate,
+      p_keep_others: p.keep === "adicionar",
+    });
     if (error?.message.includes("limite_editais")) return { ok: false, message: LIMIT_MSG };
     if (error) return fail("onboarding.manual_failed", userId, error);
   }
@@ -70,7 +78,7 @@ export async function startExam(_prev: ActionResult | null, form: FormData): Pro
 }
 
 const LIMIT_MSG =
-  "Seu plano permite estudar 1 concurso por vez. Escolha \"substituir o atual\" ou assine o plano com IA+ para estudar até 3 ao mesmo tempo.";
+  'Seu plano permite estudar 1 concurso por vez. Escolha "substituir o atual" ou assine o plano com IA+ para estudar até 3 ao mesmo tempo.';
 
 /** Abre outro concurso da lista (ou reativa um arquivado, se couber no plano). */
 export async function switchExam(userExamId: string): Promise<ActionResult> {
@@ -317,4 +325,24 @@ export async function finishSession(input: z.input<typeof sessionSchema>): Promi
   log.info("sessao.done", { user: userId, q: s.questions, ok: s.correct, steps: s.steps.filter(Boolean).length });
   revalidatePath("/");
   return { ok: true, message: "Sessão concluída! 🎉 Seu progresso foi salvo." };
+}
+
+const weekSchema = z.array(z.number().int().min(0).max(720)).length(7);
+
+/** Jornada: minutos de estudo por dia da semana (domingo = 0). Também atualiza horas/dia e dias de estudo do perfil. */
+export async function saveWeek(minutes: number[]): Promise<ActionResult> {
+  const v = weekSchema.safeParse(minutes);
+  if (!v.success) return { ok: false, message: "Confira o tempo de cada dia (até 12 horas)." };
+  const days = v.data.flatMap((m, d) => (m > 0 ? [d] : []));
+  if (!days.length) return { ok: false, message: "Escolha pelo menos um dia de estudo." };
+  const { supabase, userId } = await requireUser();
+  const avgHours = Math.round((v.data.reduce((a, b) => a + b, 0) / days.length / 60) * 2) / 2;
+  const { error } = await supabase
+    .from("profiles")
+    .update({ week_minutes: v.data, study_weekdays: days, hours_per_day: Math.min(12, Math.max(0.5, avgHours)) })
+    .eq("user_id", userId);
+  if (error) return fail("jornada.save_week", userId, error);
+  revalidatePath("/jornada");
+  revalidatePath("/");
+  return { ok: true, message: "Tempo salvo. O plano foi refeito a partir de hoje." };
 }
