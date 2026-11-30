@@ -77,7 +77,14 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
           Sair
         </Link>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[var(--rule)]" role="progressbar" aria-label="Progresso da sessão" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={pos}>
+      <div
+        className="h-2 overflow-hidden rounded-full bg-[var(--rule)]"
+        role="progressbar"
+        aria-label="Progresso da sessão"
+        aria-valuemin={0}
+        aria-valuemax={queue.length}
+        aria-valuenow={pos}
+      >
         <div className="h-full bg-[var(--ink)] transition-all" style={{ width: `${(pos / queue.length) * 100}%` }} />
       </div>
 
@@ -87,7 +94,11 @@ export function Trainer({ cards }: { cards: TrainCard[] }) {
         <SpeakButton
           key={card.id + pos}
           className="self-start"
-          text={card.type === "mc" && card.options ? `${card.question}. ${card.options.map((o, i) => `Alternativa ${LETTERS[i]}: ${o}`).join(". ")}` : card.question}
+          text={
+            card.type === "mc" && card.options
+              ? `${card.question}. ${card.options.map((o, i) => `Alternativa ${LETTERS[i]}: ${o}`).join(". ")}`
+              : card.question
+          }
         />
 
         {card.type === "mc" && card.options ? (

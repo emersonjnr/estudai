@@ -17,7 +17,10 @@ export function AiHelp({ cardId, typed, canCheck }: { cardId: string; typed?: st
   const [quota, setQuota] = useState<string>("");
   const [pending, start] = useTransition();
 
-  const handle = <T,>(r: { ok: true; data: T; quota: { used: number; limit: number } } | { ok: false; message: string; upgrade?: boolean }, set: (d: T) => void) => {
+  const handle = <T,>(
+    r: { ok: true; data: T; quota: { used: number; limit: number } } | { ok: false; message: string; upgrade?: boolean },
+    set: (d: T) => void,
+  ) => {
     if (r.ok) {
       set(r.data);
       setMsg(null);
@@ -29,11 +32,19 @@ export function AiHelp({ cardId, typed, canCheck }: { cardId: string; typed?: st
     <div className="flex flex-col gap-2" aria-live="polite">
       <div className="grid grid-cols-2 gap-2">
         {canCheck && (
-          <button className="btn text-sm" disabled={pending || !typed?.trim()} onClick={() => start(async () => handle(await conferirResposta(cardId, typed ?? ""), setCheck))}>
+          <button
+            className="btn text-sm"
+            disabled={pending || !typed?.trim()}
+            onClick={() => start(async () => handle(await conferirResposta(cardId, typed ?? ""), setCheck))}
+          >
             🤖 Conferir minha resposta
           </button>
         )}
-        <button className={`btn text-sm ${canCheck ? "" : "col-span-2"}`} disabled={pending} onClick={() => start(async () => handle(await meExplica(cardId), setExplain))}>
+        <button
+          className={`btn text-sm ${canCheck ? "" : "col-span-2"}`}
+          disabled={pending}
+          onClick={() => start(async () => handle(await meExplica(cardId), setExplain))}
+        >
           🤖 Me explica
         </button>
       </div>
@@ -62,7 +73,11 @@ export function AiHelp({ cardId, typed, canCheck }: { cardId: string; typed?: st
           <p>{explain.explicacao}</p>
           <p className="mt-1">🏫 {explain.exemplo_sala}</p>
           <p className="mt-1 font-semibold">💡 Macete: {explain.macete}</p>
-          <SpeakButton className="mt-2" label="Ouvir explicação" text={`${explain.explicacao} Exemplo: ${explain.exemplo_sala} Macete: ${explain.macete}`} />
+          <SpeakButton
+            className="mt-2"
+            label="Ouvir explicação"
+            text={`${explain.explicacao} Exemplo: ${explain.exemplo_sala} Macete: ${explain.macete}`}
+          />
           {explain.inseguro && <p className="mt-1 text-xs text-bad">⚠️ A IA não tem total segurança sobre algum ponto: confira no seu material.</p>}
         </div>
       )}

@@ -22,10 +22,17 @@ export async function getActiveExam() {
 export async function getEdital() {
   const { supabase, userId, exam } = await getActiveExam();
   const [parts, topics, sessions, cards] = await Promise.all([
-    supabase.from("user_parts").select("id, name, color, questions_count, weight, sort").eq("user_exam_id", exam.id).order("sort").returns<UserPart[]>(),
+    supabase
+      .from("user_parts")
+      .select("id, name, color, questions_count, weight, sort")
+      .eq("user_exam_id", exam.id)
+      .order("sort")
+      .returns<UserPart[]>(),
     supabase
       .from("user_topics")
-      .select("id, user_part_id, topic_id, title, priority, status, rev_24h, rev_7d, rev_30d, first_session_on, created_at, user_parts!inner(user_exam_id)")
+      .select(
+        "id, user_part_id, topic_id, title, priority, status, rev_24h, rev_7d, rev_30d, first_session_on, created_at, user_parts!inner(user_exam_id)",
+      )
       .eq("user_parts.user_exam_id", exam.id)
       .order("created_at")
       .returns<UserTopic[]>(),
@@ -61,15 +68,21 @@ export async function getTopic(id: string) {
       .eq("user_topic_id", id)
       .order("created_at")
       .returns<Card[]>(),
-    supabase.from("study_sessions").select("id, user_topic_id, day, steps_done, questions_count, correct_count").eq("user_topic_id", id).returns<StudySession[]>(),
+    supabase
+      .from("study_sessions")
+      .select("id, user_topic_id, day, steps_done, questions_count, correct_count")
+      .eq("user_topic_id", id)
+      .returns<StudySession[]>(),
   ]);
   if (topic.error) log.error("db.topic", { user: userId, code: topic.error.code });
   return { topic: topic.data, notes: notes.data?.html ?? "", cards: cards.data ?? [], sessions: sessions.data ?? [] };
 }
 
 export interface CardFilter {
-  scope: "hoje" | "todos" | "parte" | "assunto";
+  scope: "hoje" | "todos" | "parte" | "assunto" | "ids";
   id?: string;
+  /** scope "ids": exatamente estes cards (fila do dia com teto de novos, difíceis). */
+  ids?: string[];
 }
 
 /** Cards para treinar, com o título do assunto. */
@@ -83,6 +96,7 @@ export async function getTrainingCards(filter: CardFilter) {
   if (filter.scope === "hoje") q = q.lte("due", new Date().toISOString());
   if (filter.scope === "assunto" && filter.id) q = q.eq("user_topic_id", filter.id);
   if (filter.scope === "parte" && filter.id) q = q.eq("user_topics.user_part_id", filter.id);
+  if (filter.scope === "ids") q = q.in("id", (filter.ids ?? []).slice(0, 200).concat("00000000-0000-0000-0000-000000000000"));
   const { data, error } = await q.returns<(Card & { user_topics: { title: string; user_part_id: string } })[]>();
   if (error) log.error("db.training_cards", { user: userId, code: error.code });
   return data ?? [];

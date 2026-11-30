@@ -346,3 +346,14 @@ export async function saveWeek(minutes: number[]): Promise<ActionResult> {
   revalidatePath("/");
   return { ok: true, message: "Tempo salvo. O plano foi refeito a partir de hoje." };
 }
+
+/** Flashcards: teto de cards NOVOS por dia (null = sem teto). */
+export async function saveNewCap(cap: number | null): Promise<ActionResult> {
+  const v = z.number().int().min(1).max(999).nullable().safeParse(cap);
+  if (!v.success) return { ok: false, message: "Valor inválido." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("profiles").update({ cards_new_cap: v.data }).eq("user_id", userId);
+  if (error) return fail("flash.save_cap", userId, error);
+  revalidatePath("/treinar");
+  return { ok: true };
+}
