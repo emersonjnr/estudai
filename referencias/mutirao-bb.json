@@ -68,6 +68,153 @@
         "proposicoes",
         "incorreta"
       ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/banco-de-dados-relacional.txt",
+      "topico": "bb22-ti-conceitos-de-banco-de-dados-e-sgbd",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/banco-de-dados-relacional.txt",
+      "topico": "bb22-ti-modelagem-conceitual-de-dados-e-entidade-relacionamento",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/banco-de-dados-relacional.txt",
+      "topico": "bb22-ti-modelo-relacional-normalizacao-e-postgresql",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/nosql-mongodb.txt",
+      "topico": "bb22-ti-nosql-bancos-orientados-a-diferentes-modelos-mongodb-e-sql20",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/data-warehouse-big-data.txt",
+      "topico": "bb22-ti-data-warehouse-e-dados-multidimensionais",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/data-warehouse-big-data.txt",
+      "topico": "bb22-ti-big-data-e-preparacao-e-apresentacao-de-dados",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/aprendizagem-de-maquina-nlp.txt",
+      "topico": "bb22-ti-aprendizagem-de-maquina-e-processamento-de-linguagem-natural",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/python-dados.txt",
+      "topico": "bb22-ti-python-para-ia-aprendizado-de-maquina-e-analytics",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/estruturas-de-dados.txt",
+      "topico": "bb22-ti-estruturas-de-dados-busca-ordenacao-e-algoritmos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/java-typescript-ansible.txt",
+      "topico": "bb22-ti-java-se-11-java-ee-8-e-typescript-4-0",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/java-typescript-ansible.txt",
+      "topico": "bb22-ti-ansible",
+      "estilos": [
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/mobile.txt",
+      "topico": "bb22-ti-linguagens-e-frameworks-para-desenvolvimento-mobile",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/ti/mobile.txt",
+      "topico": "bb22-ti-sistemas-android-e-ios",
+      "estilos": [
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-probabilidade-estatistica.txt",
+      "topico": "bb22-prob-medidas-de-dispersao-amplitude-variancia-desvio-padrao-coefi",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-probabilidade-estatistica.txt",
+      "topico": "bb22-prob-teorema-de-bayes",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-probabilidade-estatistica.txt",
+      "topico": "bb22-prob-distribuicoes-binomial-e-normal",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
     }
   ]
 }

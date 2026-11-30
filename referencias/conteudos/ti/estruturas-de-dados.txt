@@ -1,0 +1,30 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Estruturas de dados e algoritmos: busca sequencial e binária, ordenação (bolha, seleção, inserção), lista encadeada, pilha, fila e árvore binária (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conceitos clássicos; conferir toda questão gerada)
+---
+COMPLEXIDADE
+A notação O (big-O) descreve como o tempo de execução cresce com o tamanho n da entrada, no pior caso. O(1) é constante; O(log n) é logarítmico; O(n) é linear; O(n log n); O(n²) é quadrático.
+
+BUSCA EM ARRAYS
+Busca sequencial (linear): compara o valor procurado com cada elemento, do início ao fim. Funciona em arrays ordenados ou não. Pior caso O(n) comparações; melhor caso O(1) (o elemento está na primeira posição).
+Busca binária: exige o array ORDENADO. Compara com o elemento do meio; se for menor, continua na metade esquerda; se maior, na direita; repete até achar ou o intervalo ficar vazio. Complexidade O(log n): em um array de 1.024 elementos, no máximo cerca de 10 a 11 comparações.
+
+ORDENAÇÃO
+Método da bolha (bubble sort): percorre o array comparando pares vizinhos e trocando os que estão fora de ordem; a cada passada, o maior elemento restante "sobe" para o fim. O(n²) no pior e no caso médio; com a otimização de parar quando uma passada não faz trocas, o melhor caso (array já ordenado) é O(n). É estável.
+Ordenação por seleção (selection sort): a cada passo, encontra o menor elemento da parte não ordenada e o troca com o primeiro dessa parte. Sempre O(n²) comparações, mesmo com o array ordenado, mas faz no máximo n − 1 trocas. Na implementação usual não é estável.
+Ordenação por inserção (insertion sort): percorre o array e insere cada elemento na posição certa da parte já ordenada à esquerda, deslocando os maiores. O(n²) no pior caso (array em ordem inversa) e O(n) no melhor caso (já ordenado); bom para arrays pequenos ou quase ordenados. É estável.
+Algoritmo estável mantém a ordem relativa de elementos com chaves iguais.
+
+LISTA ENCADEADA
+Cada nó guarda o dado e um ponteiro para o próximo nó; o acesso começa pela cabeça (head). Lista duplamente encadeada tem ponteiros para o próximo e o anterior; lista circular liga o último ao primeiro.
+Inserir ou remover no início é O(1); acessar o i-ésimo elemento é O(n) (não há acesso direto por índice, ao contrário do array). Em array, o acesso por índice é O(1), mas inserir no meio exige deslocar elementos.
+
+PILHA E FILA
+Pilha (stack) segue LIFO (último a entrar, primeiro a sair): push empilha no topo, pop desempilha do topo, top/peek consulta o topo. Usos: desfazer (undo), chamadas de função (pilha de execução), avaliação de expressões e verificação de parênteses balanceados.
+Fila (queue) segue FIFO (primeiro a entrar, primeiro a sair): enqueue insere no fim, dequeue remove do início. Usos: filas de impressão, atendimento, busca em largura.
+Exemplo: empilhar 1, 2, 3 e desempilhar duas vezes retira 3 e depois 2; enfileirar 1, 2, 3 e desenfileirar duas vezes retira 1 e depois 2.
+
+ÁRVORE BINÁRIA
+Cada nó tem no máximo dois filhos (esquerdo e direito). Raiz é o nó sem pai; folhas são nós sem filhos; a altura é o número de níveis (ou de arestas) do caminho mais longo da raiz até uma folha.
+Percursos: pré-ordem (visita a raiz, depois a subárvore esquerda, depois a direita); em ordem ou simétrico (esquerda, raiz, direita); pós-ordem (esquerda, direita, raiz).
+Árvore binária de busca (ABB): para cada nó, os valores da subárvore esquerda são menores e os da direita são maiores. O percurso em ordem lista os valores em ordem crescente. Busca, inserção e remoção custam O(log n) em árvore balanceada e O(n) no pior caso (árvore degenerada, como uma lista, ao inserir valores já ordenados).

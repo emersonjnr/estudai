@@ -1,0 +1,37 @@
+[CONTEÚDO — resumo próprio para o mutirão de questões]
+Probabilidade e Estatística para o Banco do Brasil – Agente de Tecnologia (Cesgranrio)
+Escrito em: 2026-11-30 (fórmulas clássicas; conferir as contas de toda questão gerada)
+---
+REPRESENTAÇÃO
+Tabela de frequências: frequência absoluta (quantas vezes), relativa (proporção do total) e acumulada. Gráficos: barras/colunas (categorias), setores (partes de um todo), linha (evolução no tempo), histograma (distribuição de dados numéricos em classes) e boxplot (mediana, quartis e outliers).
+
+TENDÊNCIA CENTRAL E POSIÇÃO
+Média aritmética = soma dos valores ÷ quantidade. Mediana: valor central dos dados ordenados; com quantidade par, média dos dois centrais. Moda: valor mais frequente (pode não existir ou haver mais de uma).
+Exemplo: dados 2, 3, 3, 5, 7: média 4, mediana 3, moda 3. A mediana é menos afetada por valores extremos que a média.
+Quartis dividem os dados ordenados em quatro partes: Q1 (25%), Q2 = mediana (50%) e Q3 (75%). Mínimo e máximo são os extremos.
+
+DISPERSÃO
+Amplitude = máximo − mínimo. Amplitude interquartil (IIQ) = Q3 − Q1.
+Variância populacional: média dos quadrados dos desvios em relação à média, σ² = Σ(x − μ)² / N. Variância amostral usa n − 1 no denominador: s² = Σ(x − x̄)² / (n − 1).
+Desvio padrão = raiz quadrada da variância, na mesma unidade dos dados. Exemplo: dados 2, 4, 6 têm média 4; desvios −2, 0, 2; soma dos quadrados 8; variância populacional 8/3 ≈ 2,67; variância amostral 8/2 = 4; desvio padrão amostral 2.
+Coeficiente de variação (CV) = desvio padrão ÷ média; mede a dispersão relativa e permite comparar conjuntos de escalas diferentes.
+Propriedades: somar uma constante a todos os valores soma a constante à média e não muda a variância; multiplicar todos por k multiplica a média por k e a variância por k².
+
+COVARIÂNCIA E CORRELAÇÃO
+Covariância indica se duas variáveis variam no mesmo sentido (positiva) ou em sentidos opostos (negativa). O coeficiente de correlação linear de Pearson r = cov(X, Y) / (σX · σY) fica entre −1 e 1: perto de 1, relação linear positiva forte; perto de −1, negativa forte; perto de 0, sem relação LINEAR. Correlação não implica causalidade.
+
+PROBABILIDADE
+P(A) = casos favoráveis ÷ casos possíveis (equiprováveis), entre 0 e 1. P(não A) = 1 − P(A). P(A ou B) = P(A) + P(B) − P(A e B).
+Probabilidade condicional: P(A | B) = P(A e B) ÷ P(B). A e B são independentes quando P(A e B) = P(A) · P(B).
+Teorema de Bayes: P(A | B) = P(B | A) · P(A) ÷ P(B), com P(B) obtida pela probabilidade total: P(B) = P(B | A)·P(A) + P(B | não A)·P(não A).
+Exemplo: 1% das transações são fraudes; o sistema acusa 90% das fraudes e também 5% das transações legítimas. P(acusar) = 0,9·0,01 + 0,05·0,99 = 0,009 + 0,0495 = 0,0585. P(fraude | acusou) = 0,009 ÷ 0,0585 ≈ 0,154, ou seja, cerca de 15%.
+
+VARIÁVEIS ALEATÓRIAS E DISTRIBUIÇÕES
+Variável aleatória discreta assume valores contáveis; contínua, qualquer valor num intervalo. Esperança (média) E(X) = Σ x · P(x).
+Distribuição binomial: n tentativas independentes, cada uma com probabilidade p de sucesso. P(X = k) = C(n, k) · p^k · (1 − p)^(n − k). Média n·p e variância n·p·(1 − p). Exemplo: 3 lançamentos de moeda honesta, P(exatamente 2 caras) = C(3,2)·0,5²·0,5 = 3/8.
+Distribuição normal: contínua, simétrica, em forma de sino, com média = mediana = moda. Cerca de 68% dos valores ficam a até 1 desvio padrão da média, 95% a até 2 e 99,7% a até 3. Padronização: Z = (x − μ) / σ leva à normal padrão (média 0, desvio 1).
+
+AMOSTRAGEM E INFERÊNCIA
+População é o conjunto todo; amostra é uma parte dela. Parâmetro descreve a população (μ, σ); estatística descreve a amostra (x̄, s).
+Amostragem aleatória simples: todos têm a mesma chance. Sistemática: escolhe a cada k elementos de uma lista. Estratificada: divide a população em estratos homogêneos e sorteia em cada um. Por conglomerados: sorteia grupos inteiros.
+Erro padrão da média = σ / √n: diminui quando a amostra cresce. Teorema central do limite: para amostras grandes, a média amostral tem distribuição aproximadamente normal. Intervalo de confiança dá uma faixa provável para o parâmetro; quanto maior o nível de confiança, mais largo o intervalo.

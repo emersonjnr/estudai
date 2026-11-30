@@ -1,0 +1,30 @@
+[CONTEÚDO — resumo técnico próprio para o mutirão de questões]
+Data Warehouse, dados multidimensionais, Big Data e preparação e apresentação de dados (BB Agente de Tecnologia)
+Escrito em: 2026-11-30 (conceitos clássicos; conferir toda questão gerada)
+---
+DATA WAREHOUSE
+Data Warehouse (DW) é um repositório de dados para apoio à decisão. Segundo Bill Inmon, é orientado por assunto, integrado, não volátil (os dados não são alterados depois de carregados, só acrescentados) e variante no tempo (guarda o histórico).
+Ralph Kimball propôs a modelagem dimensional e a construção a partir de data marts (DW de um departamento ou assunto); Inmon defende um DW corporativo normalizado do qual saem os data marts.
+OLTP (processamento de transações) atende a operação do dia a dia: muitas transações curtas, dados atuais e normalizados. OLAP (processamento analítico) atende análises: consultas complexas sobre grandes volumes históricos, em geral desnormalizados.
+ETL: Extração dos dados das fontes, Transformação (limpeza, padronização, integração) e Carga no DW. Em ELT, os dados são carregados primeiro e transformados dentro do destino. A área de preparação intermediária é a staging area.
+Data lake guarda dados brutos em qualquer formato (estruturados, semiestruturados e não estruturados) e aplica o esquema na leitura (schema-on-read); o DW aplica o esquema na escrita (schema-on-write).
+
+MODELAGEM MULTIDIMENSIONAL
+Tabela fato: guarda as medidas numéricas do processo de negócio (ex.: valor da venda, quantidade) e as chaves das dimensões. Tabela dimensão: guarda o contexto descritivo (tempo, cliente, produto, agência).
+Granularidade é o nível de detalhe de cada linha da tabela fato (ex.: uma linha por item de venda por dia); deve ser definida antes de tudo.
+Esquema estrela: uma tabela fato central ligada a dimensões desnormalizadas. Esquema floco de neve (snowflake): as dimensões são normalizadas em subtabelas, o que economiza espaço mas exige mais junções.
+Dimensão que muda lentamente (SCD): tipo 1 sobrescreve o valor (perde o histórico); tipo 2 cria uma nova linha (mantém o histórico).
+Cubo OLAP e operações: drill-down (desce ao detalhe, ex.: ano → mês); roll-up ou drill-up (sobe e agrega, ex.: mês → ano); slice (fixa o valor de uma dimensão, gerando uma "fatia"); dice (filtra valores em duas ou mais dimensões, gerando um subcubo); pivot (rotaciona os eixos de visualização).
+Variações de armazenamento: MOLAP (cubo multidimensional próprio), ROLAP (sobre tabelas relacionais) e HOLAP (híbrido).
+
+BIG DATA
+Caracterizado pelos Vs: Volume (quantidade), Velocidade (rapidez de geração e processamento), Variedade (tipos e formatos), Veracidade (qualidade e confiabilidade) e Valor (utilidade para o negócio).
+Apache Hadoop: HDFS (sistema de arquivos distribuído que divide arquivos em blocos replicados entre os nós) e MapReduce (modelo de processamento em duas fases: map gera pares chave-valor; reduce agrega os valores de cada chave). YARN gerencia os recursos do cluster.
+Apache Spark processa em memória, sendo em geral mais rápido que o MapReduce em tarefas iterativas; trabalha com RDDs e DataFrames e tem bibliotecas para SQL, streaming e aprendizado de máquina (MLlib).
+
+PREPARAÇÃO E APRESENTAÇÃO DE DADOS
+Limpeza: tratar valores ausentes (remover linhas, ou imputar pela média, mediana ou moda), remover duplicatas, corrigir inconsistências e tipos.
+Outliers (valores atípicos) podem ser identificados pelo intervalo interquartil: abaixo de Q1 − 1,5·IIQ ou acima de Q3 + 1,5·IIQ, ou por escore-z alto.
+Normalização min-max reescala para o intervalo [0, 1]: (x − mín)/(máx − mín). Padronização (escore-z) deixa média 0 e desvio padrão 1: (x − média)/desvio padrão.
+Variáveis categóricas podem ser codificadas com one-hot encoding (uma coluna binária por categoria).
+Visualização: gráfico de barras compara categorias; linha mostra evolução no tempo; histograma mostra a distribuição de uma variável numérica; dispersão (scatter) mostra a relação entre duas variáveis numéricas; boxplot mostra mediana, quartis e outliers.
