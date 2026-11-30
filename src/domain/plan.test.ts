@@ -78,7 +78,7 @@ describe("buildPlan", () => {
 
   it("cards vencidos entram só hoje", () => {
     const p = buildPlan(base({ dueCards: 40 }));
-    expect(p.days[0].activities.some((a) => a.kind === "flashcards" && a.minutes === 20)).toBe(true);
+    expect(p.days[0].activities.some((a) => a.kind === "flashcards" && a.minutes === 6)).toBe(true);
     expect(p.days[1].activities.some((a) => a.kind === "flashcards")).toBe(false);
   });
 

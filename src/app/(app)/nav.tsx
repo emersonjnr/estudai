@@ -61,7 +61,7 @@ const TOOLS: Item[] = [
 const ACCOUNT: Item[] = [
   { href: "/assinatura", label: "Assinatura", icon: CreditCard },
   { href: "/acessibilidade", label: "Acessibilidade", icon: Accessibility },
-  { href: "/conta", label: "Minha conta", short: "Conta", icon: Settings },
+  { href: "/conta", label: "Configurações", short: "Conta", icon: Settings },
 ];
 const ADMIN: Item[] = [
   { href: "/admin", label: "Painel do admin", icon: Shield },

@@ -21,8 +21,12 @@ export type DeleteResult = { ok: false; message: string } | null;
  * O registro de uso de IA fica anônimo (ON DELETE SET NULL), só para custo agregado.
  */
 export async function deleteAccountAction(_prev: DeleteResult, form: FormData): Promise<DeleteResult> {
-  if (String(form.get("confirm") ?? "").trim().toUpperCase() !== "EXCLUIR") {
-    return { ok: false, message: 'Para confirmar, digite EXCLUIR no campo.' };
+  if (
+    String(form.get("confirm") ?? "")
+      .trim()
+      .toUpperCase() !== "EXCLUIR"
+  ) {
+    return { ok: false, message: "Para confirmar, digite EXCLUIR no campo." };
   }
   const { userId } = await requireUser();
   const admin = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
@@ -53,4 +57,49 @@ export async function deleteAccountAction(_prev: DeleteResult, form: FormData): 
   const supabase = await createClient();
   await supabase.auth.signOut().catch(() => undefined);
   redirect("/entrar?conta=excluida");
+}
+
+export type SettingsResult = { ok: boolean; message: string } | null;
+
+/** Perfil: nome (como o app chama você) e cidade. */
+export async function saveProfileAction(_prev: SettingsResult, form: FormData): Promise<SettingsResult> {
+  const name = String(form.get("name") ?? "")
+    .trim()
+    .slice(0, 60);
+  const city = String(form.get("city") ?? "")
+    .trim()
+    .slice(0, 80);
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase
+    .from("profiles")
+    .update({ display_name: name || null, city: city || null })
+    .eq("user_id", userId);
+  if (error) {
+    log.error("account.profile_failed", { user: userId, code: error.code });
+    return { ok: false, message: "Não consegui salvar agora. Tente de novo." };
+  }
+  return { ok: true, message: "Perfil salvo." };
+}
+
+/** Trocar o e-mail: o Supabase manda um link de confirmação para o endereço novo. */
+export async function changeEmailAction(_prev: SettingsResult, form: FormData): Promise<SettingsResult> {
+  const email = String(form.get("email") ?? "")
+    .trim()
+    .toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return { ok: false, message: "Confira o e-mail." };
+  const { supabase, userId, email: current } = await requireUser();
+  if (email === current?.toLowerCase()) return { ok: false, message: "Esse já é o seu e-mail." };
+  const { error } = await supabase.auth.updateUser({ email });
+  if (error) {
+    log.warn("account.email_change_failed", { user: userId, code: error.code });
+    return { ok: false, message: "Não consegui pedir a troca agora. Tente de novo em alguns minutos." };
+  }
+  return { ok: true, message: "Mandamos um link de confirmação para o e-mail novo (e, por segurança, pode chegar outro no atual). A troca só vale depois de confirmar." };
+}
+
+/** Sair de todos os aparelhos (encerra todas as sessões). */
+export async function signOutEverywhereAction() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "global" });
+  redirect("/entrar");
 }
