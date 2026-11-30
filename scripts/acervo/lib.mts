@@ -9,7 +9,24 @@ import { detectMeta, type DocKind } from "../../src/corpus/detect-meta";
 
 export const ACERVO_DIR = "acervo-local";
 
+/**
+ * Tira a marca d'água do site de onde o PDF foi baixado: ela traz, codificados, o IP de quem baixou e a data.
+ * Nunca deve ir para a IA nem para o app. Também atrapalhava o OCR (a marca tem muitas letras e a página
+ * escaneada parecia já ter texto).
+ */
+export function limparMarca(t: string): string {
+  return t
+    .replace(/pcimark\w*\s*[A-Za-z0-9+/=:]*/g, " ")
+    .replace(/(?:https?:\/\/)?(?:www)?\.?pciconcursos\.com\.br\S*/gi, " ")
+    .replace(/[ \t]{2,}/g, " ");
+}
+
+/** Versão da limpeza do texto em cache (sobe quando a limpeza muda: o indexador refaz os textos antigos). */
+export const TEXT_VERSION = 2;
+
 export interface AcervoItem {
+  /** Versão da limpeza do texto (TEXT_VERSION). */
+  v?: number;
   id: string; // sha256 do arquivo
   file: string; // caminho absoluto
   name: string;
@@ -77,17 +94,19 @@ export async function readPdf(file: string, opts: { ocr?: boolean; onPage?: (p: 
   let ocrPages = 0;
   if (opts.ocr !== false) {
     for (let i = 0; i < pages.length; i++) {
+      pages[i] = limparMarca(pages[i]);
       const letters = pages[i].replace(/[^\p{L}]/gu, "").length;
       if (letters >= 40) continue;
       opts.onPage?.(i + 1, totalPages, true);
       const png = await renderPageAsImage(pdf, i + 1, { canvasImport: () => import("@napi-rs/canvas"), scale: 2 });
       const { data } = await (await ocrWorker()).recognize(Buffer.from(png));
       if (data.text.trim().length > pages[i].trim().length) {
-        pages[i] = data.text;
+        pages[i] = limparMarca(data.text);
         ocrPages++;
       }
     }
   }
+  if (opts.ocr === false) for (let i = 0; i < pages.length; i++) pages[i] = limparMarca(pages[i]);
   return { id, bytes: buf.length, pages: totalPages, ocrPages, text: pages.join("\n\n") };
 }
 

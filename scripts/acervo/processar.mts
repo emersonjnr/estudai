@@ -15,7 +15,7 @@ import { config } from "dotenv";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { ACERVO_DIR, boardSlugOf, type AcervoItem } from "./lib.mjs";
+import { ACERVO_DIR, boardSlugOf, limparMarca, type AcervoItem } from "./lib.mjs";
 
 config({ path: ".env.local", quiet: true });
 const { runTask } = await import("../../src/ai/client");
@@ -38,7 +38,7 @@ const semNumero = (t: string) => t.replace(/^\s*\d{1,3}\s*[.)–-]\s+/, "");
 
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 const items: AcervoItem[] = JSON.parse(await readFile(join(ACERVO_DIR, "indice.json"), "utf8"));
-const textOf = (id: string) => readFile(join(ACERVO_DIR, "textos", `${id}.txt`), "utf8");
+const textOf = async (id: string) => limparMarca(await readFile(join(ACERVO_DIR, "textos", `${id}.txt`), "utf8"));
 const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase());

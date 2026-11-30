@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createServerClient } from "@supabase/ssr";
-import { createClient as createAdminClientRaw } from "@supabase/supabase-js";
+import { createClient as createAdminClientRaw, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { publicEnv, serverEnv } from "@/lib/env";
 
 /** Cliente do usuário logado: respeita RLS. Use em Server Components, Actions e Route Handlers. */
@@ -27,8 +27,10 @@ export async function createClient() {
 /** Usuário atual validado (JWT verificado) ou redireciona para /entrar. */
 export async function requireUser() {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;
+  // Falha de rede não é "deslogado": mostra erro (tente de novo) em vez de jogar a pessoa para a tela de login.
+  if (!claims?.sub && error && isAuthRetryableFetchError(error)) throw error;
   if (!claims?.sub) redirect("/entrar");
   return { supabase, userId: claims.sub, email: (claims.email as string | undefined) ?? null };
 }

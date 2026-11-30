@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
-import { ArrowRight, Lightbulb, PlayCircle } from "lucide-react";
+import { Lightbulb, PlayCircle } from "lucide-react";
 import { generatePrimer } from "./primer-actions";
-import { startBlock } from "../../questoes/actions";
+import { QuestionsButton } from "./questions-button";
 import type { Primer } from "@/lib/data/primers";
 
 /**
@@ -34,17 +33,6 @@ export function PrimerCard({
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [open, setOpen] = useState(highlight || !!initial);
-  const [noQuestions, setNoQuestions] = useState(false);
-  const [starting, startQuestions] = useTransition();
-
-  /** Abre um bloco de questões deste assunto (inéditas e revisadas). */
-  function questions() {
-    if (!topicId) return setNoQuestions(true);
-    startQuestions(async () => {
-      const r = await startBlock("assunto", topicId);
-      if (r && !r.ok) setNoQuestions(true);
-    });
-  }
   const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} concurso aula`)}`;
 
   function load() {
@@ -137,24 +125,7 @@ export function PrimerCard({
         </div>
       )}
 
-      {(primer || !canGenerate) && (
-        <button type="button" className="btn-primary self-start" onClick={questions} disabled={starting}>
-          {starting ? "Separando as questões…" : "Agora as questões (Método Reverso)"} <ArrowRight aria-hidden className="size-4" />
-        </button>
-      )}
-      {noQuestions && (
-        <div className="note-err flex flex-col gap-2 text-sm">
-          <p>Ainda não há questões revisadas deste assunto. Enquanto isso, treine com questões reais de provas anteriores ou registre a sessão.</p>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/questoes/filtrar?origem=provas" className="btn text-sm">
-              Questões de provas anteriores
-            </Link>
-            <Link href={`/?assunto=${userTopicId}#sessao`} className="btn text-sm">
-              Registrar a sessão de estudo
-            </Link>
-          </div>
-        </div>
-      )}
+      {(primer || !canGenerate) && <QuestionsButton userTopicId={userTopicId} topicId={topicId} />}
     </section>
   );
 }

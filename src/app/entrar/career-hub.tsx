@@ -12,18 +12,12 @@ export function CareerHub() {
           return (
             <li key={c.slug}>
               {available ? (
-                <a
-                  href="#entrar"
-                  className="paper-card flex h-full flex-col gap-1 ring-2 ring-[var(--ink)] transition hover:-translate-y-0.5"
-                >
+                <a href="#entrar" className="paper-card flex h-full flex-col gap-1 ring-2 ring-[var(--ink)] transition hover:-translate-y-0.5">
                   <CardBody {...c} />
                   <span className="mt-auto pt-2 text-sm font-bold text-ink">Começar →</span>
                 </a>
               ) : (
-                <div
-                  aria-disabled="true"
-                  className="paper-card flex h-full cursor-not-allowed flex-col gap-1 opacity-55 grayscale"
-                >
+                <div aria-disabled="true" className="paper-card flex h-full cursor-not-allowed flex-col gap-1 opacity-55 grayscale">
                   <CardBody {...c} />
                 </div>
               )}

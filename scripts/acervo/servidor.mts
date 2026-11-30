@@ -10,7 +10,7 @@ import { randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { ACERVO_DIR, boardSlugOf, searchText, type AcervoItem } from "./lib.mjs";
+import { ACERVO_DIR, boardSlugOf, limparMarca, searchText, type AcervoItem } from "./lib.mjs";
 
 config({ path: ".env.local", quiet: true });
 const PORT = Number(process.env.ACERVO_PORT ?? 4321);
@@ -18,7 +18,7 @@ const INDEX = join(ACERVO_DIR, "indice.json");
 let items: AcervoItem[] = JSON.parse(await readFile(INDEX, "utf8").catch(() => "[]"));
 const texts = new Map<string, string>();
 async function textOf(id: string) {
-  if (!texts.has(id)) texts.set(id, await readFile(join(ACERVO_DIR, "textos", `${id}.txt`), "utf8").catch(() => ""));
+  if (!texts.has(id)) texts.set(id, limparMarca(await readFile(join(ACERVO_DIR, "textos", `${id}.txt`), "utf8").catch(() => "")));
   return texts.get(id)!;
 }
 

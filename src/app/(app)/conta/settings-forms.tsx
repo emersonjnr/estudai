@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { changeEmailAction, saveProfileAction, signOutEverywhereAction, type SettingsResult } from "./actions";
+import { changeEmailAction, saveProfileAction, setPasswordAction, signOutEverywhereAction, type SettingsResult } from "./actions";
 
 function Note({ state }: { state: SettingsResult }) {
   if (!state) return null;
@@ -63,7 +63,7 @@ export function EmailForm({ email }: { email: string }) {
   const [state, action, pending] = useActionState<SettingsResult, FormData>(changeEmailAction, null);
   return (
     <form action={action} className="flex flex-col">
-      <Row title="E-mail atual" hint="Você entra com um código enviado para ele. Não há senha para lembrar.">
+      <Row title="E-mail atual" hint="Você entra com ele: com a sua senha ou com um código enviado para ele.">
         <p className="rounded-xl bg-soft px-4 py-2 break-all">{email}</p>
       </Row>
       <Row title="Trocar o e-mail" hint="Mandamos um link para o endereço novo; a troca vale depois que você confirmar.">
@@ -80,6 +80,45 @@ export function EmailForm({ email }: { email: string }) {
       <div className="flex flex-col gap-2 pt-4">
         <button className="btn self-start" disabled={pending}>
           {pending ? "Enviando…" : "Pedir a troca de e-mail"}
+        </button>
+        <Note state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function PasswordForm({ email }: { email: string }) {
+  const [state, action, pending] = useActionState<SettingsResult, FormData>(setPasswordAction, null);
+  return (
+    <form action={action} className="flex flex-col">
+      {/* E-mail escondido: ajuda o navegador a salvar a senha junto com o login certo. */}
+      <input type="email" name="username" autoComplete="username" value={email} readOnly hidden />
+      <Row title="Senha" hint="Crie uma senha para entrar sem esperar o código no e-mail. O código continua valendo se esquecer.">
+        <input
+          name="password"
+          type="password"
+          required
+          minLength={8}
+          maxLength={72}
+          autoComplete="new-password"
+          className="field w-full py-2 text-base"
+          placeholder="Nova senha (8+ letras e números)"
+        />
+      </Row>
+      <Row title="Repita a senha">
+        <input
+          name="confirm"
+          type="password"
+          required
+          minLength={8}
+          maxLength={72}
+          autoComplete="new-password"
+          className="field w-full py-2 text-base"
+        />
+      </Row>
+      <div className="flex flex-col gap-2 pt-4">
+        <button className="btn self-start" disabled={pending}>
+          {pending ? "Salvando…" : "Salvar senha"}
         </button>
         <Note state={state} />
       </div>

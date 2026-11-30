@@ -94,7 +94,35 @@ export async function changeEmailAction(_prev: SettingsResult, form: FormData): 
     log.warn("account.email_change_failed", { user: userId, code: error.code });
     return { ok: false, message: "Não consegui pedir a troca agora. Tente de novo em alguns minutos." };
   }
-  return { ok: true, message: "Mandamos um link de confirmação para o e-mail novo (e, por segurança, pode chegar outro no atual). A troca só vale depois de confirmar." };
+  return {
+    ok: true,
+    message:
+      "Mandamos um link de confirmação para o e-mail novo (e, por segurança, pode chegar outro no atual). A troca só vale depois de confirmar.",
+  };
+}
+
+/** Criar ou trocar a senha (para entrar com e-mail e senha, sem esperar o código). */
+export async function setPasswordAction(_prev: SettingsResult, form: FormData): Promise<SettingsResult> {
+  const password = String(form.get("password") ?? "");
+  const confirm = String(form.get("confirm") ?? "");
+  if (password.length < 8 || password.length > 72) return { ok: false, message: "A senha precisa ter de 8 a 72 caracteres." };
+  if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return { ok: false, message: "Use letras e números na senha." };
+  if (password !== confirm) return { ok: false, message: "As duas senhas não são iguais." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    log.warn("account.password_failed", { user: userId, code: error.code });
+    return {
+      ok: false,
+      message:
+        error.code === "weak_password"
+          ? "Senha fraca: use uma mais longa, misturando letras e números."
+          : error.code === "same_password"
+            ? "Essa já é a sua senha."
+            : "Não consegui salvar a senha agora. Tente de novo.",
+    };
+  }
+  return { ok: true, message: "Senha salva! Da próxima vez, entre com e-mail e senha (o navegador pode guardar para você)." };
 }
 
 /** Sair de todos os aparelhos (encerra todas as sessões). */

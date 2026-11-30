@@ -17,8 +17,8 @@ export default function EntrarPage() {
         <h1 className="font-hand text-5xl text-ink">Caderno de Estudos ✏️</h1>
         <p className="text-xl font-semibold">O seu hub de estudos para concursos públicos.</p>
         <p className="text-lg">
-          Você escolhe a carreira e o concurso. A gente monta o edital, o plano até a prova e o treino do dia no estilo da
-          banca, e mostra a sua evolução.
+          Você escolhe a carreira e o concurso. A gente monta o edital, o plano até a prova e o treino do dia no estilo da banca, e mostra a sua
+          evolução.
         </p>
       </header>
 

@@ -9,6 +9,7 @@ import { NotesEditor } from "./notes-editor";
 import { CardsPanel } from "./cards-panel";
 import { NotesToCards } from "./notes-to-cards";
 import { PrimerCard } from "./primer-card";
+import { LessonCard } from "./lesson-card";
 import { getPrimerFor } from "@/lib/data/primers";
 
 export default function TopicPage({ params, searchParams }: PageProps<"/edital/[id]">) {
@@ -62,16 +63,41 @@ async function Topic({
         </p>
       </header>
 
-      {(isNew || fromJourney || primerInfo?.primer) && primerInfo && (
-        <PrimerCard
+      {/* Aula guiada pronta: ela é o passo 0. Senão, o primeiro contato + a oferta da aula completa. */}
+      {primerInfo?.lesson ? (
+        <LessonCard
           userTopicId={topic.id}
           topicId={topic.topic_id ?? null}
           title={topic.title}
-          initial={primerInfo.primer}
-          grounded={primerInfo.grounded}
-          canGenerate={!!primerInfo.topicId}
+          initial={primerInfo.lesson}
+          grounded={primerInfo.lessonGrounded}
           highlight={isNew || fromJourney}
         />
+      ) : (
+        (isNew || fromJourney || primerInfo?.primer) &&
+        primerInfo && (
+          <>
+            <PrimerCard
+              userTopicId={topic.id}
+              topicId={topic.topic_id ?? null}
+              title={topic.title}
+              initial={primerInfo.primer}
+              grounded={primerInfo.grounded}
+              canGenerate={!!primerInfo.topicId}
+              highlight={isNew || fromJourney}
+            />
+            {primerInfo.topicId && (
+              <LessonCard
+                userTopicId={topic.id}
+                topicId={topic.topic_id ?? null}
+                title={topic.title}
+                initial={null}
+                grounded={false}
+                highlight={false}
+              />
+            )}
+          </>
+        )
       )}
 
       <TopicControls topic={topic} revs={revs} />
