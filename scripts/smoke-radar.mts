@@ -1,6 +1,7 @@
 /**
  * Teste de ponta a ponta do radar (sem tocar no site real): uma fonte de TESTE com páginas falsas.
- * Aluno temporário estuda Praia Grande → aparece uma retificação nova → ele recebe 1 aviso (e só 1).
+ * Concurso de TESTE próprio (nunca um concurso real: avisaria alunos de verdade). Aluno temporário estuda esse
+ * concurso → aparece uma retificação nova → ele recebe 1 aviso (e só 1).
  * Tudo criado aqui é apagado no final.   npm run smoke:radar
  */
 import { config } from "dotenv";
@@ -43,7 +44,9 @@ const user = createClient(URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
 await user.auth.signInWithPassword({ email, password });
 
 try {
-  const { data: pg } = await admin.from("exams").select("id").eq("slug", "praia-grande-2026-003-professor-adjunto-i").single();
+  // Concurso de teste isolado (copia órgão/banca/cargo de um real só para cumprir as chaves).
+  const { data: base } = await admin.from("exams").select("organization_id, board_id, position_id").eq("slug", "praia-grande-2026-003-professor-adjunto-i").single();
+  const { data: pg } = await admin.from("exams").insert({ ...base, slug: TAG, title: `Concurso de teste ${TAG}`, published: true }).select("id").single();
   await user.rpc("create_user_exam_from_catalog", { p_exam_id: pg!.id, p_exam_date: null });
 
   const r1 = await runRadar(admin, fakeFetch, 0, TAG);
@@ -57,7 +60,7 @@ try {
   // Sai uma retificação
   docs = [...docs, `<a data-astv="2- RETIFICAÇÃO DO EDITAL" href="${BASE}/${TAG}/retificacao.pdf">x</a>`];
   const r2 = await runRadar(admin, fakeFetch, 0, TAG);
-  check("2ª rodada: documento novo vira aviso", r2.newDocuments === 1 && r2.notified >= 1, JSON.stringify(r2));
+  check("2ª rodada: documento novo vira aviso só para quem estuda o concurso", r2.newDocuments === 1 && r2.notified === 1, JSON.stringify(r2));
 
   const { data: notes } = await user.from("notifications").select("id, title, body, link").is("read_at", null);
   const mine = (notes ?? []).filter((n) => n.link?.includes(TAG));
@@ -84,10 +87,12 @@ try {
   failures++;
   console.log("✗ erro inesperado:", (e as Error).message);
 } finally {
+  await admin.from("notifications").delete().like("link", `%${TAG}%`);
   await admin.from("exam_documents").delete().like("url", `%${TAG}%`);
   await admin.from("radar_sources").delete().eq("id", src!.id);
   await admin.auth.admin.deleteUser(uid);
-  console.log("(fonte, documentos e aluno de teste apagados)");
+  await admin.from("exams").delete().eq("slug", TAG);
+  console.log("(concurso, fonte, documentos, avisos e aluno de teste apagados)");
 }
 console.log(failures ? `\n${failures} FALHA(S)` : "\nTUDO OK");
 process.exit(failures ? 1 : 0);
