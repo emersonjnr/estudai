@@ -21,7 +21,7 @@ export default function CentralPage({ searchParams }: PageProps<"/">) {
 
 async function Central({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const { exam, parts, topics, sessions, cards, profile, plan } = await getJourney();
+  const { exam, parts, topics, sessions, profile, plan, cardsToday } = await getJourney();
   const todayPlan = plan.days[0]?.activities ?? [];
 
   const today = todayISO();
@@ -29,7 +29,8 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
   const dom = topics.filter((t) => t.status === "dominado").length;
   const studying = topics.filter((t) => t.status === "estudando" || t.status === "revisar").length;
   const domPct = topics.length ? Math.round((dom / topics.length) * 100) : 0;
-  const due = cards.filter((c) => new Date(c.due).getTime() <= nowMs).length;
+  // Mesma fila da tela de Flashcards: vencidas + novas até o teto diário.
+  const due = cardsToday;
   const q = sessions.reduce((s, x) => s + x.questions_count, 0);
   const ok = sessions.reduce((s, x) => s + x.correct_count, 0);
   const st = streak(

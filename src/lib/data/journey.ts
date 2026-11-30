@@ -1,13 +1,15 @@
 import "server-only";
 import { getEdital } from "./queries";
+import { getFlashDeck } from "./flashcards";
 import { buildPlan, weekFromProfile, type PlanPart, type PlanTopic } from "@/domain/plan";
 import { todayISO } from "@/domain/study";
 import { log } from "@/lib/log";
 
 /** Tudo o que a Jornada precisa: o plano calculado agora e o histórico para os dias que já passaram. */
 export async function getJourney() {
-  const ed = await getEdital();
-  const { supabase, userId, exam, parts, topics, sessions, cards } = ed;
+  // A fila de flashcards (com teto de novos) é a mesma da tela de Flashcards.
+  const [ed, deck] = await Promise.all([getEdital(), getFlashDeck()]);
+  const { supabase, userId, exam, parts, topics, sessions } = ed;
   const [{ data: profile, error }, { data: catalog }] = await Promise.all([
     supabase.from("profiles").select("display_name, hours_per_day, study_weekdays, week_minutes").eq("user_id", userId).maybeSingle(),
     exam.exam_id ? supabase.from("exams").select("duration_minutes").eq("id", exam.exam_id).maybeSingle() : Promise.resolve({ data: null }),
@@ -19,7 +21,6 @@ export async function getJourney() {
       ? (profile!.week_minutes as number[])
       : weekFromProfile((profile?.hours_per_day as number | null) ?? null, (profile?.study_weekdays as number[] | null) ?? null);
   const today = todayISO();
-  const now = new Date().getTime();
   const planParts: PlanPart[] = parts.map((p) => ({
     id: p.id,
     name: p.name,
@@ -43,8 +44,8 @@ export async function getJourney() {
     weekMinutes: week,
     parts: planParts,
     topics: planTopics,
-    dueCards: cards.filter((c) => new Date(c.due).getTime() <= now).length,
+    dueCards: deck.queue.ids.length,
     mockMinutes: (catalog?.duration_minutes as number | null) ?? 120,
   });
-  return { ...ed, profile, week, today, plan, planParts, planTopics, sessions };
+  return { ...ed, profile, week, today, plan, planParts, planTopics, sessions, cardsToday: deck.queue.ids.length };
 }

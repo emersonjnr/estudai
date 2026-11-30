@@ -12,6 +12,7 @@
  *   recebe mais tempo (rodízio ponderado). Se o tempo não dá, fica de fora o FINAL de cada parte, nunca o básico.
  */
 import { addDays, daysBetween } from "./study";
+import { SECONDS_PER_CARD } from "./flash";
 
 export type ActivityKind = "estudo" | "revisao" | "flashcards" | "simulado";
 export type RevKey = "rev_24h" | "rev_7d" | "rev_30d";
@@ -90,7 +91,8 @@ export const DEFAULT_HORIZON = 56;
 
 export const studyMinutes = (p: PlanTopic["priority"]) => STUDY_MINUTES[p ?? "media"];
 export const weekday = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay();
-export const flashcardMinutes = (due: number) => (due > 0 ? Math.min(60, Math.max(10, Math.ceil(due * 0.5))) : 0);
+/** Mesma conta da tela de Flashcards: ~9 s por card, mínimo de 5 min. */
+export const flashcardMinutes = (due: number) => (due > 0 ? Math.max(5, Math.ceil((due * SECONDS_PER_CARD) / 60)) : 0);
 
 /** Minutos por dia da semana a partir do perfil antigo (horas por dia + dias da semana). */
 export function weekFromProfile(hoursPerDay: number | null, weekdays: number[] | null): number[] {
