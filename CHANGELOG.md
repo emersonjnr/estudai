@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-30: tela **Filtrar questões** (/questoes/filtrar; migração 0028): origem (Provas anteriores ou Inéditas do meu edital), matéria/parte, assunto, banca, ano ("de X em diante"), prova específica e situação (não resolvidas, já resolvidas, errei da última vez), com a contagem de cada opção; resolver 10/20/30 do resultado (não resolvidas primeiro) e **salvar o filtro como caderno** ("Meus cadernos", até 50). Atalho "Filtrar e cadernos" em Questões e em Provas anteriores. Lógica em `src/domain/question-filter.ts` com testes.
 - 2026-11-30: "Primeiro contato" (Método Reverso híbrido, migração 0027): em assunto ainda não estudado, a página do assunto mostra a teoria rápida (resumo, ideias principais, termos, o que as bancas cobram, exemplo e pegadinha) antes das questões, com atalho para videoaula; feita a partir do material de referência do assunto quando existe e guardada para todos os alunos. Na Jornada, "Começar" de assunto novo passa por ele ("1º contato + Método Reverso").
 - 2026-11-30: saudação pelo nome e sobrenome ("Emerson Oliveira"), nunca pelo começo do e-mail. Cadastro deixa de usar o e-mail como nome e os nomes que eram só o começo do e-mail foram limpos (migração 0026); sem nome, a Central convida "Como quer ser chamado?" e a escolha do concurso pede o nome.
 - 2026-11-30: referências de TI do BB Agente de Tecnologia (`referencias/conteudos/ti/`: banco de dados relacional e SQL:2008/PostgreSQL, NoSQL/MongoDB, Data Warehouse e Big Data, aprendizagem de máquina e PLN, Python 3.9 e bibliotecas de dados, estruturas de dados, Java SE 11/EE 8, TypeScript 4.0 e Ansible, mobile Android API 30/iOS Xcode 10/React Native 0.59) e de Probabilidade e Estatística; 16 lotes novos no mutirão do BB (51 questões previstas); importadas em Admin → Materiais como rascunho.
@@ -39,6 +40,7 @@
 - 2026-11-29: documento de arquitetura, ADRs 001–004 e levantamento das fontes de provas.
 
 ### Alterado
+- 2026-11-30: Provas anteriores contava e sorteava só as primeiras 1000 questões (o Supabase corta cada resposta em 1000 linhas); agora lê em páginas (`src/lib/data/paged.ts`). Revisão das 34 respostas da IA: 29 aprovadas, 5 rejeitadas (enunciado incompleto, lei municipal não conferível, autores não confirmados).
 - Migração 0005: permissões explícitas da API (projetos novos do Supabase não liberam tabelas criadas por SQL), corrigindo "Não consegui salvar" e catálogo vazio.
 - Link mágico usa a origem real da requisição (produção, preview ou local), não uma variável fixa.
 - CI: actions/checkout e setup-node v5 (Node 20 descontinuado no GitHub).

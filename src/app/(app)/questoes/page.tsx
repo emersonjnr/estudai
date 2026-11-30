@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Activity, CircleHelp, Star, Target } from "lucide-react";
+import { Activity, CircleHelp, Filter, Star, Target } from "lucide-react";
 import { getQuestionBank } from "@/lib/data/questions";
 import { BLOCK_SIZE } from "@/domain/question-block";
 import { PageHero } from "@/components/page-hero";
@@ -55,6 +55,9 @@ async function Questoes({ searchParams }: { searchParams: Promise<Record<string,
               <t.icon aria-hidden className="size-4" /> {t.label}
             </Link>
           ))}
+          <Link href="/questoes/filtrar?origem=ineditas" className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white">
+            <Filter aria-hidden className="size-4" /> Filtrar e cadernos
+          </Link>
         </nav>
       </PageHero>
 

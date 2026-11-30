@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
 import { AREAS, lawMayBeOutdated, type Area } from "@/domain/areas";
 import type { BlockQuestion } from "./questions";
+import { allRows } from "./paged";
 
 /**
  * Provas anteriores (questões reais). As tabelas source_* ficam fechadas para o aluno; aqui o servidor lê com a
@@ -22,16 +23,12 @@ export interface PastExam {
 export async function pastOverview() {
   const { supabase, userId } = await requireUser();
   const db = createAdminClient();
-  const [{ data: qs }, { data: exams }, { data: mine }] = await Promise.all([
-    db
-      .from("source_questions")
-      .select("id, area, source_exam_id")
-      .eq("review_status", "aprovada")
-      .eq("annulled", false)
-      .not("correct_index", "is", null)
-      .limit(20000),
-    db.from("source_exams").select("id, title, cargo, year, org_label, exam_boards(name)").eq("kind", "prova"),
-    supabase.from("source_attempts").select("source_question_id, correct").limit(20000),
+  const [qs, { data: exams }, mine] = await Promise.all([
+    approvedSourceQuestions(),
+    db.from("source_exams").select("id, title, cargo, year, org_label, exam_boards(name)").eq("kind", "prova").limit(1000),
+    allRows<{ source_question_id: string; correct: boolean }>((a, b) =>
+      supabase.from("source_attempts").select("source_question_id, correct").order("answered_at").range(a, b),
+    ),
   ]);
   const byArea = new Map<Area, number>();
   const byExam = new Map<string, number>();
@@ -59,22 +56,31 @@ export async function pastOverview() {
     exams: list,
     totals: { answered: answered.length, correct: answered.filter((a) => a.correct).length },
     seen: new Set(answered.map((a) => a.source_question_id as string)),
+    /** Última resposta do aluno em cada questão (true = acertou). */
+    last: new Map(answered.map((a) => [a.source_question_id, a.correct])),
+    questions: qs,
   };
+}
+
+/** Questões de provas anteriores prontas para o aluno (aprovadas, não anuladas, com resposta). Sem gabarito. */
+export async function approvedSourceQuestions() {
+  const db = createAdminClient();
+  return allRows<{ id: string; area: string | null; source_exam_id: string }>((a, b) =>
+    db
+      .from("source_questions")
+      .select("id, area, source_exam_id")
+      .eq("review_status", "aprovada")
+      .eq("annulled", false)
+      .not("correct_index", "is", null)
+      .order("id")
+      .range(a, b),
+  );
 }
 
 /** Sorteia até `n` questões aprovadas da área, preferindo as que o aluno ainda não fez. */
 export async function pickAreaBlock(area: Area, n = 10): Promise<string[]> {
   const { seen } = await pastOverview();
-  const db = createAdminClient();
-  const { data } = await db
-    .from("source_questions")
-    .select("id")
-    .eq("area", area)
-    .eq("review_status", "aprovada")
-    .eq("annulled", false)
-    .not("correct_index", "is", null)
-    .limit(5000);
-  const ids = (data ?? []).map((q) => q.id as string);
+  const ids = (await approvedSourceQuestions()).filter((q) => q.area === area).map((q) => q.id);
   const fresh = ids.filter((id) => !seen.has(id));
   const pool = fresh.length >= n ? fresh : ids;
   for (let i = pool.length - 1; i > 0; i--) {
