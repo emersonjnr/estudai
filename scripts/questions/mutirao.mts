@@ -16,6 +16,9 @@ import type { Estilo } from "../../src/ai/prompts/gerar-questoes";
 config({ path: ".env.local" });
 const args = process.argv.slice(2);
 const so = args.includes("--so") ? args[args.indexOf("--so") + 1] : null;
+// --rodada N: gira a lista de estilos de cada lote (varia as questões entre rodadas).
+const rodada = args.includes("--rodada") ? Number(args[args.indexOf("--rodada") + 1]) : 0;
+const girar = <T,>(xs: T[], n: number) => xs.map((_, i) => xs[(i + n) % xs.length]);
 const PAUSA_MS = Number(process.env.MUTIRAO_PAUSA_MS ?? 15000);
 
 const plano = JSON.parse(await readFile("referencias/mutirao.json", "utf8")) as {
@@ -30,7 +33,7 @@ for (const [i, lote] of lotes.entries()) {
   const nome = lote.ref.split("/").pop();
   try {
     const reference = await readFile(lote.ref, "utf8");
-    const r = await generateAndStore(db, { boardSlug: plano.banca, topicSlug: lote.topico, reference, styles: lote.estilos });
+    const r = await generateAndStore(db, { boardSlug: plano.banca, topicSlug: lote.topico, reference, styles: girar(lote.estilos, rodada) });
     total.saved += r.saved;
     total.rejected += r.rejected;
     total.duplicates += r.duplicates;

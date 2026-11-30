@@ -57,7 +57,7 @@ async function Inicio() {
   return (
     <>
       <header>
-        <h1 className="font-hand text-4xl text-ink">Oi, {profile?.display_name ?? "professora"}! 👋</h1>
+        <h1 className="font-hand text-4xl text-ink">Oi{profile?.display_name ? `, ${profile.display_name}` : ""}! 👋</h1>
         <p className="text-muted">
           {date}. {profile?.hours_per_day ? `Seu plano: ${String(profile.hours_per_day).replace(".", ",")}h por dia.` : ""}
         </p>

@@ -76,6 +76,12 @@ async function run(a: { id: string; client: SupabaseClient }, b: { id: string; c
   const manual = await db.rpc("create_manual_user_exam", { p_title: "Edital manual do teste", p_exam_date: null });
   check("onboarding: edital manual", !manual.error, manual.error?.message);
 
+  // Carreira Bancários (BB): visível ao aluno e a prova soma 100 pontos (edital 2022)
+  const bb = await db.from("exams").select("id, exam_parts(questions_count, weight), positions!inner(careers!inner(slug))").eq("slug", "bb-2022-escriturario-agente-comercial").maybeSingle();
+  const pontos = ((bb.data?.exam_parts ?? []) as { questions_count: number; weight: number }[]).reduce((t, p) => t + p.questions_count * Number(p.weight), 0);
+  const questoes = ((bb.data?.exam_parts ?? []) as { questions_count: number }[]).reduce((t, p) => t + p.questions_count, 0);
+  check("BB visível para o aluno, 70 questões e 100 pontos", !!bb.data && questoes === 70 && pontos === 100, `${questoes} questões, ${pontos} pontos`);
+
   // Vários concursos
   const activeCount = async () => (await db.from("user_exams").select("id", { count: "exact", head: true }).eq("active", true)).count;
   check("substituir: só 1 concurso na lista", (await activeCount()) === 1);

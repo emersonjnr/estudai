@@ -27,9 +27,9 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
     supabase
       .from("exams")
       .select(
-        "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name, slug), organizations(city), positions!inner(name, careers!inner(slug))",
+        "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name, slug), organizations(city), positions!inner(name, careers!inner(slug, active))",
       )
-      .eq("positions.careers.slug", "educacao")
+      .eq("positions.careers.active", true)
       .neq("situation", "cancelado"),
     getAccess(supabase, userId),
     supabase.from("user_exams").select("id").eq("active", true),
@@ -59,6 +59,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
               : ("nenhuma" as const),
         note: (e.note as string | null) ?? null,
         board: board && board.slug !== "a-definir" ? board.name : null,
+        career: (e.positions as unknown as { careers: { slug: string } }).careers.slug,
       };
     })
     .sort((a, b) => (a.examDate ?? "9999").localeCompare(b.examDate ?? "9999"));
