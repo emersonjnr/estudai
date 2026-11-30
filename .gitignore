@@ -50,3 +50,7 @@ supabase/.branches/
 # relatórios de avaliação de IA (podem conter texto de provas de terceiros)
 .evals/
 logs/
+
+# Acervo local de PDFs (índice e textos; fica só no PC do dono)
+acervo-local/
+*.traineddata

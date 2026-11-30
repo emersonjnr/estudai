@@ -60,7 +60,11 @@ export async function readMaterial(path: string, fileName: string): Promise<R<{ 
   try {
     const text = await textOf(db, path);
     if (text.replace(/\s/g, "").length < 50)
-      return { ok: false, message: "Não achei texto no arquivo (pode ser PDF escaneado). Cole o texto abaixo." };
+      return {
+        ok: false,
+        message:
+          "Não achei texto no arquivo (PDF escaneado). Cole o texto abaixo, ou leia com OCR no acervo local do seu PC (npm run acervo:indexar).",
+      };
     return { ok: true, s: await suggest(db, text, fileName) };
   } catch (e) {
     log.warn("material.read_failed", { user: userId }, e);

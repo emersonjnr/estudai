@@ -31,7 +31,17 @@ export async function createUploadSlot(db: SupabaseClient, boardSlug: string, ye
   return { path, token: data.token };
 }
 
-export async function registerUpload(db: SupabaseClient, userId: string, path: string, meta: UploadMeta) {
+/**
+ * `textOverride`: texto já extraído fora daqui (ex.: OCR do acervo local para PDF escaneado).
+ * `sourceUrl`: de onde veio o arquivo (padrão: upload do admin).
+ */
+export async function registerUpload(
+  db: SupabaseClient,
+  userId: string,
+  path: string,
+  meta: UploadMeta,
+  opts: { textOverride?: string; sourceUrl?: string } = {},
+) {
   const file = await db.storage.from("corpus").download(path);
   if (file.error) throw new Error("O arquivo não chegou ao armazenamento. Envie de novo.");
   const buf = new Uint8Array(await file.data.arrayBuffer());
@@ -49,7 +59,7 @@ export async function registerUpload(db: SupabaseClient, userId: string, path: s
   // Texto sem IA.
   const pdf = await getDocumentProxy(buf);
   const { totalPages, text } = await extractText(pdf, { mergePages: true });
-  const plain = String(text);
+  const plain = opts.textOverride && opts.textOverride.trim().length > String(text).trim().length ? opts.textOverride : String(text);
   const scanned = looksScanned(plain, totalPages);
   const chunks = meta.kind === "prova" && !scanned ? chunkExamText(plain) : [];
   const textPath = path.replace(/\.pdf$/, ".txt");
@@ -64,7 +74,7 @@ export async function registerUpload(db: SupabaseClient, userId: string, path: s
       year: meta.year,
       title: meta.title,
       kind: meta.kind,
-      source_url: "upload do admin",
+      source_url: opts.sourceUrl ?? "upload do admin",
       storage_path: path,
       text_path: textPath,
       text_chars: plain.length,
@@ -83,9 +93,14 @@ export async function registerUpload(db: SupabaseClient, userId: string, path: s
 
 /** Organiza o próximo pedaço da prova. Devolve o progresso. Chamar de novo até done=true. */
 export async function processNextChunk(db: SupabaseClient, sourceExamId: string) {
-  const { data: ex } = await db.from("source_exams").select("id, text_path, chunks_total, chunks_done, extraction_status").eq("id", sourceExamId).single();
+  const { data: ex } = await db
+    .from("source_exams")
+    .select("id, text_path, chunks_total, chunks_done, extraction_status")
+    .eq("id", sourceExamId)
+    .single();
   if (!ex) throw new Error("Prova não encontrada.");
-  if (ex.extraction_status !== "pendente" || ex.chunks_done >= ex.chunks_total) return { done: true, saved: 0, chunksDone: ex.chunks_done, chunksTotal: ex.chunks_total };
+  if (ex.extraction_status !== "pendente" || ex.chunks_done >= ex.chunks_total)
+    return { done: true, saved: 0, chunksDone: ex.chunks_done, chunksTotal: ex.chunks_total };
 
   const txt = await db.storage.from("corpus").download(ex.text_path);
   if (txt.error) throw new Error("Texto da prova não encontrado.");
@@ -93,7 +108,13 @@ export async function processNextChunk(db: SupabaseClient, sourceExamId: string)
   const chunk = chunks[ex.chunks_done];
   let saved = 0;
   if (chunk) {
-    const r = await runTask({ task: "estruturar_prova_texto", promptVersion: estruturar.VERSION, system: estruturar.system, input: estruturar.buildInput(chunk), schema: estruturar.schema });
+    const r = await runTask({
+      task: "estruturar_prova_texto",
+      promptVersion: estruturar.VERSION,
+      system: estruturar.system,
+      input: estruturar.buildInput(chunk),
+      schema: estruturar.schema,
+    });
     const rows = r.data.questoes
       .filter((q) => q.enunciado.trim() && q.alternativas.length >= 2)
       .map((q) => ({
@@ -113,7 +134,10 @@ export async function processNextChunk(db: SupabaseClient, sourceExamId: string)
   }
   const chunksDone = ex.chunks_done + 1;
   const done = chunksDone >= ex.chunks_total;
-  await db.from("source_exams").update({ chunks_done: chunksDone, extraction_status: done ? "extraida" : "pendente" }).eq("id", ex.id);
+  await db
+    .from("source_exams")
+    .update({ chunks_done: chunksDone, extraction_status: done ? "extraida" : "pendente" })
+    .eq("id", ex.id);
   return { done, saved, chunksDone, chunksTotal: ex.chunks_total };
 }
 
@@ -133,7 +157,13 @@ export async function prepareExisting(db: SupabaseClient, sourceExamId: string) 
   await db.storage.from("corpus").upload(textPath, new Blob([plain], { type: "text/plain;charset=utf-8" }), { upsert: true });
   await db
     .from("source_exams")
-    .update({ text_path: textPath, text_chars: plain.length, chunks_total: chunks.length, chunks_done: 0, extraction_status: scanned ? "escaneado" : "pendente" })
+    .update({
+      text_path: textPath,
+      text_chars: plain.length,
+      chunks_total: chunks.length,
+      chunks_done: 0,
+      extraction_status: scanned ? "escaneado" : "pendente",
+    })
     .eq("id", ex.id);
   return { skipped: false, pages: totalPages, chars: plain.length, chunks: chunks.length, scanned };
 }

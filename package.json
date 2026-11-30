@@ -24,7 +24,9 @@
     "smoke:radar": "tsx scripts/smoke-radar.mts",
     "questions:mutirao": "tsx scripts/questions/mutirao.mts",
     "corpus:organize": "tsx scripts/corpus/extract-text.mts",
-    "corpus:prepare": "tsx scripts/corpus/prepare-existing.mts"
+    "corpus:prepare": "tsx scripts/corpus/prepare-existing.mts",
+    "acervo:indexar": "tsx scripts/acervo/indexar.mts",
+    "acervo": "tsx scripts/acervo/servidor.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",
@@ -43,6 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
@@ -53,6 +56,7 @@
     "eslint-config-next": "16.4.6",
     "supabase": "^3.4.0",
     "tailwindcss": "4.3.3",
+    "tesseract.js": "^7.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
