@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getEdital, getTrainingCards, type CardFilter } from "@/lib/data/queries";
 import { Trainer } from "./trainer";
+import { Layers } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export default function TreinarPage({ searchParams }: PageProps<"/treinar">) {
   return (
@@ -36,7 +38,11 @@ async function Treinar({ searchParams }: { searchParams: Promise<Record<string, 
       explanation: c.explanation,
       topic: c.user_topics.title,
     }));
-    return <Trainer cards={queue} />;
+    return (
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+        <Trainer cards={queue} />
+      </div>
+    );
   }
 
   const { parts, topics, cards } = await getEdital();
@@ -46,17 +52,26 @@ async function Treinar({ searchParams }: { searchParams: Promise<Record<string, 
 
   return (
     <>
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Treinar</h1>
-        <p className="text-muted">Revisão espaçada: o que você erra volta logo; o que acerta, volta mais tarde.</p>
-      </header>
+      <PageHero
+        overlap
+        eyebrow="Flashcards · repetição espaçada"
+        icon={Layers}
+        title={
+          <>
+            {due} {due === 1 ? "card" : "cards"} <span className="text-[var(--marker)]">para hoje</span>
+          </>
+        }
+        subtitle="O que você erra volta logo; o que acerta, volta mais tarde."
+      />
 
-      <Link href="/treinar?escopo=hoje" className="paper-card flex items-center justify-between ring-2 ring-[var(--ink)]">
+      <Link href="/treinar?escopo=hoje" className="paper-card flex items-center justify-between">
         <span>
           <b className="text-xl">Cards de hoje</b>
-          <span className="block text-sm text-muted">{due ? "Bora manter a memória fresquinha!" : "Nada para hoje. 🎉 Pode treinar todos se quiser."}</span>
+          <span className="block text-sm text-muted">
+            {due ? "Bora manter a memória fresquinha!" : "Nada para hoje. 🎉 Pode treinar todos se quiser."}
+          </span>
         </span>
-        <span className="font-hand text-5xl text-ink">{due}</span>
+        <span className="btn-primary">Revisar agora ({due})</span>
       </Link>
 
       <div className="grid gap-3">

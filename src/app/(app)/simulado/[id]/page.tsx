@@ -7,9 +7,11 @@ import { MockRunner } from "./mock-runner";
 
 export default function MockPage({ params }: PageProps<"/simulado/[id]">) {
   return (
-    <Suspense fallback={<p className="text-muted">Abrindo o simulado…</p>}>
-      <Mock params={params} />
-    </Suspense>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+      <Suspense fallback={<p className="text-muted">Abrindo o simulado…</p>}>
+        <Mock params={params} />
+      </Suspense>
+    </div>
   );
 }
 
@@ -29,7 +31,13 @@ async function Mock({ params }: { params: Promise<{ id: string }> }) {
       <MockRunner
         mockId={mock.id}
         endsAt={endsAt}
-        items={items.map((i) => ({ position: i.position, part: i.part, stem: i.stem, options: i.options, chosen: i.chosen }))}
+        items={items.map((i) => ({
+          position: i.position,
+          part: i.part,
+          stem: i.stem,
+          options: i.options,
+          chosen: i.chosen,
+        }))}
       />
     );
   }
@@ -71,8 +79,7 @@ async function Mock({ params }: { params: Promise<{ id: string }> }) {
           )}
           {mock.shortfall > 0 && (
             <p className="text-xs text-muted">
-              Este simulado teve {items.length} questões ({mock.shortfall} a menos que a prova real), porque o banco revisado ainda está
-              crescendo.
+              Este simulado teve {items.length} questões ({mock.shortfall} a menos que a prova real), porque o banco revisado ainda está crescendo.
             </p>
           )}
           <div className="flex flex-col gap-2 text-left">
@@ -99,7 +106,10 @@ async function Mock({ params }: { params: Promise<{ id: string }> }) {
           <ul className="list-inside list-disc">
             {weak.map(([t, n]) => (
               <li key={t}>
-                {t} <span className="text-muted">({n} erro{n > 1 ? "s" : ""})</span>
+                {t}{" "}
+                <span className="text-muted">
+                  ({n} erro{n > 1 ? "s" : ""})
+                </span>
               </li>
             ))}
           </ul>

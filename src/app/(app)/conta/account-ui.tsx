@@ -27,7 +27,7 @@ export function DeleteAccountForm() {
         <input name="confirm" className="field" autoComplete="off" required />
       </label>
       <div className="flex gap-2">
-        <button className="btn-primary flex-1 bg-[var(--bad)]" disabled={pending}>
+        <button className="btn-primary flex-1 bg-[var(--bad)] text-white" disabled={pending}>
           {pending ? "Excluindo…" : "Excluir minha conta para sempre"}
         </button>
         <button type="button" className="btn" onClick={() => setOpen(false)}>

@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/supabase/server";
 import { getAccess } from "@/lib/data/access";
 import { maxActiveExams } from "@/domain/exam-tabs";
 import { ExamRowActions } from "./exam-row-actions";
+import { Trophy } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Meus concursos" };
 
@@ -31,14 +33,16 @@ async function Concursos() {
 
   return (
     <>
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Meus concursos</h1>
-        <p className="text-muted">
-          {max > 1
+      <PageHero
+        eyebrow="Concursos"
+        icon={Trophy}
+        title="Meus concursos"
+        subtitle={
+          max > 1
             ? `Seu plano permite estudar até ${max} concursos ao mesmo tempo (${active.length} em uso).`
-            : "Seu plano permite estudar 1 concurso por vez. Com o IA+ você estuda até 3 ao mesmo tempo."}
-        </p>
-      </header>
+            : "Seu plano permite estudar 1 concurso por vez. Com o IA+ você estuda até 3 ao mesmo tempo."
+        }
+      />
 
       <section className="flex flex-col gap-2" aria-label="Estudando">
         {active.map((e) => (

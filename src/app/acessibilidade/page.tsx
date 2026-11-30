@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Acessibilidade" };
 /** Pública: dá para ajustar antes mesmo de entrar. O tempo adicional do simulado só aparece para quem está logado. */
 export default function AcessibilidadePage() {
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 p-5">
+    <main id="conteudo" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 p-3 sm:p-5">
       <header>
         <Link href="/" className="font-semibold text-ink underline">
           ← Voltar

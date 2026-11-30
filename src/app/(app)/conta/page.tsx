@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { requireUser } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/admin";
 import { DeleteAccountForm, SignOutButton } from "./account-ui";
+import { Settings } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Minha conta" };
 
@@ -19,7 +21,7 @@ async function Conta() {
   const { email } = await requireUser();
   return (
     <>
-      <h1 className="font-hand text-4xl text-ink">Minha conta</h1>
+      <PageHero eyebrow="Conta" icon={Settings} title="Minha conta" subtitle="Seu acesso, seus dados e preferências." />
       <section className="paper-card flex flex-col gap-3">
         <p>
           Você entrou como <b>{email ?? "—"}</b>.
@@ -54,8 +56,8 @@ async function Conta() {
       <section className="paper-card flex flex-col gap-2 border-2 border-[var(--bad)]">
         <h2 className="text-lg font-bold text-bad">Excluir conta</h2>
         <p className="text-sm">
-          Apaga para sempre seu edital, caderno, cards, sessões, simulados e avisos. Se você tem assinatura, ela é cancelada antes.
-          Isso não tem volta: baixe seus dados antes, se quiser guardar.
+          Apaga para sempre seu edital, caderno, cards, sessões, simulados e avisos. Se você tem assinatura, ela é cancelada antes. Isso não tem
+          volta: baixe seus dados antes, se quiser guardar.
         </p>
         <DeleteAccountForm />
       </section>

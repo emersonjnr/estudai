@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { A11Y_KEY, DEFAULT_PREFS, parsePrefs, prefsToAttrs, type A11yPrefs, type FontSize } from "@/lib/a11y";
+import { A11Y_KEY, DEFAULT_PREFS, parsePrefs, prefsToAttrs, type A11yPrefs, type FontSize, type Theme } from "@/lib/a11y";
+
+const THEMES: [Theme, string][] = [
+  ["sistema", "Automático"],
+  ["claro", "Claro"],
+  ["escuro", "Escuro"],
+];
 import { SpeakButton } from "@/components/speak-button";
 
 function apply(p: A11yPrefs) {
@@ -39,7 +45,7 @@ export function A11yPanel() {
   ];
 
   const toggles: [keyof A11yPrefs, string, string][] = [
-    ["contraste", "Alto contraste", "Cores mais fortes, sem pauta de caderno no fundo."],
+    ["contraste", "Alto contraste", "Cores mais fortes e bordas marcadas."],
     ["leituraFacil", "Leitura mais fácil", "Letra feita para baixa visão e dislexia, com mais espaço entre letras e linhas."],
     ["menosMovimento", "Menos movimento", "Tira animações e transições."],
   ];
@@ -59,6 +65,24 @@ export function A11yPanel() {
               onClick={() => update({ fonte: v })}
               className={`rounded-xl border-2 py-3 font-bold ${p.fonte === v ? "border-[var(--ink)] text-ink" : "border-[var(--rule)]"}`}
               style={{ fontSize: `${1 + i * 0.35}rem` }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="text-lg font-bold">Tema</legend>
+        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Tema">
+          {THEMES.map(([v, label]) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={p.tema === v}
+              onClick={() => update({ tema: v })}
+              className={`rounded-xl border-2 py-3 font-bold ${p.tema === v ? "border-[var(--ink)] text-ink" : "border-[var(--rule)]"}`}
             >
               {label}
             </button>

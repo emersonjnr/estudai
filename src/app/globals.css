@@ -1,52 +1,92 @@
 @import "tailwindcss";
 
-/* Visual "caderno de professora": papel pautado, caneta azul, marca-texto amarelo */
+/* Visual "painel": cabeçalho azul-marinho, cartões brancos, ação principal em amarelo marca-texto.
+   Tema: segue o sistema; data-tema="claro|escuro" no <html> força um dos dois (botão no menu). */
 :root {
-  --paper: #fbf8f0;
+  --paper: #f1f4f9;
   --card: #ffffff;
-  --rule: #dfe6f3;
-  --margin: #f2b8b8;
-  --text: #22252e;
-  --muted: #5d6273;
+  --soft: #eef2f7;
+  --rule: #e1e7ef;
+  --margin: #e1e7ef;
+  --text: #0f1b2a;
+  --muted: #566274;
   --ink: #1f4fd1;
-  --marker: #ffe36b;
-  --good: #1f8a5b;
-  --bad: #c0392b;
+  --marker: #f4c430;
+  --good: #11825c;
+  --bad: #c62828;
+  --hero: #0b1626;
+  --hero-2: #14305a;
+  --hero-text: #f4f7fb;
+  --hero-muted: #a9b8cc;
+  --btn-dark: #0b1626;
+  --shadow: 0 1px 2px rgb(15 27 42 / 0.05), 0 8px 24px rgb(15 27 42 / 0.06);
 }
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1b1d24;
-    --card: #242732;
-    --rule: #2f3442;
-    --margin: #5a3a3a;
-    --text: #eceef4;
-    --muted: #a6abbb;
-    --ink: #8fb0ff;
-    --marker: #b59b20;
-    --good: #4cc38a;
-    --bad: #ff7b6b;
+  :root:not([data-tema="claro"]) {
+    --paper: #0a111d;
+    --card: #111b2b;
+    --soft: #172437;
+    --rule: #22324a;
+    --margin: #22324a;
+    --text: #e8edf5;
+    --muted: #9aa7ba;
+    --ink: #86a9ff;
+    --marker: #e7b934;
+    --good: #3fc28a;
+    --bad: #ff7a6e;
+    --hero: #060c16;
+    --hero-2: #10284b;
+    --btn-dark: #263a5c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
   }
+}
+:root[data-tema="escuro"] {
+  --paper: #0a111d;
+  --card: #111b2b;
+  --soft: #172437;
+  --rule: #22324a;
+  --margin: #22324a;
+  --text: #e8edf5;
+  --muted: #9aa7ba;
+  --ink: #86a9ff;
+  --marker: #e7b934;
+  --good: #3fc28a;
+  --bad: #ff7a6e;
+  --hero: #060c16;
+  --hero-2: #10284b;
+  --btn-dark: #263a5c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-card: var(--card);
+  --color-soft: var(--soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-marker: var(--marker);
   --color-good: var(--good);
   --color-bad: var(--bad);
-  --font-sans: var(--font-nunito), system-ui, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --color-hero: var(--hero);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-hand: var(--font-jakarta), system-ui, sans-serif;
 }
 
 body {
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
+}
+/* Títulos: antes eram manuscritos; agora negrito compacto. */
+.font-hand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 :focus-visible {
@@ -63,23 +103,31 @@ body {
 
 @layer components {
   .paper-card {
-    @apply rounded-2xl p-5 shadow-sm;
+    @apply rounded-2xl p-5;
     background: var(--card);
-    border-left: 4px solid var(--margin);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
   }
   .field {
-    @apply rounded-xl border-2 px-4 py-3 text-lg;
+    @apply rounded-xl border px-4 py-3 text-lg;
     border-color: var(--rule);
     background: var(--card);
   }
+  /* Ação principal: amarelo com texto escuro (contraste AA nos dois temas). */
   .btn-primary {
-    @apply rounded-xl px-5 py-3 text-lg font-bold text-white disabled:opacity-60;
-    background: var(--ink);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-lg font-bold disabled:opacity-60;
+    background: var(--marker);
+    color: #14110a;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white disabled:opacity-60;
+    background: var(--btn-dark);
   }
   .btn {
-    @apply rounded-xl border-2 px-4 py-2 font-semibold;
-    border-color: var(--ink);
-    color: var(--ink);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2 font-semibold;
+    border-color: var(--rule);
+    background: var(--soft);
+    color: var(--text);
   }
   .note-ok {
     @apply rounded-xl p-3 font-semibold;
@@ -92,17 +140,104 @@ body {
   .highlight {
     background: linear-gradient(transparent 55%, var(--marker) 55%);
   }
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.14em] uppercase;
+  }
+  /* Faixa escura do topo da página; o bloco seguinte sobe um pouco por cima dela. */
+  .hero {
+    @apply relative overflow-hidden rounded-3xl px-5 pt-6 pb-7 sm:px-8 sm:pt-8;
+    background: radial-gradient(120% 140% at 85% 0%, var(--hero-2) 0%, var(--hero) 60%);
+    color: var(--hero-text);
+  }
+  .hero-overlap {
+    padding-bottom: 5.5rem;
+  }
+  .hero-overlap + * {
+    margin-top: -4.5rem;
+    position: relative;
+  }
+  .hero-muted {
+    color: var(--hero-muted);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+}
+
+/* Cartão escolhível (carreira, concurso): círculo de check + texto */
+.pick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  text-align: left;
+  border-radius: 1rem;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.pick-card:hover {
+  border-color: color-mix(in srgb, var(--ink) 45%, var(--rule));
+}
+.pick-card[aria-checked="true"] {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--ink),
+    var(--shadow);
+}
+
+/* Menu lateral */
+.sidebar {
+  background: linear-gradient(180deg, var(--hero-2) -40%, var(--hero) 45%);
+  color: var(--hero-text);
+  box-shadow: 0 10px 30px rgb(6 12 22 / 0.25);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: inherit;
+  text-align: left;
+}
+.nav-link:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.nav-link[aria-current="page"] {
+  background: rgb(255 255 255 / 0.08);
+  border-color: color-mix(in srgb, var(--marker) 55%, transparent);
+  box-shadow: inset 3px 0 0 var(--marker);
 }
 
 /* Cores das partes do edital (borda do cartão e barra de progresso) */
-.part-blue { --part: #3b6fe0; }
-.part-purple { --part: #8a5cd6; }
-.part-green { --part: #2f9e6a; }
-.part-orange { --part: #e0803b; }
-.part-teal { --part: #1f9aa8; }
-.part-pink { --part: #d65c9a; }
-.paper-card[class*="part-"] { border-left-color: var(--part); }
-.part-bar { background: var(--part, var(--good)); }
+.part-blue {
+  --part: #3b6fe0;
+}
+.part-purple {
+  --part: #8a5cd6;
+}
+.part-green {
+  --part: #2f9e6a;
+}
+.part-orange {
+  --part: #e0803b;
+}
+.part-teal {
+  --part: #1f9aa8;
+}
+.part-pink {
+  --part: #d65c9a;
+}
+.paper-card[class*="part-"] {
+  border-left: 4px solid var(--part);
+}
+.part-bar {
+  background: var(--part, var(--good));
+}
 
 /* Caderno: pauta e formatação do editor */
 .notebook {
@@ -110,47 +245,111 @@ body {
   background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px);
   line-height: 28px;
 }
-.notebook ul { list-style: disc; padding-left: 1.4rem; }
-.notebook ol { list-style: decimal; padding-left: 1.4rem; }
-.notebook mark, .notebook span[style*="background"] { background: var(--marker); color: #111; }
+.notebook ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.notebook ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.notebook mark,
+.notebook span[style*="background"] {
+  background: var(--marker);
+  color: #111;
+}
 
 /* ===================== Acessibilidade ===================== */
 /* Pular para o conteúdo: aparece só no foco do teclado/leitor de tela */
 .skip-link {
-  position: absolute; left: 0.5rem; top: -4rem; z-index: 50;
-  background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: 0.75rem; font-weight: 700;
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
 }
-.skip-link:focus { top: 0.5rem; }
+.skip-link:focus {
+  top: 0.5rem;
+}
 
 /* Tamanho da letra: tudo é em rem, então escala junto */
-html[data-fonte="grande"] { font-size: 118.75%; }
-html[data-fonte="maior"] { font-size: 137.5%; }
+html[data-fonte="grande"] {
+  font-size: 118.75%;
+}
+html[data-fonte="maior"] {
+  font-size: 137.5%;
+}
 
 /* Alto contraste (claro e escuro) */
 html[data-contraste="alto"] {
-  --paper: #ffffff; --card: #ffffff; --rule: #000000; --margin: #000000;
-  --text: #000000; --muted: #1a1a1a; --ink: #0033cc; --marker: #ffe600; --good: #006b2e; --bad: #b00000;
+  --soft: #ffffff;
+  --btn-dark: #000000;
+  --hero: #000000;
+  --hero-2: #000000;
+  --hero-muted: #ffffff;
+  --shadow: none;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --rule: #000000;
+  --margin: #000000;
+  --text: #000000;
+  --muted: #1a1a1a;
+  --ink: #0033cc;
+  --marker: #ffe600;
+  --good: #006b2e;
+  --bad: #b00000;
 }
 @media (prefers-color-scheme: dark) {
   html[data-contraste="alto"] {
-    --paper: #000000; --card: #000000; --rule: #ffffff; --margin: #ffffff;
-    --text: #ffffff; --muted: #f0f0f0; --ink: #9cc2ff; --marker: #ffe600; --good: #5dff9b; --bad: #ff8a8a;
+    --paper: #000000;
+    --card: #000000;
+    --rule: #ffffff;
+    --margin: #ffffff;
+    --text: #ffffff;
+    --muted: #f0f0f0;
+    --ink: #9cc2ff;
+    --marker: #ffe600;
+    --good: #5dff9b;
+    --bad: #ff8a8a;
   }
 }
-html[data-contraste="alto"] body { background-image: none; }
-html[data-contraste="alto"] .paper-card, html[data-contraste="alto"] .field, html[data-contraste="alto"] .btn { border: 2px solid var(--rule); }
-html[data-contraste="alto"] .opacity-50, html[data-contraste="alto"] .opacity-55, html[data-contraste="alto"] .opacity-60 { opacity: 1; }
-html[data-contraste="alto"] .grayscale { filter: none; }
+html[data-contraste="alto"] .paper-card,
+html[data-contraste="alto"] .field,
+html[data-contraste="alto"] .btn {
+  border: 2px solid var(--rule);
+}
+html[data-contraste="alto"] .opacity-50,
+html[data-contraste="alto"] .opacity-55,
+html[data-contraste="alto"] .opacity-60 {
+  opacity: 1;
+}
+html[data-contraste="alto"] .grayscale {
+  filter: none;
+}
 
 /* Leitura mais fácil (baixa visão / dislexia): fonte Atkinson, mais espaço entre letras, palavras e linhas */
-html[data-leitura="facil"] body, html[data-leitura="facil"] .font-hand {
+html[data-leitura="facil"] body,
+html[data-leitura="facil"] .font-hand {
   font-family: var(--font-atkinson), system-ui, sans-serif;
-  letter-spacing: 0.03em; word-spacing: 0.12em; line-height: 1.7;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.7;
 }
-html[data-leitura="facil"] body { background-image: none; }
-html[data-leitura="facil"] i, html[data-leitura="facil"] em { font-style: normal; text-decoration: underline; }
+html[data-leitura="facil"] i,
+html[data-leitura="facil"] em {
+  font-style: normal;
+  text-decoration: underline;
+}
 
 /* Menos movimento (além do prefers-reduced-motion do sistema) */
-html[data-movimento="reduzido"] *, html[data-movimento="reduzido"] *::before, html[data-movimento="reduzido"] *::after {
-  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+html[data-movimento="reduzido"] *,
+html[data-movimento="reduzido"] *::before,
+html[data-movimento="reduzido"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
