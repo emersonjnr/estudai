@@ -1,0 +1,47 @@
+[CONTEÚDO — resumo próprio, escrito para o mutirão de questões]
+Matemática Financeira para o Banco do Brasil (Cesgranrio): juros, taxas, descontos e amortização
+Escrito em: 2026-11-30 (fórmulas clássicas de matemática financeira; conferir contas de toda questão gerada)
+---
+JUROS SIMPLES
+No regime de juros simples, os juros de cada período são calculados sempre sobre o capital inicial.
+J = C · i · n e M = C · (1 + i · n), em que C é o capital, i é a taxa por período e n é o número de períodos.
+A taxa e o prazo precisam estar na mesma unidade de tempo: taxa mensal com prazo em meses, taxa anual com prazo em anos.
+Exemplo: um capital de R$ 2.000,00 aplicado a juros simples de 3% ao mês durante 5 meses rende J = 2.000 · 0,03 · 5 = R$ 300,00, e o montante é M = R$ 2.300,00.
+No juro simples, taxas proporcionais são equivalentes: 2% ao mês equivale a 24% ao ano.
+
+JUROS COMPOSTOS
+No regime de juros compostos, os juros de cada período são incorporados ao capital e passam a render juros no período seguinte (juros sobre juros).
+M = C · (1 + i)^n e J = M − C.
+Exemplo: R$ 1.000,00 aplicados a 10% ao mês, juros compostos, por 2 meses resultam em M = 1.000 · 1,1² = R$ 1.210,00; os juros são R$ 210,00.
+Para o mesmo capital, taxa e prazo maior que um período, o montante composto é maior que o montante simples. Para prazo menor que um período, o montante simples é maior.
+
+TAXAS
+Taxas equivalentes (juros compostos): produzem o mesmo montante no mesmo prazo. (1 + i_anual) = (1 + i_mensal)^12.
+Exemplo: 1% ao mês composto equivale a (1,01)^12 − 1 ≈ 12,68% ao ano.
+Taxa nominal é a taxa cujo período de capitalização é diferente do período a que ela se refere, por exemplo 12% ao ano com capitalização mensal.
+A taxa efetiva correspondente a uma taxa nominal é obtida pela taxa proporcional no período de capitalização: 12% ao ano capitalizados mensalmente significam 1% ao mês efetivo, que equivale a cerca de 12,68% ao ano efetivo.
+Taxa real e taxa aparente se relacionam com a inflação pela fórmula (1 + aparente) = (1 + real) · (1 + inflação).
+Exemplo: aplicação com rendimento aparente de 10% num ano de inflação de 4% tem taxa real de 1,10 / 1,04 − 1 ≈ 5,77%.
+
+DESCONTOS
+Desconto é o abatimento obtido ao pagar ou resgatar um título antes do vencimento. N é o valor nominal (no vencimento) e A é o valor atual (pago hoje). D = N − A.
+Desconto comercial simples (por fora): D = N · d · n, calculado sobre o valor nominal. A = N · (1 − d · n).
+Exemplo: título de R$ 5.000,00 descontado 3 meses antes do vencimento à taxa de desconto comercial simples de 2% ao mês: D = 5.000 · 0,02 · 3 = R$ 300,00 e A = R$ 4.700,00.
+Desconto racional simples (por dentro): calculado sobre o valor atual. A = N / (1 + i · n) e D = N − A.
+Para os mesmos N, taxa e prazo, o desconto comercial simples é maior que o desconto racional simples.
+Desconto racional composto: A = N / (1 + i)^n.
+
+SÉRIES DE PAGAMENTOS (RENDAS)
+Série uniforme postecipada: pagamentos iguais (PMT) no fim de cada período. Valor presente: PV = PMT · [1 − (1 + i)^(−n)] / i.
+Série antecipada: o primeiro pagamento ocorre no ato (entrada); o valor presente é o da série postecipada multiplicado por (1 + i).
+
+SISTEMAS DE AMORTIZAÇÃO
+Em todo sistema, a prestação é a soma da amortização com os juros do período, e os juros de cada período incidem sobre o saldo devedor do início desse período.
+Sistema de Amortização Constante (SAC): a amortização é constante e igual ao valor financiado dividido pelo número de prestações; os juros e as prestações diminuem a cada período (prestações decrescentes em progressão aritmética).
+Exemplo SAC: financiamento de R$ 12.000,00 em 4 prestações mensais, a 2% ao mês. Amortização = 12.000 / 4 = R$ 3.000,00. 1ª prestação = 3.000 + 0,02 · 12.000 = R$ 3.240,00. 2ª prestação = 3.000 + 0,02 · 9.000 = R$ 3.180,00.
+Sistema Francês (Tabela Price): as prestações são constantes; os juros diminuem e a amortização aumenta a cada período. A prestação é calculada como uma série uniforme postecipada.
+No início do financiamento, a prestação do SAC é maior que a prestação da Tabela Price, para o mesmo valor, prazo e taxa; o total de juros pagos no SAC é menor.
+
+ANÁLISE DE INVESTIMENTOS
+Valor Presente Líquido (VPL) é a soma dos fluxos de caixa futuros trazidos a valor presente pela taxa mínima de atratividade, menos o investimento inicial. VPL positivo indica projeto viável.
+Taxa Interna de Retorno (TIR) é a taxa de desconto que torna o VPL igual a zero. O projeto é viável quando a TIR é maior que a taxa mínima de atratividade.

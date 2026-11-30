@@ -1,0 +1,13 @@
+{
+  "$comment": "Mutirão Banco do Brasil – Escriturário (Cesgranrio, 5 alternativas). Rodar: npm run questions:mutirao -- --plano referencias/mutirao-bb.json",
+  "banca": "cesgranrio",
+  "lotes": [
+    { "ref": "referencias/leis/bb-lei-9613-lavagem.txt", "topico": "bb-banc-lavagem-dinheiro", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "direta"] },
+    { "ref": "referencias/leis/bb-lei-4595-sfn.txt", "topico": "bb-banc-sfn", "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"] },
+    { "ref": "referencias/leis/bb-lgpd-1-7.txt", "topico": "bb-banc-lgpd-seguranca", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "direta"] },
+    { "ref": "referencias/leis/bb-cdc-bancario.txt", "topico": "bb-banc-cdc-etica", "estilos": ["incorreta", "direta", "lacuna_lei"] },
+    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-juros-taxas", "estilos": ["direta", "incorreta", "proposicoes", "direta"] },
+    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-descontos-rendas", "estilos": ["direta", "incorreta", "direta"] },
+    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-amortizacao-vpl-tir", "estilos": ["direta", "proposicoes", "incorreta"] }
+  ]
+}

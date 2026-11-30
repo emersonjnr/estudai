@@ -24,7 +24,9 @@ async function Provas() {
     db.from("exam_boards").select("slug, name").order("name"),
     db
       .from("source_exams")
-      .select("id, title, year, kind, org_label, extraction_status, chunks_total, chunks_done, text_chars, created_at, exam_boards(name), source_questions(count)")
+      .select(
+        "id, title, year, kind, org_label, extraction_status, chunks_total, chunks_done, text_chars, created_at, exam_boards(name), source_questions(count)",
+      )
       .order("created_at", { ascending: false })
       .limit(60),
   ]);
@@ -38,8 +40,8 @@ async function Provas() {
       </nav>
       <h1 className="font-hand text-3xl text-ink">Provas e editais</h1>
       <p className="text-sm text-muted">
-        Suba provas anteriores e editais em PDF, baixados dos sites oficiais das bancas e prefeituras. Eles ficam <b>só para uso
-        interno</b>: mostram o estilo de cada banca e o que mais cai. O aluno nunca vê a prova original, só questões inéditas.
+        Suba provas anteriores e editais em PDF, baixados dos sites oficiais das bancas e prefeituras. Eles ficam <b>só para uso interno</b>: mostram
+        o estilo de cada banca e o que mais cai. O aluno nunca vê a prova original, só questões inéditas.
       </p>
       <UploadForm boards={boards ?? []} />
 
@@ -54,13 +56,11 @@ async function Provas() {
               <li key={e.id} className="flex flex-col gap-1 rounded-xl border-2 border-[var(--rule)] p-2 text-sm">
                 <b>{e.title}</b>
                 <span className="text-muted">
-                  {(e.exam_boards as unknown as { name: string } | null)?.name ?? "banca ?"} · {e.org_label ?? ""} · {e.year} · {e.kind} ·{" "}
-                  {n} questões organizadas
+                  {(e.exam_boards as unknown as { name: string } | null)?.name ?? "banca ?"} · {e.org_label ?? ""} · {e.year} · {e.kind} · {n}{" "}
+                  questões organizadas
                 </span>
                 <span>{STATUS[status] ?? (status.startsWith("nao_aplica") ? "📄 guardado (edital/gabarito)" : status)}</span>
-                {status === "pendente" && (
-                  <ExtractButton id={e.id} done={e.chunks_done} total={e.chunks_total} />
-                )}
+                {status === "pendente" && <ExtractButton id={e.id} done={e.chunks_done} total={e.chunks_total} />}
               </li>
             );
           })}

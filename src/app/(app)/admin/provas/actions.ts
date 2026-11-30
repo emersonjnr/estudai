@@ -5,6 +5,8 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/admin";
 import { createUploadSlot, processNextChunk, registerUpload } from "@/corpus/ingest";
 import { log } from "@/lib/log";
+import { extractText, getDocumentProxy } from "unpdf";
+import { detectMeta, type DetectedMeta } from "@/corpus/detect-meta";
 
 const meta = z.object({
   boardSlug: z.string().regex(/^[a-z0-9-]+$/),
@@ -16,18 +18,45 @@ const meta = z.object({
 export type UploadMetaInput = z.input<typeof meta>;
 type R<T> = ({ ok: true } & T) | { ok: false; message: string };
 
-export async function startUpload(m: UploadMetaInput): Promise<R<{ path: string; token: string }>> {
-  const v = meta.safeParse(m);
-  if (!v.success) return { ok: false, message: "Preencha banca, órgão/cidade, ano, título e tipo." };
+/** 1º passo: link de envio. Banca e ano ainda não se sabe: vão para "a-definir" e são detectados depois. */
+export async function startUpload(): Promise<R<{ path: string; token: string }>> {
   const { db } = await requireAdmin();
   try {
-    return { ok: true, ...(await createUploadSlot(db, v.data.boardSlug, v.data.year)) };
+    return { ok: true, ...(await createUploadSlot(db, "a-definir", new Date().getFullYear())) };
   } catch (e) {
     return { ok: false, message: (e as Error).message };
   }
 }
 
-export async function finishUpload(path: string, m: UploadMetaInput): Promise<R<{ id: string; status: string; chunks: number; pages: number; scanned: boolean }>> {
+/** 2º passo: lê o texto das primeiras páginas e sugere tipo, banca, órgão, ano e título (sem IA). */
+export async function detectUpload(path: string): Promise<R<{ meta: DetectedMeta; pages: number; scanned: boolean }>> {
+  if (!/^upload\/[a-z0-9-]+\/\d{4}\/[0-9a-f-]{36}\.pdf$/.test(path)) return { ok: false, message: "Envio inválido." };
+  const { db, userId } = await requireAdmin();
+  try {
+    const file = await db.storage.from("corpus").download(path);
+    if (file.error) return { ok: false, message: "O arquivo não chegou. Envie de novo." };
+    const buf = new Uint8Array(await file.data.arrayBuffer());
+    if (Buffer.from(buf.subarray(0, 5)).toString("latin1") !== "%PDF-") return { ok: false, message: "Isso não parece um PDF." };
+    const pdf = await getDocumentProxy(buf);
+    const { totalPages, text } = await extractText(pdf, { mergePages: false });
+    // Banca: o PDF inteiro (às vezes só aparece no rodapé). Órgão, ano e tipo: as primeiras páginas (os detectores cortam).
+    const first = (text as string[]).join("\n");
+    const { data: boards } = await db.from("exam_boards").select("slug");
+    const meta = detectMeta(
+      first,
+      (boards ?? []).map((b) => b.slug as string).filter((s) => s !== "a-definir"),
+    );
+    return { ok: true, meta, pages: totalPages, scanned: first.replace(/\s/g, "").length < 200 };
+  } catch (e) {
+    log.warn("corpus.detect_failed", { user: userId }, e);
+    return { ok: false, message: "Não consegui ler o PDF. Preencha os dados à mão." };
+  }
+}
+
+export async function finishUpload(
+  path: string,
+  m: UploadMetaInput,
+): Promise<R<{ id: string; status: string; chunks: number; pages: number; scanned: boolean }>> {
   const v = meta.safeParse(m);
   if (!v.success || !/^upload\/[a-z0-9-]+\/\d{4}\/[0-9a-f-]{36}\.pdf$/.test(path)) return { ok: false, message: "Envio inválido." };
   const { db, userId } = await requireAdmin();
