@@ -4,6 +4,8 @@ import { getEdital } from "@/lib/data/queries";
 import { PRIORITY, STATUS } from "@/lib/data/types";
 import { accuracyByTopic, WEAK_THRESHOLD } from "@/domain/study";
 import { AddPartForm, AddTopicForm, PartMenu } from "./edital-forms";
+import { BookOpenCheck } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export default function EditalPage() {
   return (
@@ -24,16 +26,17 @@ async function Edital() {
 
   return (
     <>
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Meu Edital</h1>
-        <p className="font-semibold">
-          {exam.title}{" "}
-          <Link href="/concursos" className="text-sm font-normal text-ink underline">
-            trocar
+      <PageHero
+        eyebrow="Meu edital"
+        icon={BookOpenCheck}
+        title={exam.title}
+        subtitle="Toque num assunto para abrir o caderno e os cards."
+        aside={
+          <Link href="/concursos" className="btn border-white/15 bg-white/10 text-sm text-white">
+            Trocar concurso
           </Link>
-        </p>
-        <p className="text-sm text-muted">Toque num assunto para abrir o caderno e os cards.</p>
-      </header>
+        }
+      />
 
       {!!docs?.length && (
         <details className="paper-card text-sm">
@@ -51,9 +54,7 @@ async function Edital() {
         </details>
       )}
 
-      {parts.length === 0 && (
-        <p className="paper-card">Seu edital ainda está vazio. Comece criando as partes da prova (ex.: Língua Portuguesa).</p>
-      )}
+      {parts.length === 0 && <p className="paper-card">Seu edital ainda está vazio. Comece criando as partes da prova (ex.: Língua Portuguesa).</p>}
 
       {parts.map((p) => {
         const list = topics.filter((t) => t.user_part_id === p.id);

@@ -7,6 +7,8 @@ import { simulateMode, syncUser } from "@/lib/billing/billing";
 import { PLANS, brl, type PlanId } from "@/lib/billing/plans";
 import { maskTaxId } from "@/lib/billing/br-docs";
 import { CancelButton, PaymentCard, PlanPicker, TaxIdForm, type PendingPayment } from "./billing-ui";
+import { CreditCard } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Minha assinatura" };
 
@@ -51,10 +53,8 @@ async function Assinatura() {
 
   return (
     <>
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Minha assinatura</h1>
-        <p className={access.level === "leitura" ? "note-err" : "note-ok"}>{statusLine}</p>
-      </header>
+      <PageHero eyebrow="Conta" icon={CreditCard} title="Minha assinatura" />
+      <p className={access.level === "leitura" ? "note-err" : "note-ok"}>{statusLine}</p>
 
       {pending && current ? (
         <PaymentCard payment={pending} plan={PLANS[current.plan as PlanId].name} mode={payments} />
@@ -70,11 +70,7 @@ async function Assinatura() {
       ) : (
         <>
           {payments === "off" && <p className="note-err">Os pagamentos ainda estão sendo configurados. Volte em breve!</p>}
-          {profile?.tax_id ? (
-            <p className="text-sm text-muted">Pagamento no CPF/CNPJ {maskTaxId(profile.tax_id)}.</p>
-          ) : (
-            <TaxIdForm />
-          )}
+          {profile?.tax_id ? <p className="text-sm text-muted">Pagamento no CPF/CNPJ {maskTaxId(profile.tax_id)}.</p> : <TaxIdForm />}
           <PlanPicker disabled={!profile?.tax_id || payments === "off"} />
         </>
       )}

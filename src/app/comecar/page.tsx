@@ -7,12 +7,14 @@ import { log } from "@/lib/log";
 import { examTab, maxActiveExams } from "@/domain/exam-tabs";
 import { todayISO } from "@/domain/study";
 import { StartForm, type CatalogExam } from "./start-form";
+import { Compass } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Escolher concurso" };
 
 export default function ComecarPage({ searchParams }: PageProps<"/comecar">) {
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 p-5">
+    <main id="conteudo" className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 p-3 sm:p-5">
       <Suspense fallback={<p className="text-muted">Carregando os concursos…</p>}>
         <Catalog searchParams={searchParams} />
       </Suspense>
@@ -39,7 +41,10 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
   const today = todayISO();
   const exams: CatalogExam[] = (data ?? [])
     .map((e) => {
-      const board = e.exam_boards as unknown as { name: string; slug: string } | null;
+      const board = e.exam_boards as unknown as {
+        name: string;
+        slug: string;
+      } | null;
       return {
         id: e.id as string,
         title: e.title as string,
@@ -70,15 +75,17 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
 
   return (
     <>
-      <header>
-        {!first && (
-          <Link href="/concursos" className="font-semibold text-ink underline">
-            ← Meus concursos
-          </Link>
-        )}
-        <h1 className="font-hand text-4xl text-ink">{first ? "Vamos montar seu plano ✏️" : "Escolher concurso"}</h1>
-        <p className="text-lg">{first ? "São 3 passos rapidinhos. Dá para mudar tudo depois." : "Escolha o concurso que você quer estudar."}</p>
-      </header>
+      {!first && (
+        <Link href="/concursos" className="font-semibold text-ink underline">
+          ← Meus concursos
+        </Link>
+      )}
+      <PageHero
+        eyebrow={first ? "Boas-vindas" : "Concursos"}
+        icon={Compass}
+        title={first ? "Vamos montar o seu plano" : "Escolher concurso"}
+        subtitle={first ? "São 3 passos rapidinhos. Dá para mudar tudo depois." : "Escolha a carreira, o concurso e o seu cargo ou componente."}
+      />
       <StartForm exams={exams} loadError={!!error} hasCurrent={!first} canAdd={activeCount < max} maxExams={max} preferAdd={sp.adicionar === "1"} />
     </>
   );

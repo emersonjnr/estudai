@@ -5,6 +5,8 @@ import { getAccess } from "@/lib/data/access";
 import { canStartMock } from "@/domain/quota";
 import { daysBetween, todayISO } from "@/domain/study";
 import { StartMockButton } from "./start-button";
+import { ClipboardCheck } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 
 export default function SimuladoPage() {
   return (
@@ -27,13 +29,12 @@ async function Simulados() {
 
   return (
     <>
-      <header>
-        <h1 className="font-hand text-4xl text-ink">Simulado</h1>
-        <p className="text-muted">
-          Prova no formato do seu edital: mesmo número de questões por parte, pesos, tempo e nota mínima. Só questões inéditas e
-          revisadas.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="Simulados"
+        icon={ClipboardCheck}
+        title="Prova no formato do seu edital"
+        subtitle="Mesmo número de questões por parte, pesos, tempo e nota mínima. Só questões inéditas e revisadas."
+      />
 
       {open ? (
         <Link href={`/simulado/${open.id}`} className="btn-primary text-center">
@@ -59,19 +60,20 @@ async function Simulados() {
           </h2>
           <ul className="flex flex-col gap-2">
             {mocks.map((m) => {
-              const r = m.result as { pct: number; passed: boolean | null } | null;
+              const r = m.result as {
+                pct: number;
+                passed: boolean | null;
+              } | null;
               return (
                 <li key={m.id}>
                   <Link href={`/simulado/${m.id}`} className="flex justify-between rounded-xl border-2 border-[var(--rule)] p-3">
                     <span>
-                      {new Date(m.started_at).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}
+                      {new Date(m.started_at).toLocaleDateString("pt-BR", {
+                        timeZone: "America/Sao_Paulo",
+                      })}
                       {m.status === "em_andamento" ? " · em andamento" : ""}
                     </span>
-                    {r && (
-                      <b className={r.passed === false ? "text-bad" : "text-good"}>
-                        {String(r.pct).replace(".", ",")}%
-                      </b>
-                    )}
+                    {r && <b className={r.passed === false ? "text-bad" : "text-good"}>{String(r.pct).replace(".", ",")}%</b>}
                   </Link>
                 </li>
               );
