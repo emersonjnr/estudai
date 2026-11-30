@@ -2,6 +2,7 @@
 Lei 4.595/1964 — Sistema Financeiro Nacional, Conselho Monetário Nacional, Banco Central e instituições financeiras (arts. 1º a 3º, 6º a 10, 17 e 18)
 Fonte: https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4595-31-dezembro-1964-353886-normaatualizada-pl.html
 Consultado em: 2026-11-30
+Observação: no art. 10, I, o "(VETADO)" marca só um trecho vetado. A competência do Banco Central para emitir moeda está em vigor (CF, art. 164). Não fazer questão dizendo o contrário.
 ---
 Art. 1º O Sistema Financeiro Nacional, estruturado e regulado pela presente Lei, será constituído:
 I - do Conselho Monetário Nacional;
