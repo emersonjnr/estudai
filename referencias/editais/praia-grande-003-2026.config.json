@@ -1,0 +1,48 @@
+{
+  "concurso": "Prefeitura de Praia Grande – Concurso Público 003/2026 (IBAM) – Professores",
+  "fonte": {
+    "edital": "https://anexos-r2.selecao.net.br/212/anexos/7f2b5680-1fb7-490c-bec5-1826514becd7.pdf",
+    "retificacao": "https://anexos-r2.selecao.net.br/212/anexos/2add7797-7aac-4032-a7d5-346bc4fb0ea6.pdf",
+    "conferido_a_mao": "itens 1.2 (vagas), 8.7.1 a 8.8 (prova) e Anexo II; retificação de 13/11/2026 só muda o item 2.5 (pode se inscrever em um cargo de cada bloco)"
+  },
+  "base_slug": "praia-grande-2026-003-professor-adjunto-i",
+  "nota": "Estrutura conferida no edital 003/2026 (IBAM) e na retificação de 13/11/2026: 40 questões de 4 alternativas, 100 pontos, 3 horas. Para passar: 50% dos pontos e não zerar nenhuma matéria. A data da prova sai no edital de convocação (previsto para 15/01/2027). Pode se inscrever em Adjunto I e em um Professor III.",
+  "prova": {
+    "options_count": 4,
+    "duration_minutes": 180,
+    "min_score_pct": 50,
+    "regra_minima": "mínimo de 50% do total de pontos e não zerar nenhuma matéria",
+    "parts": [
+      { "name": "Língua Portuguesa", "questions": 10, "weight": 1, "sections": ["lp"] },
+      { "name": "Conhecimentos Pedagógicos e Legislação de Ensino", "questions": 10, "weight": 3, "sections": ["ped", "leg"] },
+      { "name": "Conhecimentos Específicos", "questions": 20, "weight": 3, "sections": ["$especifico"] }
+    ]
+  },
+  "exams": [
+    { "slug": "praia-grande-2026-003-professor-adjunto-i", "title": "Praia Grande 003/2026 – Professor Adjunto I (Ed. Infantil e Anos Iniciais)", "especifico": "adj1", "vacancies": 10, "salary_cents": 497464 },
+    { "slug": "praia-grande-2026-003-professor-iii-ciencias", "title": "Praia Grande 003/2026 – Professor III · Ciências Físicas e Biológicas", "especifico": "p3-ciencias", "vacancies": 1, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-educacao-especial-di", "title": "Praia Grande 003/2026 – Professor III · Educação Especial (DI)", "especifico": "p3-ed-especial-di", "vacancies": 2, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-educacao-fisica", "title": "Praia Grande 003/2026 – Professor III · Educação Física", "especifico": "p3-ed-fisica", "vacancies": 2, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-geografia", "title": "Praia Grande 003/2026 – Professor III · Geografia", "especifico": "p3-geografia", "vacancies": 1, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-historia", "title": "Praia Grande 003/2026 – Professor III · História", "especifico": "p3-historia", "vacancies": 1, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-arte", "title": "Praia Grande 003/2026 – Professor III · Educação Artística", "especifico": "p3-arte", "vacancies": 1, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-ingles", "title": "Praia Grande 003/2026 – Professor III · Inglês", "especifico": "p3-ingles", "vacancies": 1, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-lingua-portuguesa", "title": "Praia Grande 003/2026 – Professor III · Língua Portuguesa", "especifico": "p3-lingua-portuguesa", "vacancies": 2, "salary_cents": 657349 },
+    { "slug": "praia-grande-2026-003-professor-iii-matematica", "title": "Praia Grande 003/2026 – Professor III · Matemática", "especifico": "p3-matematica", "vacancies": 2, "salary_cents": 657349 }
+  ],
+  "sections": [
+    { "key": "lp", "prefix": "pg26-lp", "materia": "Língua Portuguesa (comum a todos os professores)", "start": "LÍNGUA PORTUGUESA\nLeitura", "end": "CONHECIMENTOS PEDAGÓGICOS E LEGISLAÇÃO DE ENSINO" },
+    { "key": "ped", "prefix": "pg26-ped", "materia": "Conhecimentos Pedagógicos (comum; inclui documentos curriculares e bibliografia comum)", "start": "CONHECIMENTOS PEDAGÓGICOS\nEducação", "end": "LEGISLAÇÃO DE ENSINO\nConstituição" },
+    { "key": "leg", "prefix": "pg26-leg", "materia": "Legislação de Ensino (comum)", "start": "LEGISLAÇÃO DE ENSINO\nConstituição", "end": "CONHECIMENTOS ESPECÍFICOS\nPROFESSOR ADJUNTO I" },
+    { "key": "adj1", "prefix": "pg26-adj1", "materia": "Conhecimentos Específicos – Professor Adjunto I (Educação Infantil e Anos Iniciais)", "start": "PROFESSOR ADJUNTO I\n", "end": "PROFESSOR III – CIÊNCIAS" },
+    { "key": "p3-ciencias", "prefix": "pg26-p3cie", "materia": "Conhecimentos Específicos – Professor III Ciências Físicas e Biológicas", "start": "PROFESSOR III – CIÊNCIAS", "end": "PROFESSOR III – EDUCAÇÃO ESPECIAL" },
+    { "key": "p3-ed-especial-di", "prefix": "pg26-p3di", "materia": "Conhecimentos Específicos – Professor III Educação Especial (Deficiência Intelectual)", "start": "PROFESSOR III – EDUCAÇÃO ESPECIAL", "end": "PROFESSOR III – EDUCAÇÃO FÍSICA" },
+    { "key": "p3-ed-fisica", "prefix": "pg26-p3ef", "materia": "Conhecimentos Específicos – Professor III Educação Física", "start": "PROFESSOR III – EDUCAÇÃO FÍSICA", "end": "PROFESSOR III – GEOGRAFIA" },
+    { "key": "p3-geografia", "prefix": "pg26-p3geo", "materia": "Conhecimentos Específicos – Professor III Geografia", "start": "PROFESSOR III – GEOGRAFIA", "end": "PROFESSOR III – HISTÓRIA" },
+    { "key": "p3-historia", "prefix": "pg26-p3his", "materia": "Conhecimentos Específicos – Professor III História", "start": "PROFESSOR III – HISTÓRIA", "end": "PROFESSOR III – EDUCAÇÃO ARTÍSTICA" },
+    { "key": "p3-arte", "prefix": "pg26-p3art", "materia": "Conhecimentos Específicos – Professor III Educação Artística", "start": "PROFESSOR III – EDUCAÇÃO ARTÍSTICA", "end": "PROFESSOR III – INGLÊS" },
+    { "key": "p3-ingles", "prefix": "pg26-p3ing", "materia": "Conhecimentos Específicos – Professor III Inglês", "start": "PROFESSOR III – INGLÊS", "end": "PROFESSOR III – LÍNGUA PORTUGUESA" },
+    { "key": "p3-lingua-portuguesa", "prefix": "pg26-p3lp", "materia": "Conhecimentos Específicos – Professor III Língua Portuguesa", "start": "PROFESSOR III – LÍNGUA PORTUGUESA", "end": "PROFESSOR III – MATEMÁTICA" },
+    { "key": "p3-matematica", "prefix": "pg26-p3mat", "materia": "Conhecimentos Específicos – Professor III Matemática", "start": "PROFESSOR III – MATEMÁTICA", "end": "" }
+  ]
+}

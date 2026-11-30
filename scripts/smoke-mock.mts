@@ -31,13 +31,13 @@ const user = createClient(URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
 await user.auth.signInWithPassword({ email, password });
 
 try {
-  // Edital do catálogo (Praia Grande: modelo IBAM com 5/10/25 questões e pesos 1/2/3, sem data de prova)
+  // Edital do catálogo (Praia Grande, conferido: 10/10/20 questões, pesos 1/3/3, 3 horas, sem data de prova)
   const { data: pg } = await user.from("exams").select("id").eq("slug", "praia-grande-2026-003-professor-adjunto-i").single();
   await user.rpc("create_user_exam_from_catalog", { p_exam_id: pg!.id, p_exam_date: null });
   const { data: parts } = await user.from("user_parts").select("name, weight, user_topics(topic_id)").order("sort");
   const { data: ibam } = await admin.from("exam_boards").select("id").eq("slug", "ibam").single();
 
-  // 8 questões aprovadas de teste: 3 de LP (peso 1), 2 de CG (peso 2), 3 de CE (peso 3). Gabarito sempre na A (índice 0).
+  // 8 questões aprovadas de teste: 3 de LP (peso 1), 2 de Pedagógicos (peso 3), 3 de CE (peso 3). Gabarito sempre na A (índice 0).
   const plan: [number, number][] = [[0, 3], [1, 2], [2, 3]];
   const rows = plan.flatMap(([pi, n]) =>
     Array.from({ length: n }, (_, k) => ({
@@ -62,8 +62,8 @@ try {
   check("aluno salva o próprio tempo adicional", !et.error, et.error?.message);
   const mockId = await startMock(user, uid);
   const taking = await loadMock(uid, mockId);
-  // Praia Grande ainda não tem duração cadastrada → 3 min por questão: 8 × 3 = 24 min, + 20% (8 de 40) de 60 min = 36 min.
-  check("tempo adicional proporcional no simulado", taking?.mock.duration_minutes === 36, `${taking?.mock.duration_minutes} min`);
+  // Prova de 180 min para 40 questões → 8 questões = 36 min, + 20% (8 de 40) dos 60 min de tempo adicional = 48 min.
+  check("tempo adicional proporcional no simulado", taking?.mock.duration_minutes === 48, `${taking?.mock.duration_minutes} min`);
   check("simulado montado com as 8 questões disponíveis", taking?.items.length === 8, `${taking?.items.length} itens, faltaram ${taking?.mock.shortfall}`);
   check("durante a prova não vai gabarito para a tela", taking!.items.every((i) => i.correctIndex === null));
   const { data: rawItems } = await user.from("mock_exam_items").select("correct").eq("mock_exam_id", mockId);
@@ -80,7 +80,7 @@ try {
   const done = await loadMock(uid, mockId);
   const r = done!.mock.result as { points: number; maxPoints: number };
   const expected = 3 * 3 + (lpFirst ? 1 : 0);
-  check("nota com pesos do edital", r.points === expected && r.maxPoints === 3 * 1 + 2 * 2 + 3 * 3, `${r.points}/${r.maxPoints} (esperado ${expected}/16)`);
+  check("nota com pesos do edital", r.points === expected && r.maxPoints === 3 * 1 + 2 * 3 + 3 * 3, `${r.points}/${r.maxPoints} (esperado ${expected}/18)`);
   check("depois de entregar, mostra o gabarito comentado", done!.items.every((i) => i.correctIndex === 0));
   const { count: attempts } = await admin.from("question_attempts").select("id", { count: "exact", head: true }).eq("user_id", uid);
   check("respostas viram histórico (pontos fracos / já vistas)", attempts === 8, `${attempts}`);

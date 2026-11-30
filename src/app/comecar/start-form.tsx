@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { startExam, type ActionResult } from "@/lib/data/actions";
 import { CAREERS, STATUS_LABEL } from "@/content/careers";
 import { TAB_LABEL, type ExamTab } from "@/domain/exam-tabs";
+import { groupExams } from "@/domain/exam-groups";
 
 export interface CatalogExam {
   id: string;
@@ -130,43 +131,71 @@ export function StartForm({
         {visible.length === 0 && (
           <p className="rounded-xl border-2 border-dashed border-[var(--rule)] p-3 text-sm">Nenhum concurso nesta aba agora.</p>
         )}
-        {visible.map((e) => (
-          <label key={e.id} className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
-            <input
-              type="radio"
-              name="pick"
-              className="mt-1 size-5 shrink-0"
-              checked={mode === "catalogo" && examId === e.id}
-              onChange={() => {
-                setMode("catalogo");
-                setExamId(e.id);
-              }}
-            />
-            <span className="flex flex-col gap-1">
-              <b>{e.title}</b>
-              <span className="text-sm text-muted">
-                {[
-                  e.city && `📍 ${e.city}`,
-                  e.board && `Banca ${e.board}`,
-                  e.tab === "abertos" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
-                  `prova: ${br(e.examDate)}`,
-                  e.vacancies && `${e.vacancies} vagas`,
-                  e.salaryCents && money(e.salaryCents),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+        {groupExams(visible).map((g) => {
+          // Cartão do edital; se ele tem vários cargos/componentes, um seletor escolhe qual.
+          const chosen = g.items.find((i) => i.exam.id === examId) ?? g.items[0];
+          const e = chosen.exam;
+          const on = mode === "catalogo" && g.items.some((i) => i.exam.id === examId);
+          return (
+            <div key={g.key} className="flex items-start gap-3 rounded-xl border-2 border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
+              <input
+                type="radio"
+                name="pick"
+                id={`pick-${g.key}`}
+                className="mt-1 size-5 shrink-0"
+                checked={on}
+                onChange={() => {
+                  setMode("catalogo");
+                  setExamId(chosen.exam.id);
+                }}
+              />
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <label htmlFor={`pick-${g.key}`} className="font-bold">
+                  {g.title}
+                </label>
+                {g.items.length > 1 && (
+                  <label className="flex flex-col gap-1 text-sm font-semibold">
+                    Cargo ou componente ({g.items.length} opções)
+                    <select
+                      className="field"
+                      value={chosen.exam.id}
+                      onChange={(ev) => {
+                        setMode("catalogo");
+                        setExamId(ev.target.value);
+                      }}
+                    >
+                      {g.items.map((i) => (
+                        <option key={i.exam.id} value={i.exam.id}>
+                          {i.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <span className="text-sm text-muted">
+                  {[
+                    e.city && `📍 ${e.city}`,
+                    e.board && `Banca ${e.board}`,
+                    e.tab === "abertos" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
+                    `prova: ${br(e.examDate)}`,
+                    e.vacancies && `${e.vacancies} vagas`,
+                    e.salaryCents && money(e.salaryCents),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+                {e.structure === "nenhuma" ? (
+                  <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você escreve as partes e os assuntos.</span>
+                ) : e.structure === "modelo" || e.provisional ? (
+                  <span className="text-xs font-semibold text-bad">⚠️ Assuntos provisórios: confira no edital oficial.</span>
+                ) : (
+                  <span className="text-xs text-good">✓ Edital pronto, com assuntos e prioridades.</span>
+                )}
+                {e.note && <span className="text-xs text-muted">{e.note}</span>}
               </span>
-              {e.structure === "nenhuma" ? (
-                <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você escreve as partes e os assuntos.</span>
-              ) : e.structure === "modelo" || e.provisional ? (
-                <span className="text-xs font-semibold text-bad">⚠️ Assuntos provisórios (modelo IBAM de Santos). Confira no edital oficial.</span>
-              ) : (
-                <span className="text-xs text-good">✓ Edital pronto, com assuntos e prioridades.</span>
-              )}
-              {e.note && <span className="text-xs text-muted">{e.note}</span>}
-            </span>
-          </label>
-        ))}
+            </div>
+          );
+        })}
 
         <label className="flex items-start gap-3 rounded-xl border-2 border-dashed border-[var(--rule)] p-3 has-[:checked]:border-[var(--ink)]">
           <input type="radio" name="pick" className="mt-1 size-5 shrink-0" checked={mode === "manual"} onChange={() => setMode("manual")} />
