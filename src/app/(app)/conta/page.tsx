@@ -11,7 +11,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { A11yPanel } from "@/app/acessibilidade/a11y-panel";
 import { NewCapPicker } from "../treinar/flash-ui";
 import { DeleteAccountForm, SignOutButton } from "./account-ui";
-import { EmailForm, ProfileForm, Row, SignOutEverywhere } from "./settings-forms";
+import { EmailForm, PasswordForm, ProfileForm, Row, SignOutEverywhere } from "./settings-forms";
 
 export const metadata: Metadata = { title: "Configurações" };
 
@@ -121,6 +121,7 @@ async function Conta({ searchParams }: { searchParams: Promise<Record<string, st
 
           {sec === "seguranca" && (
             <>
+              <PasswordForm email={email ?? ""} />
               <EmailForm email={email ?? ""} />
               <Row
                 title="Aparelhos"

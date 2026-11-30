@@ -16,8 +16,6 @@ export function styleSummary(styles: (string | null)[]): string | null {
   if (valid.length < MIN_SAMPLE) return null;
   const count = new Map<string, number>();
   for (const s of valid) count.set(s, (count.get(s) ?? 0) + 1);
-  const parts = [...count]
-    .sort((a, b) => b[1] - a[1])
-    .map(([s, n]) => `${Math.round((n / valid.length) * 100)}% ${LABEL[s] ?? s}`);
+  const parts = [...count].sort((a, b) => b[1] - a[1]).map(([s, n]) => `${Math.round((n / valid.length) * 100)}% ${LABEL[s] ?? s}`);
   return `Distribuição de formatos observada em ${valid.length} questões reais desta banca: ${parts.join(", ")}. Siga proporção parecida ao variar os estilos.`;
 }

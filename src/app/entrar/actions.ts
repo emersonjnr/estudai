@@ -16,16 +16,17 @@ async function requestOrigin(): Promise<string> {
   return `${proto}://${host}`;
 }
 
-export type LoginState =
-  | { step: "email"; ok: boolean; message: string }
-  | { step: "code"; email: string; ok: boolean; message: string }
-  | null;
+export type LoginState = { step: "email"; ok: boolean; message: string } | { step: "code"; email: string; ok: boolean; message: string } | null;
 
 const emailSchema = z.email("Confira o e-mail: parece que falta alguma coisa.");
 
 /** Passo 1: envia o e-mail com link E código de 6 dígitos (o código funciona em qualquer navegador). */
 export async function sendLoginEmail(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  const parsed = emailSchema.safeParse(String(formData.get("email") ?? "").trim().toLowerCase());
+  const parsed = emailSchema.safeParse(
+    String(formData.get("email") ?? "")
+      .trim()
+      .toLowerCase(),
+  );
   if (!parsed.success) return { step: "email", ok: false, message: parsed.error.issues[0].message };
 
   const supabase = await createClient();
@@ -46,6 +47,33 @@ export async function sendLoginEmail(_prev: LoginState, formData: FormData): Pro
   }
   log.info("auth.sent", {});
   return { step: "code", email: parsed.data, ok: true, message: "Enviamos um e-mail para você! 💌" };
+}
+
+/** Entrar com e-mail e senha (quem criou senha em Configurações → Segurança). */
+export async function signInWithPassword(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const email = emailSchema.safeParse(
+    String(formData.get("email") ?? "")
+      .trim()
+      .toLowerCase(),
+  );
+  const password = String(formData.get("password") ?? "");
+  if (!email.success) return { step: "email", ok: false, message: email.error.issues[0].message };
+  if (!password) return { step: "email", ok: false, message: "Digite a senha." };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email: email.data, password });
+  if (error) {
+    log.warn("auth.password_failed", { status: error.status ?? null, code: error.code ?? null });
+    return {
+      step: "email",
+      ok: false,
+      message:
+        error.status === 429
+          ? "Muitas tentativas seguidas. Espere alguns minutos."
+          : "E-mail ou senha não conferem. Ainda não criou senha? Entre com o código e crie em Configurações → Segurança.",
+    };
+  }
+  log.info("auth.password_ok", {});
+  redirect("/");
 }
 
 /** Passo 2: confere o código digitado. */

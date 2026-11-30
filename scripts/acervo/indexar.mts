@@ -9,7 +9,7 @@
  */
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ACERVO_DIR, closeOcr, metaFor, readPdf, type AcervoItem } from "./lib.mjs";
+import { ACERVO_DIR, TEXT_VERSION, closeOcr, limparMarca, metaFor, readPdf, type AcervoItem } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const root = args.find((a) => !a.startsWith("--")) ?? "E:/insumos/downloads";
@@ -43,8 +43,20 @@ for (const [n, file] of files.entries()) {
   const prev = byFile.get(file);
   // Já indexado e não mudou (e, se antes foi sem OCR, agora também sem OCR).
   if (prev && prev.mtime === st.mtimeMs && prev.bytes === st.size && (noOcr || prev.ocr)) {
-    skipped++;
-    continue;
+    if (prev.v === TEXT_VERSION) {
+      skipped++;
+      continue;
+    }
+    // Texto de uma versão antiga da limpeza: limpa o cache; se sobrar pouco texto (página escaneada que o OCR pulou), lê de novo.
+    const path = join(ACERVO_DIR, "textos", `${prev.id}.txt`);
+    const clean = limparMarca(await readFile(path, "utf8").catch(() => ""));
+    const letters = clean.replace(/[^\p{L}]/gu, "").length;
+    if (letters >= 300 * Math.max(1, prev.pages)) {
+      await writeFile(path, clean, "utf8");
+      byFile.set(file, { ...prev, v: TEXT_VERSION, chars: clean.length });
+      skipped++;
+      continue;
+    }
   }
   const name = file.split(/[\\/]/).pop()!;
   try {
@@ -54,6 +66,7 @@ for (const [n, file] of files.entries()) {
     });
     const m = metaFor(name, r.text, known);
     const item: AcervoItem = {
+      v: TEXT_VERSION,
       id: r.id,
       file,
       name,

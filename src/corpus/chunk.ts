@@ -5,7 +5,10 @@
 export const MAX_CHUNK = 6000;
 
 export function chunkExamText(text: string, max = MAX_CHUNK): string[] {
-  const clean = text.replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").trim();
+  const clean = text
+    .replace(/\r/g, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .trim();
   if (!clean) return [];
   // Pontos de corte: início de linha com número de questão.
   const starts = [0, ...[...clean.matchAll(/\n(?=\s*\d{1,3}\s*[.)–-]\s)/g)].map((m) => m.index! + 1)];
