@@ -21,6 +21,8 @@ export type Area = keyof typeof AREAS;
 export const AREAS_BY_CAREER: Record<string, Area[]> = {
   educacao: ["portugues", "educacao", "matematica", "raciocinio", "legislacao", "informatica", "atualidades", "ingles"],
   bancaria: ["portugues", "matematica", "bancarios", "ingles", "informatica", "raciocinio", "atualidades", "legislacao"],
+  // BB Agente de Tecnologia: TI é metade da prova (35 de 70 questões).
+  bancaria_ti: ["informatica", "portugues", "matematica", "raciocinio", "ingles", "bancarios", "atualidades", "legislacao"],
 };
 
 const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
