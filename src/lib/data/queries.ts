@@ -31,9 +31,11 @@ export async function getEdital() {
     supabase
       .from("user_topics")
       .select(
-        "id, user_part_id, topic_id, title, priority, status, rev_24h, rev_7d, rev_30d, first_session_on, created_at, user_parts!inner(user_exam_id)",
+        "id, user_part_id, topic_id, title, priority, status, rev_24h, rev_7d, rev_30d, first_session_on, created_at, sort, user_parts!inner(user_exam_id)",
       )
       .eq("user_parts.user_exam_id", exam.id)
+      // Ordem escolhida pelo aluno; sem ordem, a do edital (criação).
+      .order("sort", { ascending: true, nullsFirst: false })
       .order("created_at")
       .returns<UserTopic[]>(),
     supabase.from("study_sessions").select("id, user_topic_id, day, steps_done, questions_count, correct_count").returns<StudySession[]>(),

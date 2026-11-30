@@ -26,6 +26,26 @@ const base = (over: Partial<PlanInput> = {}): PlanInput => ({
 });
 
 describe("buildPlan", () => {
+  it("na ordem do aluno: termina a primeira parte antes da próxima", () => {
+    const p = buildPlan(
+      base({
+        order: "minha",
+        parts: [
+          { id: "esp", name: "Específicos", color: "green", points: 60 },
+          { id: "lp", name: "Português", color: "blue", points: 10 },
+        ],
+      }),
+    );
+    const seq = p.days.flatMap((d) => d.activities.filter((a) => a.kind === "estudo").map((a) => a.partId));
+    expect(seq).toEqual(["esp", "esp", "esp", "lp", "lp"]);
+  });
+
+  it("assunto de prioridade alta num dia de 1h não passa de 1h", () => {
+    const p = buildPlan(base({ weekMinutes: [0, 60, 60, 60, 60, 60, 60], topics: [topic("lp1", "lp", { priority: "alta" })] }));
+    expect(p.days[0].activities[0].minutes).toBe(60);
+    expect(p.days.every((d) => d.minutes <= d.capacity || d.activities.some((a) => a.kind === "simulado"))).toBe(true);
+  });
+
   it("planeja até a véspera da prova e respeita os dias sem estudo", () => {
     const p = buildPlan(base());
     expect(p.days[0].date).toBe("2026-11-30");

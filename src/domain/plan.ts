@@ -48,6 +48,8 @@ export interface PlanInput {
   mockMinutes: number;
   /** Sem data de prova: quantos dias planejar. */
   horizonDays?: number;
+  /** 'peso' (padrão): reparte os dias pelo peso de cada parte. 'minha': uma parte de cada vez, na ordem de `parts`. */
+  order?: "peso" | "minha";
 }
 
 export interface Activity {
@@ -136,6 +138,7 @@ export function buildPlan(input: PlanInput): Plan {
   const pending = topics.filter((t) => !t.firstSession).length;
   const given = new Map<string, number>();
   const nextPart = () => {
+    if (input.order === "minha") return parts.find((p) => queues.get(p.id)?.length)?.id ?? null;
     let best: string | null = null;
     let bestScore = Infinity;
     for (const [id, q] of queues) {
@@ -230,7 +233,8 @@ export function buildPlan(input: PlanInput): Plan {
       const pid = nextPart();
       if (!pid) break;
       const t = queues.get(pid)![0];
-      const m = studyMinutes(t.priority);
+      // Nunca passa do tempo do dia: num dia de 1h, o assunto de 90 min vira uma sessão de 1h.
+      const m = Math.min(studyMinutes(t.priority), capacity);
       if (!fits(m)) break;
       queues.get(pid)!.shift();
       given.set(pid, (given.get(pid) ?? 0) + m);
@@ -243,7 +247,7 @@ export function buildPlan(input: PlanInput): Plan {
         minutes: m,
         partId: pid,
         topicId: t.id,
-        reason: `Próximo assunto de ${partName(pid)} na ordem do edital${pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
+        reason: `Próximo assunto de ${partName(pid)} na ordem do edital${input.order === "minha" ? " (você escolheu estudar as partes na sua ordem)" : pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
       });
       queueRevisions(t, date);
     }

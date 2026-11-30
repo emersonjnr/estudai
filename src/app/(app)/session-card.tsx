@@ -5,11 +5,17 @@ import { useEffect, useState, useTransition } from "react";
 import { finishSession } from "@/lib/data/actions";
 import { useToast } from "@/components/toast";
 
-const STEPS = [
-  { title: "① Questões", text: "Resolva as questões do assunto, sem consultar nada.", min: 50 },
-  { title: "② Análise dos erros", text: "Corrija e entenda o porquê de cada erro.", min: 40 },
-  { title: "③ Micro-resumo", text: "Escreva no caderno do assunto só o que caiu nas questões.", min: 30 },
-];
+/** Etapas na proporção 5:4:3 do tempo da sessão (2h → 50/40/30; 1h → 25/20/15). */
+export function sessionSteps(budget: number) {
+  const b = Math.max(15, Math.round(budget));
+  const q = Math.round((b * 5) / 12);
+  const e = Math.round((b * 4) / 12);
+  return [
+    { title: "① Questões", text: "Resolva as questões do assunto, sem consultar nada.", min: q },
+    { title: "② Análise dos erros", text: "Corrija e entenda o porquê de cada erro.", min: e },
+    { title: "③ Micro-resumo", text: "Escreva no caderno do assunto só o que caiu nas questões.", min: b - q - e },
+  ];
+}
 
 const DRAFT_KEY = "sessao-rascunho-v1";
 type Draft = { day: string; topicId: string; steps: boolean[]; q: string; ok: string };
@@ -19,10 +25,14 @@ const empty = (): Draft => ({ day: today(), topicId: "", steps: [false, false, f
 export function SessionCard({
   topics,
   initialTopicId,
+  budget = 120,
 }: {
   topics: { part: string; topics: { id: string; title: string }[] }[];
   initialTopicId?: string;
+  /** Minutos da sessão de hoje (do seu tempo por dia). */
+  budget?: number;
 }) {
+  const STEPS = sessionSteps(budget);
   const [d, setD] = useState<Draft>(empty);
   const [timer, setTimer] = useState<{ i: number; end: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());

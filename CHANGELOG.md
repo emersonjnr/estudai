@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- 2026-11-30: ordem do edital (migração 0029): em Meu Edital → "Mudar a ordem", setas para subir/descer partes e assuntos, e a escolha de como a Jornada usa a ordem: equilibrado pelo peso da prova (padrão) ou na minha ordem (uma parte de cada vez). `npm run acervo:resolver`: a IA responde as questões de provas que ficaram sem gabarito, de qualquer origem (vão para revisão).
 - 2026-11-30: tela **Filtrar questões** (/questoes/filtrar; migração 0028): origem (Provas anteriores ou Inéditas do meu edital), matéria/parte, assunto, banca, ano ("de X em diante"), prova específica e situação (não resolvidas, já resolvidas, errei da última vez), com a contagem de cada opção; resolver 10/20/30 do resultado (não resolvidas primeiro) e **salvar o filtro como caderno** ("Meus cadernos", até 50). Atalho "Filtrar e cadernos" em Questões e em Provas anteriores. Lógica em `src/domain/question-filter.ts` com testes.
 - 2026-11-30: "Primeiro contato" (Método Reverso híbrido, migração 0027): em assunto ainda não estudado, a página do assunto mostra a teoria rápida (resumo, ideias principais, termos, o que as bancas cobram, exemplo e pegadinha) antes das questões, com atalho para videoaula; feita a partir do material de referência do assunto quando existe e guardada para todos os alunos. Na Jornada, "Começar" de assunto novo passa por ele ("1º contato + Método Reverso").
 - 2026-11-30: saudação pelo nome e sobrenome ("Emerson Oliveira"), nunca pelo começo do e-mail. Cadastro deixa de usar o e-mail como nome e os nomes que eram só o começo do e-mail foram limpos (migração 0026); sem nome, a Central convida "Como quer ser chamado?" e a escolha do concurso pede o nome.
@@ -40,6 +41,7 @@
 - 2026-11-29: documento de arquitetura, ADRs 001–004 e levantamento das fontes de provas.
 
 ### Alterado
+- 2026-11-30: a Jornada não passa mais do tempo do dia: num dia de 1h, um assunto de prioridade alta (90 min) vira uma sessão de 1h (antes aparecia 1h30). As etapas do Método Reverso na Central seguem o tempo da sessão (proporção 5:4:3; 1h → 25/20/15 min), em vez de 50/40/30 fixos.
 - 2026-11-30: Provas anteriores contava e sorteava só as primeiras 1000 questões (o Supabase corta cada resposta em 1000 linhas); agora lê em páginas (`src/lib/data/paged.ts`). Revisão das 34 respostas da IA: 29 aprovadas, 5 rejeitadas (enunciado incompleto, lei municipal não conferível, autores não confirmados).
 - Migração 0005: permissões explícitas da API (projetos novos do Supabase não liberam tabelas criadas por SQL), corrigindo "Não consegui salvar" e catálogo vazio.
 - Link mágico usa a origem real da requisição (produção, preview ou local), não uma variável fixa.

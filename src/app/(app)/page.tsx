@@ -213,6 +213,10 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
       <div id="sessao" className="scroll-mt-4">
         <SessionCard
           initialTopicId={typeof sp.assunto === "string" ? sp.assunto : undefined}
+          budget={
+            todayPlan.find((a) => a.kind === "estudo" && a.topicId === sp.assunto)?.minutes ??
+            Math.min(120, Math.max(30, plan.days[0]?.capacity || 60))
+          }
           topics={parts.map((p) => ({
             part: p.name,
             topics: topics.filter((t) => t.user_part_id === p.id).map((t) => ({ id: t.id, title: t.title })),

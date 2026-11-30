@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { addPart, addTopic, deletePart, renamePart } from "@/lib/data/actions";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { addPart, addTopic, deletePart, moveEditalItem, renamePart, setPlanOrder } from "@/lib/data/actions";
 import { useToast } from "@/components/toast";
 
 export function AddTopicForm({ partId }: { partId: string }) {
@@ -123,5 +124,82 @@ export function PartMenu({ partId, name }: { partId: string; name: string }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Setas para subir/descer uma parte ou um assunto na ordem de estudo. */
+export function MoveButtons({
+  kind,
+  id,
+  label,
+  first,
+  last,
+}: {
+  kind: "parte" | "assunto";
+  id: string;
+  label: string;
+  first: boolean;
+  last: boolean;
+}) {
+  const [pending, start] = useTransition();
+  const toast = useToast();
+  const move = (dir: -1 | 1) =>
+    start(async () => {
+      const r = await moveEditalItem(kind, id, dir);
+      if (!r.ok) toast(r.message);
+    });
+  return (
+    <span className="flex shrink-0 gap-1">
+      <button type="button" className="btn px-2 py-1" disabled={pending || first} onClick={() => move(-1)} aria-label={`Subir ${label}`}>
+        <ArrowUp aria-hidden className="size-4" />
+      </button>
+      <button type="button" className="btn px-2 py-1" disabled={pending || last} onClick={() => move(1)} aria-label={`Descer ${label}`}>
+        <ArrowDown aria-hidden className="size-4" />
+      </button>
+    </span>
+  );
+}
+
+/** Como a Jornada usa a ordem das partes. */
+export function PlanOrderChoice({ value }: { value: "peso" | "minha" }) {
+  const [v, setV] = useState(value);
+  const [pending, start] = useTransition();
+  const toast = useToast();
+  const opts = [
+    ["peso", "Equilibrado pelo peso da prova (recomendado)", "Todo dia um pouco de cada parte; as que valem mais pontos aparecem mais."],
+    ["minha", "Na minha ordem", "Termina uma parte antes de começar a próxima, na ordem abaixo. Se o tempo não der, as últimas ficam de fora."],
+  ] as const;
+  return (
+    <fieldset className="flex flex-col gap-2" disabled={pending}>
+      <legend className="mb-1 font-bold">Como a Jornada distribui as partes</legend>
+      {opts.map(([id, title, text]) => (
+        <label
+          key={id}
+          className={`flex cursor-pointer gap-3 rounded-xl border-2 p-3 ${v === id ? "border-[var(--ink)] bg-soft" : "border-[var(--rule)]"}`}
+        >
+          <input
+            type="radio"
+            name="plan_order"
+            value={id}
+            checked={v === id}
+            className="mt-1 size-4"
+            onChange={() =>
+              start(async () => {
+                setV(id);
+                const r = await setPlanOrder(id);
+                if (!r.ok) {
+                  setV(value);
+                  toast(r.message);
+                } else toast("Ordem salva. A Jornada já foi refeita.");
+              })
+            }
+          />
+          <span>
+            <b className="block">{title}</b>
+            <span className="text-sm text-muted">{text}</span>
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
