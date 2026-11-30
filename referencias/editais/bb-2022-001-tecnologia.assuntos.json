@@ -1,0 +1,726 @@
+{
+  "lp": {
+    "materia": "Língua Portuguesa (comum a Agente Comercial e Agente de Tecnologia)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 360,
+    "assuntos": [
+      {
+        "titulo": "Compreensão de textos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Compreensão de textos."
+      },
+      {
+        "titulo": "Ortografia oficial",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ortografia oficial."
+      },
+      {
+        "titulo": "Classes e emprego de palavras",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Classe e emprego de palavras."
+      },
+      {
+        "titulo": "Emprego do acento indicativo de crase",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Emprego do acento indicativo de crase."
+      },
+      {
+        "titulo": "Sintaxe da oração e do período",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Sintaxe da oração e do período."
+      },
+      {
+        "titulo": "Emprego dos sinais de pontuação",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Emprego dos sinais de pontuação."
+      },
+      {
+        "titulo": "Concordância verbal e nominal",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Concordância verbal e nominal."
+      },
+      {
+        "titulo": "Regência verbal e nominal",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Regência verbal e nominal."
+      },
+      {
+        "titulo": "Colocação dos pronomes oblíquos átonos",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Colocação dos pronomes oblíquos átonos (próclise, mesóclise e ênclise)."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "ing": {
+    "materia": "Língua Inglesa (comum)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 126,
+    "assuntos": [
+      {
+        "titulo": "Vocabulário fundamental e gramática básica para compreensão de textos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conhecimento de um vocabulário fundamental e dos aspectos gramaticais básicos para a compreensão de textos."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "mat": {
+    "materia": "Matemática (comum)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 463,
+    "assuntos": [
+      {
+        "titulo": "Números inteiros, racionais e reais e problemas de contagem",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Números inteiros, racionais e reais; problemas de contagem."
+      },
+      {
+        "titulo": "Sistema legal de medidas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sistema legal de medidas. 3 - Razões e proporções"
+      },
+      {
+        "titulo": "Razões, proporções, divisão proporcional, regra de três e porcentagens",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Razões e proporções; divisão proporcional; regras de três simples e compostas; porcentagens."
+      },
+      {
+        "titulo": "Lógica proposicional",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "3 - Razões e proporções; divisão proporcional; regras de três simples e compostas; porcentagens. 4 - Lógica proposicional."
+      },
+      {
+        "titulo": "Noções de conjuntos",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Lógica proposicional. 5 - Noções de conjuntos. 6 - Relações e funções"
+      },
+      {
+        "titulo": "Relações e funções polinomiais, exponenciais e logarítmicas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Relações e funções; Funções polinomiais; Funções exponenciais e logarítmicas."
+      },
+      {
+        "titulo": "Matrizes, determinantes e sistemas lineares",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "7 – Matrizes. 8 - Determinantes. 9 - Sistemas lineares."
+      },
+      {
+        "titulo": "Sequências, progressões aritméticas e progressões geométricas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "10 – Sequências. 11 - Progressões aritméticas e progressões geométricas."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "atual": {
+    "materia": "Atualidades do Mercado Financeiro (comum)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 583,
+    "assuntos": [
+      {
+        "titulo": "Bancos na Era Digital, internet banking e mobile banking",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Os bancos na Era Digital: Atualidade, tendências e desafios. 2 - Internet banking. 3 - Mobile banking."
+      },
+      {
+        "titulo": "Open banking, novos modelos de negócios e fintechs",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Open banking. 5 - Novos modelos de negócios. 6 - Fintechs, startups e big techs."
+      },
+      {
+        "titulo": "Sistema de bancos-sombra (Shadow banking)",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Sistema de bancos-sombra (Shadow banking)."
+      },
+      {
+        "titulo": "Funções da moeda",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Funções da moeda."
+      },
+      {
+        "titulo": "Dinheiro digital, blockchain, bitcoin e criptomoedas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "O dinheiro na era digital: blockchain, bitcoin e demais criptomoedas."
+      },
+      {
+        "titulo": "Marketplace",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Marketplace."
+      },
+      {
+        "titulo": "Correspondentes bancários",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Correspondentes bancários."
+      },
+      {
+        "titulo": "Arranjos de pagamentos e sistema de pagamentos instantâneos (PIX)",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Arranjos de pagamentos. 13 - Sistema de pagamentos instantâneos (PIX)."
+      },
+      {
+        "titulo": "Segmentação e interações digitais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Segmentação e interações digitais."
+      },
+      {
+        "titulo": "Transformação digital no Sistema Financeiro",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Transformação digital no Sistema Financeiro."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "prob": {
+    "materia": "Probabilidade e Estatística (Agente de Tecnologia)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 559,
+    "assuntos": [
+      {
+        "titulo": "Representação tabular e gráfica",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Representação tabular e gráfica"
+      },
+      {
+        "titulo": "Medidas de tendência central e de posição",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Medidas de tendência central (média, mediana, moda, medidas de posição, mínimo e máximo)"
+      },
+      {
+        "titulo": "Variáveis aleatórias e distribuição de probabilidade",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Variáveis aleatórias e distribuição de probabilidade"
+      },
+      {
+        "titulo": "Teorema de Bayes",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Teorema de Bayes"
+      },
+      {
+        "titulo": "Probabilidade condicional",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Probabilidade condicional"
+      },
+      {
+        "titulo": "População e amostra",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "População e amostra"
+      },
+      {
+        "titulo": "Variância, covariância e correlação linear simples",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Variância e covariância; 8 - Correlação linear simples"
+      },
+      {
+        "titulo": "Distribuições binomial e normal",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Distribuição binomial e distribuição normal"
+      },
+      {
+        "titulo": "Amostragem e inferência estatística",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Noções de amostragem e inferência estatística"
+      },
+      {
+        "titulo": "Medidas de dispersão (amplitude, variância, desvio padrão, coeficiente de variação)",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "de dispersão (amplitude, amplitude interquartil, variância, desvio padrão e coeficiente de variação)"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "banc": {
+    "materia": "Conhecimentos Bancários (mesmo conteúdo para Agente Comercial e Agente de Tecnologia)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 2508,
+    "assuntos": [
+      {
+        "titulo": "Sistema Financeiro Nacional: estrutura, órgãos e instituições",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Sistema Financeiro Nacional: Estrutura do Sistema Financeiro Nacional; Órgãos normativos e instituições supervisoras, executoras e operadoras."
+      },
+      {
+        "titulo": "Orçamento público, títulos do Tesouro Nacional e dívida pública",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Orçamento público, títulos do Tesouro Nacional e dívida pública."
+      },
+      {
+        "titulo": "Produtos bancários e serviços financeiros",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Noções de cartões de crédito e débito, crédito direto ao consumidor, crédito rural, poupança, capitalização, previdência, consórcio, investimentos e seguros."
+      },
+      {
+        "titulo": "Mercado bancário: tesouraria, varejo e recuperação de crédito",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Mercado bancário: Operações de tesouraria, varejo bancário e recuperação de crédito."
+      },
+      {
+        "titulo": "Garantias do Sistema Financeiro Nacional",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Garantias do Sistema Financeiro Nacional: aval; fiança; penhor mercantil; alienação fiduciária; hipoteca; fianças bancárias."
+      },
+      {
+        "titulo": "Lavagem de dinheiro: conceito e etapas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Crime de lavagem de dinheiro: conceito e etapas;"
+      },
+      {
+        "titulo": "Lei nº 9.613/1998 – lavagem de dinheiro",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei nº 9.613/98 e suas alterações;"
+      },
+      {
+        "titulo": "Circular nº 3.978/2020",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Circular nº 3.978, de 23 de janeiro de 2020"
+      },
+      {
+        "titulo": "Carta Circular nº 4.001/2020",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Carta Circular nº 4.001, de 29 de janeiro de 2020 e suas alterações."
+      },
+      {
+        "titulo": "Lei Complementar nº 105/2001 – sigilo bancário",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Sigilo Bancário: Lei Complementar nº 105/2001 e suas alterações."
+      },
+      {
+        "titulo": "Lei nº 13.709/2018 – Lei Geral de Proteção de Dados",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Lei Geral de Proteção de Dados (LGPD): Lei nº 13.709, de 14 de agosto de 2018 e suas alterações."
+      },
+      {
+        "titulo": "Lei nº 12.846/2013 – legislação anticorrupção",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Legislação anticorrupção: Lei nº 12.846/2013"
+      },
+      {
+        "titulo": "Decreto nº 11.129/2022",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Decreto nº 11.129/2022."
+      },
+      {
+        "titulo": "Resolução CMN nº 4.893/2021 – segurança cibernética",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Segurança cibernética: Resolução CMN nº 4.893, de 26 de fevereiro de 2021."
+      },
+      {
+        "titulo": "Política de Responsabilidade Socioambiental do Banco do Brasil",
+        "tipo": "documento",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Política de Responsabilidade Socioambiental do Banco do Brasil"
+      },
+      {
+        "titulo": "Mercados financeiro, monetário, de crédito, de capitais e interbancário",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Mercado financeiro e seus desdobramentos (mercados monetário, de crédito, de capitais e cambial). / Operações no mercado interbancário."
+      },
+      {
+        "titulo": "Moeda, política monetária, SELIC e curva de juros",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Moeda e política monetária: Políticas monetárias convencionais e não-convencionais (Quantitative Easing); Taxa SELIC e operações compromissadas / Taxas de juros de curto prazo e a curva de juros; taxas de juros nominais e reais."
+      },
+      {
+        "titulo": "Mercado de câmbio, regimes e taxas cambiais",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Noções de Mercado de Câmbio: Instituições autorizadas a operar e operações básicas. / Regimes de taxas de câmbio fixas, flutuantes e regimes intermediários."
+      },
+      {
+        "titulo": "Taxas de câmbio, comércio exterior e fluxo de capitais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Taxas de câmbio nominais e reais; / Impactos das taxas de câmbio sobre as exportações e importações."
+      },
+      {
+        "titulo": "Autorregulação bancária, ética e Código de Ética do Banco do Brasil",
+        "tipo": "documento",
+        "prioridade": "media",
+        "trecho_do_edital": "Autorregulação bancária. / Ética aplicada: ética, moral, valores e virtudes; noções de ética empresarial e profissional. A gestão da ética nas empresas públicas e privadas. Código de Ética do Banco do Brasil"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "ti": {
+    "materia": "Tecnologia da Informação (Agente de Tecnologia; 35 questões, a maior parte da prova)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1304,
+    "assuntos": [
+      {
+        "titulo": "Aprendizagem de máquina e processamento de linguagem natural",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Aprendizagem de máquina: Fundamentos básicos; Noções de algoritmos de aprendizado supervisionados e não supervisionados; Noções de processamento de linguagem natural"
+      },
+      {
+        "titulo": "Conceitos de banco de dados e SGBD",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Conceitos de banco de dados e sistemas gerenciadores de bancos de dados (SGBD)"
+      },
+      {
+        "titulo": "Modelagem conceitual de dados e entidade-relacionamento",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Modelagem conceitual de dados (a abordagem entidade-relacionamento)"
+      },
+      {
+        "titulo": "Modelo relacional, normalização e PostgreSQL",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Modelo relacional de dados (conceitos básicos, normalização); Postgre-SQL"
+      },
+      {
+        "titulo": "NoSQL, bancos orientados a diferentes modelos, MongoDB e SQL2008",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Banco de dados NoSQL (conceitos básicos, bancos orientados a grafos, colunas, chave/valor e documentos); MongoDB; linguagem SQL2008"
+      },
+      {
+        "titulo": "Data Warehouse e dados multidimensionais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Data Warehouse (modelagem conceitual para data warehouses, dados multidimensionais)"
+      },
+      {
+        "titulo": "Big data e preparação e apresentação de dados",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Big data: Fundamentos; Técnicas de preparação e apresentação de dados"
+      },
+      {
+        "titulo": "Linguagens e frameworks para desenvolvimento mobile",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Desenvolvimento Mobile: linguagens/frameworks: Java/Kotlin e Swift. React Native 0.59"
+      },
+      {
+        "titulo": "Sistemas Android e iOS",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Sistemas Android api 30 e iOS xCode 10"
+      },
+      {
+        "titulo": "Estruturas de dados, busca, ordenação e algoritmos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Busca sequencial e busca binária sobre arrays; Ordenação (métodos da bolha, ordenação por seleção, ordenação por inserção), lista encadeada, pilha, fila e noções sobre árvore binária"
+      },
+      {
+        "titulo": "Ansible",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Ferramentas e Linguagens de Programação para manipulação de dados: Ansible"
+      },
+      {
+        "titulo": "Java SE 11, Java EE 8 e TypeScript 4.0",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Java (SE 11 e EE 8); TypeScript 4.0"
+      },
+      {
+        "titulo": "Python para IA, aprendizado de máquina e Analytics",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Python 3.9.X aplicada para IA/ML e Analytics (bibliotecas Pandas, NumPy, SciPy, Matplotlib e Scikit-learn)"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "matfin": {
+    "materia": "Matemática Financeira (Agente Comercial)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 528,
+    "assuntos": [
+      {
+        "titulo": "Valor do dinheiro no tempo",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "O conceito do valor do dinheiro no tempo"
+      },
+      {
+        "titulo": "Capital, juros e taxas de juros",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Capital, juros, taxas de juros"
+      },
+      {
+        "titulo": "Capitalização e regimes de capitalização",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Capitalização, regimes de capitalização"
+      },
+      {
+        "titulo": "Fluxos de caixa e equivalência financeira",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fluxos de caixa e diagramas de fluxo de caixa; Equivalência financeira"
+      },
+      {
+        "titulo": "Juros simples",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Cálculo do montante, dos juros, da taxa de juros, do principal e do prazo da operação financeira"
+      },
+      {
+        "titulo": "Juros compostos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Cálculo do montante, dos juros, da taxa de juros, do principal e do prazo da operação financeira"
+      },
+      {
+        "titulo": "Sistemas de amortização: Price e SAC",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Sistemas de amortização - Sistema price; Sistema SAC"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "info": {
+    "materia": "Conhecimentos de Informática (Agente Comercial)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1270,
+    "assuntos": [
+      {
+        "titulo": "Windows 10 e ambiente Linux SUSE SLES 15 SP2",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Noções de sistemas operacionais – Windows 10 (32-64 bits) e ambiente Linux (SUSE SLES 15 SP2)"
+      },
+      {
+        "titulo": "Microsoft Office O365: Word, Excel e PowerPoint",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Edição de textos, planilhas e apresentações (ambientes Microsoft Office – Word, Excel e PowerPoint - versão O365)."
+      },
+      {
+        "titulo": "Segurança da informação: fundamentos e mecanismos",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Segurança da informação: fundamentos, conceitos e mecanismos de segurança."
+      },
+      {
+        "titulo": "Proteção de estações de trabalho",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Proteção de estações de trabalho: Controle de dispostivos USB, hardening, antimalware e firewall pessoal."
+      },
+      {
+        "titulo": "Organização e gerenciamento de informações, arquivos, pastas e programas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Conceitos de organização e de gerenciamento de informações, arquivos, pastas e programas."
+      },
+      {
+        "titulo": "Redes de computadores, Internet e intranet",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Redes de computadores: Conceitos básicos, ferramentas, aplicativos e procedimentos de Internet e intranet."
+      },
+      {
+        "titulo": "Navegadores Web e pesquisa na Web",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Navegador Web (Microsoft Edge versão 91 e Mozilla Firefox versão 78 ESR), busca e pesquisa na Web."
+      },
+      {
+        "titulo": "Correio eletrônico, grupos de discussão, fóruns e wikis",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Correio eletrônico, grupos de discussão, fóruns e wikis."
+      },
+      {
+        "titulo": "Redes sociais",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Redes Sociais (Twitter, Facebook, Linkedin, WhatsApp, YouTube, Instagram e Telegram)."
+      },
+      {
+        "titulo": "Sistemas de suporte à decisão e inteligência de negócio",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Visão geral sobre sistemas de suporte à decisão e inteligência de negócio."
+      },
+      {
+        "titulo": "Fundamentos de análise de dados",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Fundamentos sobre análise de dados."
+      },
+      {
+        "titulo": "Educação a distância",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Conceitos de educação a distância."
+      },
+      {
+        "titulo": "Tecnologias e ferramentas multimídia para áudio e vídeo",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Conceitos de tecnologias e ferramentas multimídia, de reprodução de áudio e vídeo."
+      },
+      {
+        "titulo": "Ferramentas de produtividade e trabalho a distância",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Ferramentas de produtividade e trabalho a distância (Microsoft Teams, Cisco Webex, Google Hangout, Google Drive e Skype)."
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  },
+  "vendas": {
+    "materia": "Vendas e Negociação (Agente Comercial)",
+    "model": "gpt-6-luna",
+    "prompt": "estruturar_edital@1",
+    "chars": 1417,
+    "assuntos": [
+      {
+        "titulo": "Estratégia empresarial e segmentação de mercado",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Noções de estratégia empresarial: análise de mercado, forças competitivas, imagem institucional, identidade e posicionamento 2 – Segmentação de mercado."
+      },
+      {
+        "titulo": "Valor percebido pelo cliente e experiência do cliente",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Ações para aumentar o valor percebido pelo cliente. 4 – Gestão da experiência do cliente."
+      },
+      {
+        "titulo": "Aprendizagem e sustentabilidade organizacional",
+        "tipo": "conteudo",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Aprendizagem e sustentabilidade organizacional."
+      },
+      {
+        "titulo": "Características e qualidade dos serviços",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Características dos serviços: intangibilidade, inseparabilidade, variabilidade e perecibilidade. 7 - Gestão da qualidade em serviços."
+      },
+      {
+        "titulo": "Marketing digital e técnicas de atração de clientes",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Noções de marketing digital: geração de leads; técnica de copywriting; gatilhos mentais; Inbound marketing."
+      },
+      {
+        "titulo": "Padrões de atendimento e canais remotos de vendas",
+        "tipo": "conteudo",
+        "prioridade": "media",
+        "trecho_do_edital": "Padrões de qualidade no atendimento aos clientes. 12 - Utilização de canais remotos para vendas."
+      },
+      {
+        "titulo": "Comportamento do consumidor, vendas e negociação",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Comportamento do consumidor e sua relação com vendas e negociação."
+      },
+      {
+        "titulo": "Política de Relacionamento com o Cliente – Resolução nº 4.949/2021",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Política de Relacionamento com o Cliente: Resolução nº 4.949, de 30 de setembro de 2021."
+      },
+      {
+        "titulo": "Ouvidoria nas instituições financeiras – Resolução CMN nº 4.860/2020",
+        "tipo": "lei",
+        "prioridade": "media",
+        "trecho_do_edital": "Resolução CMN nº 4.860, de 23 de outubro de 2020 que dispõe sobre a constituição e o funcionamento de componente organizacional de ouvidoria"
+      },
+      {
+        "titulo": "Lei Brasileira de Inclusão – Lei nº 13.146/2015",
+        "tipo": "lei",
+        "prioridade": "baixa",
+        "trecho_do_edital": "Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência): Lei nº 13.146, de 06 de julho de 2015."
+      },
+      {
+        "titulo": "Código de Defesa do Consumidor – Lei nº 8.078/1990",
+        "tipo": "lei",
+        "prioridade": "alta",
+        "trecho_do_edital": "Código de Proteção e Defesa do Consumidor: Lei nº 8.078/1990 (versão atualizada)."
+      },
+      {
+        "titulo": "Técnicas de vendas e ética profissional em vendas",
+        "tipo": "conteudo",
+        "prioridade": "alta",
+        "trecho_do_edital": "Técnicas de vendas: da pré-abordagem ao pós-vendas"
+      }
+    ],
+    "descartados": [],
+    "bibliografia": []
+  }
+}

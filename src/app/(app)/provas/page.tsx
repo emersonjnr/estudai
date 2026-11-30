@@ -28,7 +28,8 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
     : { data: null };
   const career = (cat?.positions as unknown as { careers: { slug: string } } | null)?.careers.slug ?? "educacao";
   const { byArea, exams, totals } = await pastOverview();
-  const order = AREAS_BY_CAREER[career] ?? AREAS_BY_CAREER.educacao;
+  const profile = career === "bancaria" && /tecnologia/i.test(exam.title) ? "bancaria_ti" : career;
+  const order = AREAS_BY_CAREER[profile] ?? AREAS_BY_CAREER.educacao;
   const areas = [...order, ...(Object.keys(AREAS) as Area[]).filter((a) => !order.includes(a))].filter((a) => (byArea.get(a) ?? 0) > 0);
   const total = [...byArea.values()].reduce((s, n) => s + n, 0);
   const pct = totals.answered ? Math.round((totals.correct / totals.answered) * 100) : 0;

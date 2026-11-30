@@ -1,0 +1,54 @@
+{
+  "concurso": "Banco do Brasil – Seleção Externa 2022/001 (Cesgranrio) – Escriturário",
+  "fonte": {
+    "edital": "https://www.bb.com.br/docs/portal/dipes/Edital-de-Abertura-de-Selecao-Externa-2022-01.pdf",
+    "conferido_a_mao": "itens 2.1.2 (remuneração R$ 3.622,23), 7.1 (Agente de Tecnologia), 7.2 (Agente Comercial), 7.3 (redação), 8.1 (5 horas) e Anexo III"
+  },
+  "base_slug": "bb-2022-escriturario-agente-comercial",
+  "nota": "Estrutura e conteúdo conferidos no edital 2022/001 (Cesgranrio), o último publicado: 70 questões de 5 alternativas, 100 pontos, 5 horas com a redação. Para passar: 50% do total, 50% dos Conhecimentos Básicos e 50% dos Específicos, sem zerar nenhuma disciplina; redação dissertativo-argumentativa (mínimo 70 de 100). Novo concurso previsto, sem edital publicado: quando sair, conferimos de novo.",
+  "prova": {
+    "options_count": 5,
+    "duration_minutes": 300,
+    "min_score_pct": 50,
+    "regra_minima": "50% do total, 50% dos Conhecimentos Básicos e 50% dos Específicos; não zerar nenhuma disciplina",
+    "essay": {
+      "tipo": "dissertativo-argumentativo",
+      "pontos": 100,
+      "minimo": 70,
+      "criterios": [
+        "adequação ao tema proposto",
+        "adequação ao tipo de texto solicitado",
+        "emprego apropriado de mecanismos de coesão (referenciação, sequenciação e demarcação das partes do texto)",
+        "capacidade de selecionar, organizar e relacionar de forma coerente argumentos pertinentes ao tema",
+        "pleno domínio da modalidade escrita da norma-padrão"
+      ],
+      "nota_zero": "fugir ao tipo dissertativo-argumentativo ou ao tema; texto não articulado (desenhos, palavras soltas, versos); identificação do candidato; escrita a lápis",
+      "observacao": "só é corrigida a redação de quem fica até o triplo de vagas + cadastro reserva na 1ª etapa"
+    },
+    "parts": [
+      { "name": "Língua Portuguesa", "questions": 10, "weight": 1.5, "sections": ["lp"] },
+      { "name": "Língua Inglesa", "questions": 5, "weight": 1, "sections": ["ing"] },
+      { "name": "Matemática", "questions": 5, "weight": 1.5, "sections": ["mat"] },
+      { "name": "Atualidades do Mercado Financeiro", "questions": 5, "weight": 1, "sections": ["atual"] },
+      { "name": "Matemática Financeira", "questions": 5, "weight": 1.5, "sections": ["matfin"] },
+      { "name": "Conhecimentos Bancários", "questions": 10, "weight": 1.5, "sections": ["banc"] },
+      { "name": "Conhecimentos de Informática", "questions": 15, "weight": 1.5, "sections": ["info"] },
+      { "name": "Vendas e Negociação", "questions": 15, "weight": 1.5, "sections": ["vendas"] }
+    ]
+  },
+  "exams": [
+    { "slug": "bb-2022-escriturario-agente-comercial", "title": "Banco do Brasil – Escriturário (Agente Comercial)", "especifico": "vendas", "vacancies": 4000, "salary_cents": 362223 }
+  ],
+  "sections": [
+    { "key": "lp", "prefix": "bb22-lp", "materia": "Língua Portuguesa (comum a Agente Comercial e Agente de Tecnologia)", "start": "LÍNGUA PORTUGUESA:", "end": "LÍNGUA INGLESA:" },
+    { "key": "ing", "prefix": "bb22-ing", "materia": "Língua Inglesa (comum)", "start": "LÍNGUA INGLESA:", "end": "MATEMÁTICA:1" },
+    { "key": "mat", "prefix": "bb22-mat", "materia": "Matemática (comum)", "start": "MATEMÁTICA:1", "end": "ATUALIDADES DO MERCADO FINANCEIRO:" },
+    { "key": "atual", "prefix": "bb22-atual", "materia": "Atualidades do Mercado Financeiro (comum)", "start": "ATUALIDADES DO MERCADO FINANCEIRO:", "end": "ESCRITURÁRIO - NOME DE RELACIONAMENTO: AGENTE DE TECNOLOGIA\nCONHECIMENTOS ESPECÍFICOS" },
+    { "key": "prob", "prefix": "bb22-prob", "materia": "Probabilidade e Estatística (Agente de Tecnologia)", "start": "PROBABILIDADE E ESTATÍSTICA:", "end": "CONHECIMENTOS BANCÁRIOS:" },
+    { "key": "banc", "prefix": "bb22-banc", "materia": "Conhecimentos Bancários (mesmo conteúdo para Agente Comercial e Agente de Tecnologia)", "start": "CONHECIMENTOS BANCÁRIOS:", "end": "TECNOLOGIA DA INFORMAÇÃO:" },
+    { "key": "ti", "prefix": "bb22-ti", "materia": "Tecnologia da Informação (Agente de Tecnologia; 35 questões, a maior parte da prova)", "start": "TECNOLOGIA DA INFORMAÇÃO:", "end": "ESCRITURÁRIO - NOME DE RELACIONAMENTO: AGENTE COMERCIAL" },
+    { "key": "matfin", "prefix": "bb22-matfin", "materia": "Matemática Financeira (Agente Comercial)", "start": "MATEMÁTICA FINANCEIRA:", "end": "CONHECIMENTOS BANCÁRIOS:" },
+    { "key": "info", "prefix": "bb22-info", "materia": "Conhecimentos de Informática (Agente Comercial)", "start": "CONHECIMENTOS DE INFORMÁTICA:", "end": "VENDAS E NEGOCIAÇÃO:" },
+    { "key": "vendas", "prefix": "bb22-vendas", "materia": "Vendas e Negociação (Agente Comercial)", "start": "VENDAS E NEGOCIAÇÃO:", "end": "" }
+  ]
+}

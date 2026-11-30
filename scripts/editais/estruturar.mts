@@ -23,7 +23,9 @@ if (!cfgPath || !textPath) throw new Error("uso: estruturar.mts <config.json> <t
 const cfg: Cfg = JSON.parse(await readFile(cfgPath, "utf8"));
 const text = await readFile(textPath, "utf8");
 const outPath = cfgPath.replace(/\.config\.json$/, ".assuntos.json");
-const out: Record<string, unknown> = await readFile(outPath, "utf8").then(JSON.parse).catch(() => ({}));
+const out: Record<string, unknown> = await readFile(outPath, "utf8")
+  .then(JSON.parse)
+  .catch(() => ({}));
 
 /**
  * Normaliza para comparar trechos: só letras e números (sem acento, espaço, pontuação nem hifenização de PDF),
@@ -39,7 +41,14 @@ const norm = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "");
 type Saved = { assuntos: { trecho_do_edital: string }[]; descartados: { trecho_do_edital: string }[] };
-const grounded = (hay: string) => (t: { trecho_do_edital: string }) => norm(t.trecho_do_edital).length >= 8 && hay.includes(norm(t.trecho_do_edital));
+// O modelo às vezes junta dois trechos do edital com " / " ou "…": cada pedaço precisa estar no texto.
+const grounded = (hay: string) => (t: { trecho_do_edital: string }) => {
+  const pieces = t.trecho_do_edital
+    .split(/\s+\/\s+|…|\.\.\./)
+    .map(norm)
+    .filter((p) => p.length > 0);
+  return pieces.length > 0 && norm(t.trecho_do_edital).length >= 8 && pieces.every((p) => p.length >= 4 && hay.includes(p));
+};
 
 function slice(sec: Section) {
   const a = text.indexOf(sec.start);
@@ -47,7 +56,10 @@ function slice(sec: Section) {
   const b = sec.end ? text.indexOf(sec.end, a + sec.start.length) : text.length;
   if (b < 0) throw new Error(`fim não achado: ${sec.key} (${sec.end})`);
   // Tira rodapés ("Página N de M" ou só o número da página) que caem no meio do conteúdo.
-  return text.slice(a, b).replace(/^(Página \d+ de \d+|\d{1,3})[ \t]*\r?\n/gm, "").trim();
+  return text
+    .slice(a, b)
+    .replace(/^(Página \d+ de \d+|\d{1,3})[ \t]*\r?\n/gm, "")
+    .trim();
 }
 
 let cost = 0;
@@ -68,7 +80,9 @@ for (const sec of cfg.sections) {
   // Já feita: pula (para refazer, rode com --so <chave>).
   if (!only && out[sec.key] && !process.argv.includes("--seco")) continue;
   if (process.argv.includes("--seco")) {
-    console.log(`${sec.key}: ${body.length} caracteres · começa "${body.slice(0, 50).replace(/\n/g, " ")}" · termina "${body.slice(-50).replace(/\n/g, " ")}"`);
+    console.log(
+      `${sec.key}: ${body.length} caracteres · começa "${body.slice(0, 50).replace(/\n/g, " ")}" · termina "${body.slice(-50).replace(/\n/g, " ")}"`,
+    );
     continue;
   }
   const r = await runTask({
@@ -81,7 +95,15 @@ for (const sec of cfg.sections) {
   cost += r.usage.costUsd;
   const ok = r.data.assuntos.filter(grounded(norm(body)));
   const dropped = r.data.assuntos.filter((t) => !ok.includes(t));
-  out[sec.key] = { materia: sec.materia, model: r.model, prompt: prompt.VERSION, chars: body.length, assuntos: ok, descartados: dropped, bibliografia: r.data.bibliografia };
+  out[sec.key] = {
+    materia: sec.materia,
+    model: r.model,
+    prompt: prompt.VERSION,
+    chars: body.length,
+    assuntos: ok,
+    descartados: dropped,
+    bibliografia: r.data.bibliografia,
+  };
   console.log(`${sec.key}: ${body.length} caracteres → ${ok.length} assuntos (${dropped.length} descartados) · US$ ${r.usage.costUsd.toFixed(4)}`);
   await writeFile(outPath, JSON.stringify(out, null, 2) + "\n");
 }

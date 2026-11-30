@@ -1,13 +1,73 @@
 {
-  "$comment": "Mutirão Banco do Brasil – Escriturário (Cesgranrio, 5 alternativas). Rodar: npm run questions:mutirao -- --plano referencias/mutirao-bb.json",
+  "$comment": "Mutirão Banco do Brasil (Cesgranrio, 5 alternativas), assuntos do edital oficial 2022/001. Rodar: npm run questions:mutirao -- --plano referencias/mutirao-bb.json",
   "banca": "cesgranrio",
   "lotes": [
-    { "ref": "referencias/leis/bb-lei-9613-lavagem.txt", "topico": "bb-banc-lavagem-dinheiro", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "direta"] },
-    { "ref": "referencias/leis/bb-lei-4595-sfn.txt", "topico": "bb-banc-sfn", "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"] },
-    { "ref": "referencias/leis/bb-lgpd-1-7.txt", "topico": "bb-banc-lgpd-seguranca", "estilos": ["lacuna_lei", "incorreta", "proposicoes", "direta"] },
-    { "ref": "referencias/leis/bb-cdc-bancario.txt", "topico": "bb-banc-cdc-etica", "estilos": ["incorreta", "direta", "lacuna_lei"] },
-    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-juros-taxas", "estilos": ["direta", "incorreta", "proposicoes", "direta"] },
-    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-descontos-rendas", "estilos": ["direta", "incorreta", "direta"] },
-    { "ref": "referencias/conteudos/bb-matematica-financeira.txt", "topico": "bb-matfin-amortizacao-vpl-tir", "estilos": ["direta", "proposicoes", "incorreta"] }
+    {
+      "ref": "referencias/leis/bb-lei-9613-lavagem.txt",
+      "topico": "bb22-banc-lei-n-9-613-1998-lavagem-de-dinheiro",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/bb-lei-4595-sfn.txt",
+      "topico": "bb22-banc-sistema-financeiro-nacional-estrutura-orgaos-e-instituicoes",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/bb-lgpd-1-7.txt",
+      "topico": "bb22-banc-lei-n-13-709-2018-lei-geral-de-protecao-de-dados",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/bb-cdc-bancario.txt",
+      "topico": "bb22-vendas-codigo-de-defesa-do-consumidor-lei-n-8-078-1990",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "lacuna_lei"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-matematica-financeira.txt",
+      "topico": "bb22-matfin-capital-juros-e-taxas-de-juros",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-matematica-financeira.txt",
+      "topico": "bb22-matfin-fluxos-de-caixa-e-equivalencia-financeira",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-matematica-financeira.txt",
+      "topico": "bb22-matfin-sistemas-de-amortizacao-price-e-sac",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    }
   ]
 }
