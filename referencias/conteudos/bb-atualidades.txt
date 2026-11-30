@@ -1,0 +1,57 @@
+ATUALIDADES DO MERCADO FINANCEIRO PARA O BANCO DO BRASIL (CESGRANRIO) — REFERÊNCIA DE ESTUDO
+Conceitos dos assuntos do edital 2022/001. Texto conceitual: datas e números só quando consolidados.
+
+1. FUNÇÕES DA MOEDA
+- Meio de troca: a moeda é aceita em pagamento de bens e serviços, eliminando a necessidade de "dupla coincidência de desejos" do escambo.
+- Unidade de conta (medida de valor): os preços de todos os bens são expressos na mesma unidade, o que permite compará-los.
+- Reserva de valor: a moeda permite guardar poder de compra para usar no futuro; a inflação corrói essa função.
+- Moeda fiduciária: seu valor vem da confiança e da imposição legal (curso forçado), não de um lastro em metal. No Brasil, a emissão de papel-moeda e moeda metálica é de competência do Banco Central.
+
+2. BANCOS NA ERA DIGITAL: INTERNET BANKING E MOBILE BANKING
+- Internet banking: acesso aos serviços bancários por navegador (computador). Mobile banking: acesso por aplicativo no celular, hoje o principal canal de transações dos clientes.
+- Vantagens: atendimento 24 horas, menor custo por transação para o banco, comodidade para o cliente. Desafios: segurança (golpes de engenharia social, phishing, roubo de credenciais) e inclusão de quem tem pouco acesso à internet.
+- Segurança: autenticação em mais de um fator (senha + dispositivo cadastrado ou biometria), limites de transação e monitoramento de comportamento atípico.
+
+3. TRANSFORMAÇÃO DIGITAL NO SISTEMA FINANCEIRO
+- Uso de tecnologia (nuvem, dados, inteligência artificial, APIs) para mudar produtos, processos e a relação com o cliente, e não só para digitalizar o que já existia.
+- Exemplos: abertura de conta pelo celular, concessão de crédito com análise automatizada de dados, atendimento por assistentes virtuais, pagamentos instantâneos.
+- A agência física perde peso nas transações simples e passa a focar em consultoria e negócios mais complexos.
+
+4. SEGMENTAÇÃO E INTERAÇÕES DIGITAIS
+- Segmentação: dividir os clientes em grupos com necessidades parecidas (renda, idade, perfil de consumo, pessoa física ou jurídica) para oferecer produtos e atendimento adequados a cada grupo.
+- Interações digitais: o relacionamento acontece em vários canais (aplicativo, site, redes sociais, chat). Estratégia omnicanal: os canais são integrados, e o cliente começa uma operação num canal e termina em outro sem recomeçar.
+- O uso de dados para personalizar ofertas deve respeitar a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), com base legal e transparência.
+
+5. ARRANJOS DE PAGAMENTO E SISTEMA DE PAGAMENTOS INSTANTÂNEOS (PIX)
+- Arranjo de pagamento: conjunto de regras e procedimentos que disciplina um serviço de pagamento ao público (por exemplo, as regras de uma bandeira de cartão). Instituição de pagamento: empresa que presta serviços de pagamento dentro de um arranjo (emitir moeda eletrônica, credenciar estabelecimentos etc.).
+- Pix: meio de pagamento instantâneo criado e gerido pelo Banco Central do Brasil, lançado em novembro de 2020. Funciona 24 horas por dia, 7 dias por semana, inclusive feriados, e a transferência é concluída em poucos segundos.
+- Chaves Pix: CPF ou CNPJ, e-mail, número de celular ou chave aleatória, que identificam a conta de destino sem precisar dos dados de agência e conta.
+- Pagamento por QR Code (estático ou dinâmico) e por "copia e cola".
+- Para pessoas físicas, enviar e receber Pix em transferências e compras é, em regra, gratuito; empresas podem ser tarifadas.
+- Mecanismos de segurança: limites por horário, Mecanismo Especial de Devolução (MED) para casos de fraude, e o Diretório de Identificadores de Contas Transacionais (DICT), base de chaves gerida pelo Banco Central.
+
+6. OPEN BANKING (OPEN FINANCE), NOVOS MODELOS DE NEGÓCIO E FINTECHS
+- Open banking (no Brasil, ampliado para Open Finance): compartilhamento padronizado de dados e serviços entre instituições financeiras, por meio de APIs, sempre com o consentimento do cliente. O cliente escolhe quais dados compartilhar, com quem e por quanto tempo, e pode revogar o consentimento.
+- Objetivos: aumentar a concorrência, permitir ofertas mais adequadas (por exemplo, crédito mais barato a partir do histórico do cliente em outro banco) e facilitar a portabilidade.
+- Fintechs: empresas que usam tecnologia intensiva para oferecer serviços financeiros (pagamentos, crédito, investimentos, seguros — estas chamadas insurtechs). No Brasil, existem fintechs de crédito reguladas pelo Banco Central, como a Sociedade de Crédito Direto (SCD), que empresta com recursos próprios, e a Sociedade de Empréstimo entre Pessoas (SEP), que faz a intermediação de empréstimos entre pessoas.
+- Novos modelos: banco como plataforma (Banking as a Service), em que a instituição oferece sua infraestrutura para outras empresas criarem produtos financeiros.
+
+7. MARKETPLACE
+- Marketplace: plataforma digital que reúne vários vendedores e compradores num mesmo ambiente; o dono da plataforma intermedia e geralmente cobra comissão.
+- No setor financeiro: marketplaces de produtos financeiros, em que o cliente compara e contrata produtos de várias instituições (investimentos, seguros, crédito); bancos também oferecem em seus aplicativos produtos e serviços de parceiros não financeiros.
+
+8. CORRESPONDENTES BANCÁRIOS
+- Empresas contratadas por instituições financeiras para prestar, em nome delas, serviços como recebimento de pagamentos, saques, depósitos e encaminhamento de propostas de crédito (por exemplo, casas lotéricas, agências dos Correios e redes de varejo).
+- A instituição contratante é responsável pelos serviços prestados pelo correspondente perante os clientes e o Banco Central.
+- Importância: levar serviços bancários a localidades sem agência, ampliando a inclusão financeira.
+
+9. DINHEIRO DIGITAL, BLOCKCHAIN, BITCOIN E CRIPTOMOEDAS
+- Blockchain: registro distribuído (um livro-razão compartilhado entre muitos computadores) em que as transações são agrupadas em blocos encadeados por criptografia; alterar um bloco antigo exigiria refazer todos os seguintes, o que torna o registro praticamente imutável.
+- Bitcoin: primeira criptomoeda, proposta em 2008 por um autor sob o pseudônimo Satoshi Nakamoto; emissão descentralizada, sem banco central, com quantidade máxima prevista de 21 milhões de unidades.
+- Criptomoedas não são moeda de curso legal no Brasil: ninguém é obrigado a aceitá-las; seu preço costuma ser muito volátil, o que limita a função de reserva de valor.
+- Stablecoins: criptoativos que buscam manter valor estável, atrelado a uma moeda ou ativo.
+- Moeda digital de banco central (CBDC): versão digital da moeda oficial, emitida pelo próprio banco central, diferente das criptomoedas descentralizadas.
+
+10. SISTEMA DE BANCOS-SOMBRA (SHADOW BANKING)
+- Atividades de intermediação de crédito (captar recursos e emprestar) feitas por entidades fora do sistema bancário tradicional e da regulação bancária completa, como certos fundos, veículos de securitização e empresas financeiras não bancárias.
+- Riscos: menor transparência, ausência de garantias como o seguro de depósitos e de acesso a liquidez do banco central; em crises, saques em massa nessas entidades podem contaminar o sistema. O tema ganhou destaque após a crise financeira de 2008.

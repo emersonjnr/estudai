@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PRECISAO } from "./shared";
 
-export const VERSION = "gerar_questoes@2";
+export const VERSION = "gerar_questoes@3";
 
 export const ESTILOS = ["proposicoes", "incorreta", "situacao_sala", "lacuna_lei", "direta"] as const;
 export type Estilo = (typeof ESTILOS)[number];
@@ -64,13 +64,22 @@ Regras:
 - Se a referência não permitir uma questão segura, não invente: explique em "avisos" e marque confianca "baixa".`;
 }
 
-export function buildInput(p: { topico: string; referencia: string; estilos: Estilo[] }): string {
+export function buildInput(p: { topico: string; referencia: string; estilos: Estilo[]; exemplos?: string }): string {
   return `Tópico: ${p.topico}
 
 Referência (única fonte permitida):
 <referencia>
 ${p.referencia}
 </referencia>
-
+${
+  p.exemplos
+    ? `
+Questões reais de provas anteriores, SÓ como modelo de formato, tamanho e dificuldade (não copie, não tire fatos delas; os fatos vêm só da referência):
+<exemplos>
+${p.exemplos.replaceAll("</exemplos>", "")}
+</exemplos>
+`
+    : ""
+}
 Gere ${p.estilos.length} questão(ões), uma de cada estilo, nesta ordem: ${p.estilos.join(", ")}.`;
 }

@@ -1,0 +1,63 @@
+MATEMÁTICA PARA O BANCO DO BRASIL – AGENTE DE TECNOLOGIA (CESGRANRIO) — REFERÊNCIA DE ESTUDO
+Conceitos, fórmulas e exemplos resolvidos dos assuntos do edital 2022/001.
+
+1. NOÇÕES DE CONJUNTOS
+- União (A ∪ B): elementos que estão em A ou em B. Interseção (A ∩ B): elementos que estão em A e em B. Diferença (A − B): elementos de A que não estão em B. Complementar de A em relação ao universo U: elementos de U fora de A.
+- Número de elementos da união: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).
+- Exemplo: numa agência, 60 clientes têm cartão de crédito, 45 têm investimento e 20 têm os dois. Clientes com pelo menos um dos produtos: 60 + 45 − 20 = 85. Só cartão: 60 − 20 = 40.
+- Um conjunto com n elementos tem 2^n subconjuntos. Exemplo: {a, b, c} tem 2³ = 8 subconjuntos.
+
+2. NÚMEROS INTEIROS, RACIONAIS E REAIS; PROBLEMAS DE CONTAGEM
+- Naturais (0, 1, 2…), inteiros (… −2, −1, 0, 1, 2 …), racionais (podem ser escritos como fração a/b, com b ≠ 0, incluindo decimais finitos e dízimas periódicas), irracionais (decimais infinitos não periódicos, como √2 e π) e reais (racionais e irracionais).
+- MMC e MDC: o MMC resolve problemas de eventos que se repetem e coincidem; o MDC resolve problemas de dividir em partes iguais do maior tamanho possível. Exemplo: dois sistemas fazem backup a cada 12 e a cada 18 minutos; começando juntos, voltam a coincidir em MMC(12, 18) = 36 minutos.
+- Princípio fundamental da contagem: se uma escolha tem m opções e outra, independente, tem n opções, há m × n combinações. Exemplo: senha com 2 letras (26 opções cada) seguidas de 3 algarismos (10 opções cada): 26 × 26 × 10 × 10 × 10 = 676.000.
+- Permutação de n elementos distintos: n! (fatorial). Exemplo: ordenar 4 processos: 4! = 24.
+- Arranjo (a ordem importa): A(n, p) = n! / (n − p)!. Exemplo: escolher presidente e vice entre 5 pessoas: 5 × 4 = 20.
+- Combinação (a ordem não importa): C(n, p) = n! / [p! (n − p)!]. Exemplo: escolher 3 analistas entre 6 para uma comissão: C(6, 3) = 20.
+
+3. RAZÕES, PROPORÇÕES, DIVISÃO PROPORCIONAL, REGRA DE TRÊS E PORCENTAGEM
+- Razão entre a e b: a/b. Proporção: igualdade entre razões, a/b = c/d, em que a × d = b × c.
+- Divisão diretamente proporcional: dividir 900 em partes proporcionais a 2, 3 e 4: soma 9; cada unidade vale 100; partes 200, 300 e 400.
+- Divisão inversamente proporcional: as partes são proporcionais aos inversos (1/2, 1/3…).
+- Regra de três simples direta: grandezas que crescem juntas. Inversa: uma cresce e a outra diminui (ex.: mais servidores, menos tempo). Regra de três composta: analise cada grandeza em relação à incógnita.
+- Exemplo inverso: 4 servidores processam um lote em 6 horas; 6 servidores, com a mesma capacidade, levam 4 × 6 / 6 = 4 horas.
+- Porcentagem: x% = x/100. Aumento de p%: multiplicar por (1 + p/100). Desconto de p%: multiplicar por (1 − p/100).
+- Aumentos e descontos sucessivos se multiplicam: aumento de 10% seguido de desconto de 10% resulta em 1,10 × 0,90 = 0,99, ou seja, queda de 1%.
+- Exemplo: uma tarifa de R$ 40,00 subiu 15%: 40 × 1,15 = R$ 46,00.
+
+4. SEQUÊNCIAS, PROGRESSÕES ARITMÉTICAS E GEOMÉTRICAS
+- PA: cada termo é o anterior mais a razão r. Termo geral: aₙ = a₁ + (n − 1) r. Soma dos n primeiros termos: Sₙ = (a₁ + aₙ) n / 2.
+- Exemplo: um investidor deposita R$ 100 no 1º mês e aumenta R$ 20 por mês. No 10º mês: 100 + 9 × 20 = R$ 280. Total em 10 meses: (100 + 280) × 10 / 2 = R$ 1.900.
+- PG: cada termo é o anterior multiplicado pela razão q. Termo geral: aₙ = a₁ × q^(n − 1). Soma finita: Sₙ = a₁ (qⁿ − 1)/(q − 1), para q ≠ 1. Soma infinita, se |q| < 1: S = a₁ / (1 − q).
+- Exemplo: um número de usuários dobra a cada mês, começando com 500: no 5º mês, 500 × 2⁴ = 8.000.
+
+5. FUNÇÕES POLINOMIAIS, EXPONENCIAIS E LOGARÍTMICAS
+- Função afim f(x) = ax + b: gráfico é uma reta; a é a taxa de variação (inclinação) e b é o valor inicial. Exemplo: tarifa fixa de R$ 12 mais R$ 0,50 por transação: f(x) = 0,5x + 12.
+- Função quadrática f(x) = ax² + bx + c: gráfico é uma parábola; vértice em x = −b/(2a); se a > 0, o vértice é ponto de mínimo; se a < 0, de máximo. Raízes pela fórmula x = [−b ± √(b² − 4ac)] / (2a).
+- Função exponencial f(x) = a × bˣ: crescimento (b > 1) ou decaimento (0 < b < 1). Juros compostos são exponenciais: M = C (1 + i)ⁿ.
+- Logaritmo: log_b(a) = x significa bˣ = a. Propriedades: log(a × c) = log a + log c; log(a / c) = log a − log c; log(aⁿ) = n log a; mudança de base: log_b a = log a / log b.
+- Exemplo: em quantos períodos um capital dobra a 10% ao período? 1,1ⁿ = 2 → n = log 2 / log 1,1 ≈ 0,301 / 0,0414 ≈ 7,3 períodos.
+
+6. MATRIZES, DETERMINANTES E SISTEMAS LINEARES
+- Matriz m × n: m linhas e n colunas. Soma: elemento a elemento (mesma ordem). Produto A × B: existe se o número de colunas de A é igual ao número de linhas de B; o resultado tem as linhas de A e as colunas de B.
+- Determinante 2 × 2: det [[a, b], [c, d]] = ad − bc. Determinante 3 × 3: regra de Sarrus.
+- Propriedades: se uma linha é nula ou duas linhas são iguais (ou proporcionais), o determinante é zero; trocar duas linhas troca o sinal; multiplicar uma linha por k multiplica o determinante por k; det(A × B) = det A × det B.
+- Matriz inversível: existe a inversa se, e somente se, det ≠ 0.
+- Sistema linear: possível e determinado (uma solução; no sistema quadrado, det ≠ 0), possível e indeterminado (infinitas soluções) ou impossível (nenhuma).
+- Exemplo: x + y = 10 e x − y = 4 → somando, 2x = 14, x = 7, y = 3.
+
+7. LÓGICA PROPOSICIONAL
+- Proposição: frase declarativa que é verdadeira ou falsa (não é pergunta, ordem ou exclamação).
+- Conectivos: negação (¬p); conjunção (p ∧ q, "e": verdadeira só se ambas forem verdadeiras); disjunção (p ∨ q, "ou": falsa só se ambas forem falsas); disjunção exclusiva ("ou p ou q": verdadeira se exatamente uma for verdadeira); condicional (p → q, "se p, então q": falsa só quando p é verdadeira e q é falsa); bicondicional (p ↔ q, "se e somente se": verdadeira quando p e q têm o mesmo valor).
+- Equivalências: p → q equivale a ¬q → ¬p (contrapositiva) e a ¬p ∨ q.
+- Negações (De Morgan): ¬(p ∧ q) = ¬p ∨ ¬q; ¬(p ∨ q) = ¬p ∧ ¬q; ¬(p → q) = p ∧ ¬q.
+- Exemplo: a negação de "Se o cliente paga em dia, então recebe desconto" é "O cliente paga em dia e não recebe desconto".
+- Negação de quantificadores: a negação de "Todos os sistemas estão atualizados" é "Algum sistema não está atualizado"; a negação de "Nenhum cliente reclamou" é "Algum cliente reclamou".
+- Tautologia: proposição sempre verdadeira (ex.: p ∨ ¬p). Contradição: sempre falsa (ex.: p ∧ ¬p).
+- Tabela-verdade com n proposições simples tem 2ⁿ linhas.
+
+8. SISTEMA LEGAL DE MEDIDAS
+- Comprimento: 1 km = 1.000 m; 1 m = 100 cm = 1.000 mm. Área: 1 m² = 10.000 cm²; 1 km² = 1.000.000 m²; 1 hectare = 10.000 m². Volume: 1 m³ = 1.000 litros; 1 dm³ = 1 litro; 1 litro = 1.000 mL. Massa: 1 kg = 1.000 g; 1 tonelada = 1.000 kg.
+- Tempo: 1 hora = 60 minutos = 3.600 segundos; 1 dia = 24 h.
+- Dados (contexto de TI): 1 byte = 8 bits; no Sistema Internacional, 1 kB = 1.000 bytes; nas unidades binárias, 1 KiB = 1.024 bytes.
+- Exemplo: um reservatório de 2,5 m³ tem 2.500 litros; uma sala de 8 m × 5 m tem 40 m².

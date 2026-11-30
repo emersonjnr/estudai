@@ -24,7 +24,13 @@ const FORBIDDEN = [
 ];
 
 const norm = (s: string) =>
-  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").replace(/[“”"']/g, "").trim();
+  s
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/[“”"']/g, "")
+    .trim();
 
 export function checkQuestion(q: GeneratedQuestion, referencia: string, nAlternativas = 4): CheckIssue[] {
   const issues: CheckIssue[] = [];

@@ -10,9 +10,7 @@ import { getAccess } from "@/lib/data/access";
 import { checkQuota, GROUP_LABEL, monthStartISO, TASK_GROUP, type QuotaGroup } from "@/domain/quota";
 import { log } from "@/lib/log";
 
-export type UserTaskResult<T> =
-  | { ok: true; data: T; quota: { used: number; limit: number } }
-  | { ok: false; message: string; upgrade?: boolean };
+export type UserTaskResult<T> = { ok: true; data: T; quota: { used: number; limit: number } } | { ok: false; message: string; upgrade?: boolean };
 
 async function usedThisMonth(supabase: SupabaseClient, group: QuotaGroup) {
   const tasks = Object.entries(TASK_GROUP)
@@ -51,7 +49,10 @@ export async function runUserTask<S extends z.ZodType>(
     const code = e instanceof AiTaskError ? e.code : "unknown";
     return {
       ok: false,
-      message: code === "refusal" ? "A IA não conseguiu responder a isso. Tente com outras palavras." : "A IA está ocupada agora. Tente de novo em instantes.",
+      message:
+        code === "refusal"
+          ? "A IA não conseguiu responder a isso. Tente com outras palavras."
+          : "A IA está ocupada agora. Tente de novo em instantes.",
     };
   }
 }

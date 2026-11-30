@@ -166,11 +166,7 @@ async function callClaude<S extends z.ZodType>(
   };
 }
 
-async function callOpenAI<S extends z.ZodType>(
-  opts: RunTaskOptions<S>,
-  model: string,
-  maxTokens: number,
-): Promise<RawResult<z.infer<S>>> {
+async function callOpenAI<S extends z.ZodType>(opts: RunTaskOptions<S>, model: string, maxTokens: number): Promise<RawResult<z.infer<S>>> {
   if (opts.pdf) throw new AiTaskError(`A tarefa ${opts.task} com PDF precisa de um modelo Claude.`, "config");
   const r = await openai().responses.parse({
     model,
@@ -190,11 +186,7 @@ async function callOpenAI<S extends z.ZodType>(
 }
 
 /** Groq (modo dev): API compatível com OpenAI, chat completions + JSON schema. */
-async function callGroq<S extends z.ZodType>(
-  opts: RunTaskOptions<S>,
-  model: string,
-  maxTokens: number,
-): Promise<RawResult<z.infer<S>>> {
+async function callGroq<S extends z.ZodType>(opts: RunTaskOptions<S>, model: string, maxTokens: number): Promise<RawResult<z.infer<S>>> {
   if (opts.pdf) throw new AiTaskError(`A tarefa ${opts.task} com PDF não roda no Groq.`, "config");
   const r = await groq().chat.completions.create({
     model,
@@ -225,7 +217,13 @@ function parseJson<S extends z.ZodType>(schema: S, text: string): z.infer<S> {
   }
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
-    throw new AiTaskError(`Saída fora do esquema: ${parsed.error.issues.slice(0, 3).map((i) => i.path.join(".") + " " + i.message).join("; ")}`, "invalid_output");
+    throw new AiTaskError(
+      `Saída fora do esquema: ${parsed.error.issues
+        .slice(0, 3)
+        .map((i) => i.path.join(".") + " " + i.message)
+        .join("; ")}`,
+      "invalid_output",
+    );
   }
   return parsed.data;
 }

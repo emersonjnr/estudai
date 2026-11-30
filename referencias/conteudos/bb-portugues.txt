@@ -1,0 +1,93 @@
+LÍNGUA PORTUGUESA PARA O BANCO DO BRASIL (CESGRANRIO) — REFERÊNCIA DE ESTUDO
+Resumo das regras da norma-padrão cobradas no edital 2022/001, com exemplos. Textos-base originais para compreensão no final.
+
+1. CONCORDÂNCIA VERBAL
+- O verbo concorda com o núcleo do sujeito em número e pessoa: "Os clientes do banco aguardavam o atendimento."
+- Sujeito composto anteposto ao verbo leva o verbo ao plural: "O gerente e a analista aprovaram o crédito."
+- Sujeito composto posposto ao verbo admite concordância com o núcleo mais próximo: "Chegou o gerente e a analista." ou "Chegaram o gerente e a analista."
+- Expressão partitiva (a maioria de, grande parte de, metade de) seguida de plural admite verbo no singular ou no plural: "A maioria dos clientes preferiu o aplicativo." ou "A maioria dos clientes preferiram o aplicativo."
+- O verbo "haver" no sentido de existir ou ocorrer é impessoal e fica no singular: "Havia muitas dúvidas sobre a tarifa." "Houve problemas no sistema." O verbo auxiliar que o acompanha também fica no singular: "Deve haver soluções."
+- O verbo "fazer" indicando tempo decorrido é impessoal: "Faz dois anos que abri a conta."
+- Com a partícula apassivadora "se" (voz passiva sintética), o verbo concorda com o sujeito paciente: "Vendem-se imóveis." "Analisaram-se os contratos."
+- Com o índice de indeterminação do sujeito "se" (verbo transitivo indireto ou intransitivo), o verbo fica no singular: "Precisa-se de analistas." "Trata-se de questões técnicas."
+- Pronome relativo "que": o verbo concorda com o antecedente: "Fui eu que assinei o contrato." Pronome relativo "quem": verbo na 3ª pessoa do singular ("Fui eu quem assinou") ou concordando com o antecedente ("Fui eu quem assinei").
+- Sujeito formado por infinitivos coordenados: o verbo costuma ficar no singular: "Planejar e executar exige disciplina."
+
+2. CONCORDÂNCIA NOMINAL
+- O adjetivo concorda com o substantivo a que se refere: "Taxas altas e prazos curtos."
+- Adjetivo posposto a dois substantivos de gêneros diferentes: concorda com o mais próximo ou vai para o masculino plural: "Contrato e proposta assinada" ou "Contrato e proposta assinados".
+- "Anexo", "incluso", "obrigado", "mesmo", "próprio", "quite" são variáveis: "Seguem anexas as planilhas." "Elas mesmas conferiram."
+- "Menos" e "alerta" são invariáveis: "Havia menos pessoas." "Os fiscais estão alerta."
+- "É proibido", "é necessário", "é bom" ficam invariáveis se o sujeito não tem determinante: "É proibido entrada." Com determinante, concordam: "É proibida a entrada."
+- "Meio" como advérbio (= um pouco) é invariável: "Ela ficou meio preocupada." Como numeral, concorda: "Meia hora."
+- "Bastante" é variável como adjetivo ("bastantes clientes") e invariável como advérbio ("estudaram bastante").
+
+3. REGÊNCIA VERBAL E NOMINAL
+- Assistir no sentido de ver é transitivo indireto, com "a": "Assistimos ao treinamento." No sentido de ajudar, é transitivo direto: "O médico assistiu o paciente."
+- Aspirar no sentido de desejar pede "a": "Ele aspira a uma promoção."
+- Visar no sentido de pretender pede "a": "O programa visa ao aumento da poupança." (no sentido de mirar ou dar visto, é transitivo direto: "visar o cheque").
+- Obedecer e desobedecer pedem "a": "Obedecer às normas do Banco Central."
+- Preferir pede "a" e não admite "mais" nem "do que": "Prefiro o aplicativo ao atendimento presencial."
+- Implicar no sentido de acarretar é transitivo direto: "A inadimplência implica juros maiores." (não "implica em").
+- Chegar e ir pedem "a" na indicação de lugar: "Chegou ao banco." "Foi à agência."
+- Informar, avisar, comunicar: informa-se algo a alguém ou alguém de/sobre algo: "Informei o cliente da mudança." / "Informei a mudança ao cliente."
+- Pagar e perdoar: objeto direto para coisa e indireto para pessoa: "Pagou a fatura ao banco."
+- Regência nominal: "acessível a", "compatível com", "favorável a", "preferível a", "residente em", "situado em", "acostumado a/com", "apto a/para".
+
+4. CRASE (ACENTO INDICATIVO)
+- Crase é a fusão da preposição "a" com o artigo feminino "a(s)" ou com o "a" inicial de "aquele(s)", "aquela(s)", "aquilo": "Fui à agência." "Refiro-me àquele contrato."
+- Regra prática: troque a palavra feminina por uma masculina; se aparecer "ao", há crase: "Fui à agência" → "Fui ao banco".
+- Não há crase antes de palavra masculina ("a prazo", "a pé"), antes de verbo ("começou a investir"), antes da maioria dos pronomes ("a ela", "a esta", "a qualquer"), entre palavras repetidas ("cara a cara"), e antes de palavra no plural quando o "a" está no singular ("refiro-me a normas").
+- Há crase em locuções adverbiais, prepositivas e conjuntivas femininas: "às vezes", "à noite", "à vista", "à medida que", "à custa de".
+- Crase facultativa: antes de nome próprio feminino de pessoa ("à Maria" ou "a Maria"), antes de pronome possessivo feminino no singular ("à sua conta" ou "a sua conta") e depois de "até" ("até à agência" ou "até a agência").
+- Indicação de horas: "O atendimento começa às 10h." "Das 10h às 16h."
+- Nomes de lugar: há crase se o lugar admite artigo ("Vou à Bahia", porque "venho da Bahia"); não há se não admite ("Vou a Brasília", porque "venho de Brasília").
+
+5. COLOCAÇÃO DOS PRONOMES OBLÍQUOS ÁTONOS (me, te, se, o, a, lhe, nos, vos, os, as, lhes)
+- Próclise (antes do verbo) é obrigatória quando há palavra atrativa: palavras negativas ("não", "nunca", "ninguém"), advérbios sem vírgula ("sempre", "já", "aqui"), pronomes relativos ("que", "quem"), pronomes indefinidos ("tudo", "alguém"), conjunções subordinativas ("quando", "se", "porque", "embora"). Ex.: "Não me disseram nada." "O cliente que nos procurou."
+- Ênclise (depois do verbo) é a regra no início de frase e após pausa, na norma-padrão: "Disseram-me que o prazo acabou." Não se inicia frase com pronome oblíquo átono na norma-padrão.
+- Mesóclise (no meio do verbo) ocorre com futuro do presente e futuro do pretérito, sem palavra atrativa: "Informar-lhe-ei amanhã." "Far-se-ia a análise." Com palavra atrativa, usa-se próclise: "Não lhe informarei."
+- Com infinitivo terminado em -r, -s ou -z, os pronomes o, a, os, as viram lo, la, los, las: "É preciso analisá-lo." Com verbo terminado em som nasal, viram no, na: "Analisaram-no."
+- Nas locuções verbais, o pronome pode ficar depois do verbo principal no infinitivo ou gerúndio ("Vou analisá-lo") ou depois do auxiliar com hífen ("Vou-lhe explicar").
+
+6. PONTUAÇÃO
+- Não se separa com vírgula o sujeito do verbo nem o verbo de seus complementos: errado "Os clientes do banco, preferem o aplicativo."
+- Usa-se vírgula para isolar o vocativo ("Clientes, atualizem seus dados."), o aposto explicativo ("O Pix, sistema do Banco Central, é gratuito para pessoas físicas."), adjuntos adverbiais deslocados, sobretudo longos ("No fim do mês, o saldo foi conferido."), e expressões explicativas ("isto é", "ou seja", "por exemplo").
+- Orações adjetivas explicativas ficam entre vírgulas; as restritivas, não: "Os clientes, que pagaram em dia, receberam bônus" (todos pagaram) x "Os clientes que pagaram em dia receberam bônus" (só alguns).
+- Antes de "mas", "porém", "contudo" (adversativas) usa-se vírgula. Conjunções como "porém", "contudo", "entretanto" deslocadas ficam entre vírgulas: "O lucro, porém, caiu."
+- Ponto e vírgula separa itens de enumeração longa e orações coordenadas que já têm vírgulas.
+- Dois-pontos introduzem enumeração, explicação ou citação.
+
+7. CLASSES E EMPREGO DE PALAVRAS
+- "Onde" indica lugar físico; para tempo ou situação, use "em que" ou "quando": "a reunião em que decidimos".
+- "Cujo" indica posse, concorda com o possuído e não admite artigo depois: "O cliente cujo cartão foi bloqueado." (não "cujo o").
+- "Mas" (conjunção adversativa) x "mais" (advérbio de intensidade). "Mal" (advérbio, oposto de bem) x "mau" (adjetivo, oposto de bom).
+- "Porque" (explicação/causa, junto), "por que" (pergunta ou "pelo qual", separado), "por quê" (fim de frase), "porquê" (substantivo, com artigo: "o porquê").
+- "A fim de" (finalidade) x "afim" (semelhante). "Senão" (caso contrário, a não ser) x "se não" (caso não).
+- Conectivos e seu valor: adversidade ("mas", "porém", "contudo", "no entanto", "todavia"); conclusão ("logo", "portanto", "por isso", "assim"); explicação ("pois" antes do verbo, "porque"); concessão ("embora", "ainda que", "mesmo que", "apesar de"); condição ("se", "caso", "desde que"); causa ("como" no início, "porque", "já que", "visto que"); finalidade ("para que", "a fim de que"); proporção ("à medida que", "à proporção que"); tempo ("quando", "enquanto", "assim que").
+- Advérbios terminados em -mente indicam modo, intensidade ou opinião: "supostamente" (suposição), "efetivamente" (de fato).
+
+8. SINTAXE DA ORAÇÃO E DO PERÍODO
+- Termos essenciais: sujeito e predicado. Sujeito oculto (desinencial), indeterminado (verbo na 3ª do plural sem referente, ou verbo + "se" índice de indeterminação) e oração sem sujeito (verbos impessoais: haver = existir, fazer/haver indicando tempo, fenômenos da natureza).
+- Objeto direto: complemento sem preposição obrigatória. Objeto indireto: complemento com preposição exigida pelo verbo. Complemento nominal: completa nome (substantivo, adjetivo, advérbio) com preposição ("necessidade de crédito").
+- Adjunto adnominal x complemento nominal: "a análise do gerente" (o gerente analisa: adjunto, agente) x "a análise do contrato" (o contrato é analisado: complemento, paciente).
+- Período composto por coordenação: orações independentes, ligadas por conjunções coordenativas (aditivas, adversativas, alternativas, conclusivas, explicativas).
+- Período composto por subordinação: oração subordinada substantiva (exerce função de substantivo: "É necessário que todos assinem" – subjetiva), adjetiva (equivale a adjetivo, introduzida por pronome relativo: restritiva ou explicativa) e adverbial (causal, concessiva, condicional, conformativa, consecutiva, comparativa, final, proporcional, temporal).
+
+9. ORTOGRAFIA OFICIAL (Acordo Ortográfico em vigor)
+- Não se usa mais trema: "consequência", "frequente".
+- Perderam o acento os ditongos abertos "ei" e "oi" de paroxítonas: "ideia", "assembleia", "heroico"; continuam acentuadas as oxítonas e monossílabos: "papéis", "herói", "dói".
+- Perderam o acento as paroxítonas com "oo" e "ee": "voo", "enjoo", "creem", "leem".
+- Hífen: com prefixo terminado em vogal e palavra iniciada pela mesma vogal, usa-se hífen ("micro-ondas", "anti-inflacionário"); vogais diferentes se juntam ("autoescola", "infraestrutura"). Prefixo terminado em vogal + palavra iniciada por "r" ou "s": dobra-se a consoante ("antissocial", "contrarregra"). Com "h", usa-se hífen ("anti-higiênico"). "Co" se junta ("coautor", "cooperação").
+- Grafias frequentes: "exceção", "excesso", "privilégio", "ascensão", "paralisação", "análise", "pesquisar", "beneficente", "reivindicar".
+
+10. TEXTOS-BASE PARA COMPREENSÃO (originais, para questões de interpretação)
+
+TEXTO 1 — O dinheiro que não se vê
+Há pouco mais de uma geração, pagar uma conta exigia sair de casa, enfrentar fila e carregar papel. Hoje, boa parte das transações acontece em segundos, na tela do celular. A mudança, porém, não foi apenas de velocidade. Quando o dinheiro deixa de ser algo que se pega com a mão, muda também a relação das pessoas com ele: gastar ficou mais fácil, e perceber quanto se gastou ficou mais difícil.
+Os bancos perceberam cedo que conveniência não basta. Um aplicativo que permite pagar tudo com um toque precisa também ajudar o cliente a entender para onde vai o seu salário. Por isso, ferramentas de controle de gastos, alertas de saldo e metas de poupança passaram a disputar espaço com os botões de pagamento.
+Ainda assim, a tecnologia não substitui a educação financeira. Um gráfico colorido mostra o que aconteceu, mas não ensina a planejar. Planejar continua sendo uma decisão humana, que exige olhar para o futuro e abrir mão de algo no presente.
+
+TEXTO 2 — Confiança
+Nenhuma instituição financeira sobrevive sem confiança. Um banco guarda o dinheiro de milhões de pessoas e empresta parte dele a outras tantas; se os depositantes decidissem, todos ao mesmo tempo, sacar o que têm, nenhum banco teria recursos imediatos para atendê-los. O sistema funciona porque cada pessoa acredita que, quando precisar, o dinheiro estará lá.
+Essa confiança é construída de muitas formas: pela regulação do Banco Central, pela transparência das informações e, cada vez mais, pela segurança digital. Um vazamento de dados pode abalar, em poucas horas, uma reputação que levou décadas para ser construída. Não é exagero dizer que, no século XXI, proteger informações tornou-se tão importante quanto proteger cofres.

@@ -15,6 +15,7 @@ import * as gerar from "./prompts/gerar-questoes";
 import { placeBlock } from "@/domain/answer-position";
 import { log } from "@/lib/log";
 import { styleSummary } from "@/corpus/style";
+import { asExamples, ragQuery, similarRealQuestions } from "@/corpus/rag";
 
 export interface GenerateInput {
   boardSlug: string;
@@ -22,6 +23,8 @@ export interface GenerateInput {
   /** Texto de referência (lei oficial, documento ou resumo validado). Única fonte permitida. */
   reference: string;
   styles: gerar.Estilo[];
+  /** Questões reais parecidas (RAG) como modelo de estilo. Padrão: busca no acervo. */
+  examples?: boolean;
 }
 
 export interface GenerateReport {
@@ -33,8 +36,17 @@ export interface GenerateReport {
   warnings: string[];
 }
 
-const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
-export const questionHash = (stem: string, correct: string) => createHash("sha256").update(norm(stem) + "|" + norm(correct)).digest("hex");
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+export const questionHash = (stem: string, correct: string) =>
+  createHash("sha256")
+    .update(norm(stem) + "|" + norm(correct))
+    .digest("hex");
 
 /** Perfil da banca vindo do banco (exam_boards.style_profile). */
 export async function loadBoardProfile(db: SupabaseClient, boardSlug: string) {
@@ -65,20 +77,32 @@ export async function generateAndStore(db: SupabaseClient, input: GenerateInput)
   const { data: topic, error: tErr } = await db.from("topics").select("id, title").eq("slug", input.topicSlug).single();
   if (tErr || !topic) throw new Error(`Tópico "${input.topicSlug}" não encontrado.`);
 
+  // RAG: questões reais parecidas (de preferência da mesma banca) como modelo de formato e dificuldade.
+  const real = input.examples === false ? [] : await similarRealQuestions(db, { query: ragQuery(topic.title), board: input.boardSlug, limit: 3 });
   const result = await runTask({
     task: "gerar_questoes",
     promptVersion: gerar.VERSION,
     system: gerar.buildSystem(perfil),
-    input: gerar.buildInput({ topico: topic.title, referencia: input.reference, estilos: input.styles }),
+    input: gerar.buildInput({
+      topico: topic.title,
+      referencia: input.reference,
+      estilos: input.styles,
+      exemplos: real.length ? asExamples(real, 600) : undefined,
+    }),
     schema: gerar.schema,
   });
 
   const qs = result.data.questoes;
-  const placed = placeBlock(
-    qs.map((q) => ({ correct: q.correta, distractors: q.distratores.slice(0, perfil.alternativas - 1) })),
-  );
+  const placed = placeBlock(qs.map((q) => ({ correct: q.correta, distractors: q.distratores.slice(0, perfil.alternativas - 1) })));
 
-  const report: GenerateReport = { saved: 0, rejected: 0, duplicates: 0, model: result.model, costUsd: result.usage.costUsd, warnings: result.data.avisos };
+  const report: GenerateReport = {
+    saved: 0,
+    rejected: 0,
+    duplicates: 0,
+    model: result.model,
+    costUsd: result.usage.costUsd,
+    warnings: result.data.avisos,
+  };
 
   for (let i = 0; i < qs.length; i++) {
     const q = qs[i];
@@ -107,6 +131,13 @@ export async function generateAndStore(db: SupabaseClient, input: GenerateInput)
     else if (blocking) report.rejected++;
     else report.saved++;
   }
-  log.info("bank.generated", { board: input.boardSlug, topic: input.topicSlug, saved: report.saved, rejected: report.rejected, dup: report.duplicates, model: report.model });
+  log.info("bank.generated", {
+    board: input.boardSlug,
+    topic: input.topicSlug,
+    saved: report.saved,
+    rejected: report.rejected,
+    dup: report.duplicates,
+    model: report.model,
+  });
   return report;
 }
