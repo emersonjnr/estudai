@@ -4,6 +4,7 @@
  *
  *   npm run questions:mutirao                 # todos os lotes
  *   npm run questions:mutirao -- --so lerner  # só os lotes cujo arquivo contém "lerner"
+ *   npm run questions:mutirao -- --plano referencias/mutirao-bb.json   # outro plano (ex.: Banco do Brasil)
  *
  * Em AI_MODE=dev (padrão) usa o Groq: custo zero. Pausa entre lotes por causa do limite do plano grátis.
  */
@@ -21,7 +22,8 @@ const rodada = args.includes("--rodada") ? Number(args[args.indexOf("--rodada") 
 const girar = <T,>(xs: T[], n: number) => xs.map((_, i) => xs[(i + n) % xs.length]);
 const PAUSA_MS = Number(process.env.MUTIRAO_PAUSA_MS ?? 15000);
 
-const plano = JSON.parse(await readFile("referencias/mutirao.json", "utf8")) as {
+const planoPath = args.includes("--plano") ? args[args.indexOf("--plano") + 1] : "referencias/mutirao.json";
+const plano = JSON.parse(await readFile(planoPath, "utf8")) as {
   banca: string;
   lotes: { ref: string; topico: string; estilos: Estilo[] }[];
 };
