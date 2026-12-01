@@ -105,6 +105,18 @@ export async function archiveExam(userExamId: string): Promise<ActionResult> {
   return { ok: true, message: "Concurso arquivado. Tudo continua salvo." };
 }
 
+/** Data da prova definida pelo aluno (quando o edital ainda não marcou, ou mudou). Vazio = sem data. */
+export async function setExamDate(userExamId: string, date: string): Promise<ActionResult> {
+  const d = optionalDate.safeParse(date);
+  if (!uuid.safeParse(userExamId).success || !d.success) return { ok: false, message: "Data inválida." };
+  if (d.data && d.data <= todayISO()) return { ok: false, message: "Escolha uma data a partir de amanhã." };
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("user_exams").update({ exam_date: d.data }).eq("id", userExamId).eq("user_id", userId);
+  if (error) return fail("concursos.date_failed", userId, error);
+  revalidatePath("/", "layout");
+  return { ok: true, message: d.data ? "Data da prova salva. O plano já foi refeito." : "Data removida. O plano segue sem reta final." };
+}
+
 /** Tempo adicional no simulado (acessibilidade). Não passa pela trava de plano: é um direito, não um recurso pago. */
 export async function saveExtraTime(minutes: number): Promise<ActionResult> {
   const v = z.number().int().min(0).max(180).safeParse(minutes);

@@ -56,7 +56,7 @@ const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 export function parseFileName(name: string) {
   const base = name.replace(/\.pdf$/i, "");
   const m = /^(.+?)_((?:19|20)\d{2})_([^_]+)_(.+)$/.exec(base);
-  if (!m) return null;
+  if (!m) return parseKebab(base);
   let rest = m[4].replace(/_\d+$/, "");
   let kind: DocKind | null = null;
   const t = /_(prova|gabarito|edital|retificacao|retificação)$/i.exec(rest);
@@ -150,4 +150,51 @@ export function searchText(text: string, q: string) {
     .replace(/\s+/g, " ")
     .trim();
   return { hits, snippet };
+}
+
+/** Órgãos conhecidos no padrão "banca-ano-orgao-cargo-tipo.pdf" (o mais longo primeiro). */
+const ORGAOS_KEBAB: [string, string][] = [
+  ["banco-do-brasil", "Banco do Brasil"],
+  ["banco-da-amazonia", "Banco da Amazônia"],
+  ["banco-do-nordeste", "Banco do Nordeste"],
+  ["caixa-economica-federal", "Caixa Econômica Federal"],
+  ["caixa", "Caixa Econômica Federal"],
+  ["banese", "Banese"],
+  ["banrisul", "Banrisul"],
+  ["bndes", "BNDES"],
+  ["bacen", "Banco Central"],
+];
+const ACENTOS: Record<string, string> = {
+  escriturario: "Escriturário",
+  tecnico: "Técnico",
+  cientifico: "Científico",
+  informacao: "Informação",
+  microrregiao: "Microrregião",
+  bancario: "Bancário",
+  analista: "Analista",
+  ti: "TI",
+  i: "I",
+  ii: "II",
+  iii: "III",
+};
+const PEQUENAS = new Set(["de", "da", "do", "das", "dos", "e"]);
+
+/**
+ * Padrão "banca-ano-orgao-cargo-tipo[-N].pdf" (ex.: "cesgranrio-2021-banco-do-brasil-agente-de-tecnologia-prova.pdf").
+ * "prova-b" no meio do nome é a versão do caderno e fica no cargo, para parear com o gabarito da mesma versão.
+ */
+function parseKebab(base: string) {
+  const m = /^([a-z0-9]+(?:-[a-z]+)?)-((?:19|20)\d{2})-(.+)-(prova|gabarito|edital)(?:-\d+)?$/i.exec(base);
+  if (!m) return null;
+  const rest = m[3].toLowerCase();
+  const org = ORGAOS_KEBAB.find(([slug]) => rest === slug || rest.startsWith(`${slug}-`));
+  if (!org) return null;
+  const cargoSlug = rest.slice(org[0].length + 1);
+  const versao = /-prova-([a-z])$/.exec(cargoSlug);
+  const words = (versao ? cargoSlug.slice(0, versao.index) : cargoSlug).split("-").filter(Boolean);
+  const cargo =
+    words.map((w, i) => ACENTOS[w] ?? (i > 0 && PEQUENAS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ") +
+    (versao ? ` (prova ${versao[1].toUpperCase()})` : "");
+  const kind: DocKind = m[4].toLowerCase() === "gabarito" ? "gabarito" : m[4].toLowerCase() === "edital" ? "edital" : "prova";
+  return { cargo: cargo || org[1], ano: Number(m[2]), banca: m[1].toUpperCase(), orgao: org[1], kind, cidade: null };
 }

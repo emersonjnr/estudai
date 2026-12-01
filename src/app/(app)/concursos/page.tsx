@@ -7,6 +7,8 @@ import { maxActiveExams } from "@/domain/exam-tabs";
 import { ExamRowActions } from "./exam-row-actions";
 import { Trophy } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
+import { ExamDateForm } from "@/components/exam-date-form";
+import { addDays, todayISO } from "@/domain/study";
 
 export const metadata: Metadata = { title: "Meus concursos" };
 
@@ -17,8 +19,6 @@ export default function ConcursosPage() {
     </Suspense>
   );
 }
-
-const br = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "data a definir");
 
 async function Concursos() {
   const { supabase, userId } = await requireUser();
@@ -49,9 +49,9 @@ async function Concursos() {
           <article key={e.id} className={`paper-card flex items-center justify-between gap-3 ${e.is_current ? "ring-2 ring-[var(--ink)]" : ""}`}>
             <span>
               <b>{e.title}</b>
-              <span className="block text-sm text-muted">
-                Prova: {br(e.exam_date)}
-                {e.is_current ? " · aberto agora" : ""}
+              <span className="block">
+                <ExamDateForm id={e.id} date={e.exam_date} min={addDays(todayISO(), 1)} compact />
+                {e.is_current && <span className="text-sm text-muted"> · aberto agora</span>}
               </span>
             </span>
             <ExamRowActions id={e.id} current={e.is_current} archived={false} />

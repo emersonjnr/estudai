@@ -9,7 +9,7 @@
  */
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ACERVO_DIR, TEXT_VERSION, closeOcr, limparMarca, metaFor, readPdf, type AcervoItem } from "./lib.mjs";
+import { ACERVO_DIR, TEXT_VERSION, closeOcr, limparMarca, metaFor, parseFileName, readPdf, type AcervoItem } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const root = args.find((a) => !a.startsWith("--")) ?? "E:/insumos/downloads";
@@ -43,6 +43,9 @@ for (const [n, file] of files.entries()) {
   const prev = byFile.get(file);
   // Já indexado e não mudou (e, se antes foi sem OCR, agora também sem OCR).
   if (prev && prev.mtime === st.mtimeMs && prev.bytes === st.size && (noOcr || prev.ocr)) {
+    // Padrão de nome que o parser passou a entender depois: atualiza cargo/ano/órgão sem reler o PDF.
+    const f = parseFileName(prev.name);
+    if (f && (prev.cargo !== f.cargo || prev.ano !== f.ano)) byFile.set(file, { ...prev, ...f, kind: f.kind ?? prev.kind });
     if (prev.v === TEXT_VERSION) {
       skipped++;
       continue;
@@ -53,7 +56,7 @@ for (const [n, file] of files.entries()) {
     const letters = clean.replace(/[^\p{L}]/gu, "").length;
     if (letters >= 300 * Math.max(1, prev.pages)) {
       await writeFile(path, clean, "utf8");
-      byFile.set(file, { ...prev, v: TEXT_VERSION, chars: clean.length });
+      byFile.set(file, { ...byFile.get(file)!, v: TEXT_VERSION, chars: clean.length });
       skipped++;
       continue;
     }
