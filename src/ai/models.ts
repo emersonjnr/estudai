@@ -58,6 +58,7 @@ export const TASK_MODEL = {
   conferir_resposta: luna(1200),
   me_explica: luna(1200),
   caderno_para_cards: luna(4000),
+  cards_do_assunto: luna(3000),
   classificar_topico: luna(400),
   // Organizar em questões o TEXTO de uma prova (o texto sai do PDF sem IA): barato.
   estruturar_prova_texto: luna(8000),
@@ -104,6 +105,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   conferir_resposta: groq("openai/gpt-oss-20b", 2000),
   me_explica: groq("openai/gpt-oss-20b", 2000),
   caderno_para_cards: groq("openai/gpt-oss-20b", 4000),
+  cards_do_assunto: groq("openai/gpt-oss-20b", 3000),
   classificar_topico: groq("openai/gpt-oss-20b", 1000),
   // Transcrever texto em questões: o modelo menor basta (e tem cota diária própria).
   estruturar_prova_texto: groq("openai/gpt-oss-20b", 8000),
