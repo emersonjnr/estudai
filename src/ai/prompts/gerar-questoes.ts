@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PRECISAO } from "./shared";
 
-export const VERSION = "gerar_questoes@3";
+export const VERSION = "gerar_questoes@4";
 
 export const ESTILOS = ["proposicoes", "incorreta", "situacao_sala", "lacuna_lei", "direta"] as const;
 export type Estilo = (typeof ESTILOS)[number];
@@ -59,7 +59,8 @@ Regras:
 - Distratores plausíveis: confusões reais que alunos fazem (troca de conceito, de autor, de etapa, de artigo).
 - Em "proposicoes", o enunciado traz I a IV e as alternativas são combinações (ex.: "Apenas I e III."). Exatamente uma combinação é correta.
 - Em "incorreta", o comando pede a alternativa INCORRETA; o campo "correta" é a alternativa INCORRETA (a que responde ao comando).
-- Não escreva letras (A, B…) nas alternativas: a posição é sorteada depois.
+- Não escreva letras (A, B…) nas alternativas: a posição é sorteada depois. Pelo mesmo motivo, na explicação nunca fale "a primeira/segunda alternativa" ou "o primeiro distrator": cite o conteúdo da alternativa.
+- O aluno NÃO vê a referência: nunca escreva "de acordo com a referência", "segundo o texto de referência" nem cite "Texto 1"/"Texto 2" da referência. Cite a fonte pelo nome (a lei, a resolução, o autor) ou não cite. Questão de interpretação precisa trazer no enunciado o trecho que será interpretado.
 - Não reproduza trechos longos de livros; trabalhe com as ideias-chave.
 - Se a referência não permitir uma questão segura, não invente: explique em "avisos" e marque confianca "baixa".`;
 }
