@@ -11,6 +11,10 @@ import { NotesToCards } from "./notes-to-cards";
 import { PrimerCard } from "./primer-card";
 import { LessonCard } from "./lesson-card";
 import { getPrimerFor } from "@/lib/data/primers";
+import { pastForTopic } from "@/lib/data/past-exams";
+import { AREAS } from "@/domain/areas";
+import { subtopicKey } from "@/domain/past-topics";
+import { PastTopicCard } from "./past-topic-card";
 
 export default function TopicPage({ params, searchParams }: PageProps<"/edital/[id]">) {
   return (
@@ -33,6 +37,8 @@ async function Topic({
   const [{ topic, notes, cards, sessions }, primerInfo] = await Promise.all([getTopic(id), getPrimerFor(id)]);
   if (!topic) notFound();
   const isNew = !topic.first_session_on;
+  // Questões reais das provas anteriores ligadas a este assunto do edital.
+  const past = topic.topic_id ? await pastForTopic(topic.topic_id) : null;
 
   const acc = accuracyByTopic(sessions).get(topic.id);
   const revs = revisionDates(topic.first_session_on);
@@ -98,6 +104,19 @@ async function Topic({
             )}
           </>
         )
+      )}
+
+      {past && past.ids.length > 0 && topic.topic_id && (
+        <PastTopicCard
+          topicId={topic.topic_id}
+          count={past.ids.length}
+          label={`${AREAS[past.area]} › ${past.subtopics.join(" · ")}`}
+          filterHref={
+            past.subtopics.length === 1
+              ? `/questoes/filtrar?origem=provas&materia=${past.area}&assunto=${encodeURIComponent(subtopicKey(past.area, past.subtopics[0]))}`
+              : `/questoes/filtrar?origem=provas&materia=${past.area}`
+          }
+        />
       )}
 
       <TopicControls topic={topic} revs={revs} />

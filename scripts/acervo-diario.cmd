@@ -16,3 +16,4 @@ call npx tsx scripts/acervo/processar.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/resolver-pendentes.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/conferir.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/classificar.mts >> logs\acervo-diario.log 2>&1
+call npx tsx scripts/acervo/mapear-assuntos.mts >> logs\acervo-diario.log 2>&1

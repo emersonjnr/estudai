@@ -116,3 +116,16 @@ export function canonSubtopic(area: Area, raw: string | null | undefined): strin
 
 /** Chave do assunto no filtro (?assunto=portugues|Regência e crase): o mesmo nome pode existir em duas matérias. */
 export const subtopicKey = (area: string, subtopic: string) => `${area}|${subtopic}`;
+
+/**
+ * Uma questão por conteúdo: a mesma questão aparece em várias provas (ex.: a parte geral igual para 10 cargos).
+ * Fica a da prova mais recente. A "prova completa" continua com todas as questões dela.
+ */
+export function uniqueByContent<T extends { content_key: string; source_exams: { year: number } | null }>(rows: T[]): T[] {
+  const best = new Map<string, T>();
+  for (const r of rows) {
+    const cur = best.get(r.content_key);
+    if (!cur || (r.source_exams?.year ?? 0) > (cur.source_exams?.year ?? 0)) best.set(r.content_key, r);
+  }
+  return [...best.values()];
+}

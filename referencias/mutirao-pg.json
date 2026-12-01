@@ -1,0 +1,1749 @@
+{
+  "$comment": "Mutirão Praia Grande 003/2026 (IBAM): assunto → referência oficial (referencias/leis/pg-*.txt) ou a aula guiada ('aula'). Sem fonte oficial (não gera): Plano de Carreira e Estatuto do Magistério de Praia Grande – Lei Complementar 845/2020; Política Nacional de Equidade e Educação Escolar Quilombola – Portaria MEC 470/2024; Regulamentação da Política Nacional de Educação Especial Inclusiva – Portaria MEC 421/2026, alterada pela Portaria 550/2026; Currículo da Educação Básica do Município de Praia Grande",
+  "banca": "ibam",
+  "lotes": [
+    {
+      "ref": "referencias/leis/pg-cf-37.txt",
+      "topico": "pg26-leg-constituicao-federal-de-1988-art-37-arts-205-a-214-e-227",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/cf-205-214-educacao.txt",
+      "topico": "pg26-leg-constituicao-federal-de-1988-art-37-arts-205-a-214-e-227",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-cf-227.txt",
+      "topico": "pg26-leg-constituicao-federal-de-1988-art-37-arts-205-a-214-e-227",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-d12880.txt",
+      "topico": "pg26-leg-direitos-da-crianca-e-do-adolescente-no-ambiente-digital-dec",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/lei-12764-tea.txt",
+      "topico": "pg26-leg-direitos-da-pessoa-com-transtorno-do-espectro-autista-lei-12",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-3-2025.txt",
+      "topico": "pg26-leg-diretrizes-operacionais-para-a-eja-resolucao-cne-ceb-3-2025",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-6-2025.txt",
+      "topico": "pg26-leg-diretrizes-operacionais-para-a-eja-resolucao-cne-ceb-3-2025",
+      "estilos": [
+        "lacuna_lei"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-ldb-37-38-79b.txt",
+      "topico": "pg26-leg-diretrizes-operacionais-para-a-eja-resolucao-cne-ceb-3-2025",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rcp-1-2004.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-das-relacoes-etnico-raciais-resol",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-5-2012-p1.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-escolar-indigena-resolucao-cne-ce",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-5-2012-p2.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-escolar-indigena-resolucao-cne-ce",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-8-2012-p1.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-escolar-quilombola-resolucao-cne",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-8-2012-p2.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-escolar-quilombola-resolucao-cne",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-8-2012-p3.txt",
+      "topico": "pg26-leg-diretrizes-para-a-educacao-escolar-quilombola-resolucao-cne",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-2-2025-p1.txt",
+      "topico": "pg26-leg-dispositivos-digitais-e-educacao-digital-e-midiatica-resoluc",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-2-2025-p2.txt",
+      "topico": "pg26-leg-dispositivos-digitais-e-educacao-digital-e-midiatica-resoluc",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-eca.txt",
+      "topico": "pg26-leg-eca-lei-8-069-1990-arts-4-a-6-15-a-18-b-53-a-59-e-70-a-70-b",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes",
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15211.txt",
+      "topico": "pg26-leg-estatuto-digital-da-crianca-e-do-adolescente-lei-15-211-2025",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l10639.txt",
+      "topico": "pg26-leg-historia-e-cultura-afro-brasileira-e-dia-nacional-da-conscie",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-ldb-37-38-79b.txt",
+      "topico": "pg26-leg-historia-e-cultura-afro-brasileira-e-dia-nacional-da-conscie",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l11645.txt",
+      "topico": "pg26-leg-historia-e-cultura-afro-brasileira-e-indigena-lei-11-645-200",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-26-28-curriculo.txt",
+      "topico": "pg26-leg-historia-e-cultura-afro-brasileira-e-indigena-lei-11-645-200",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-1-6-principios.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-ldb-8-14.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-21-25-educacao-basica.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-26-28-curriculo.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-29-31-educacao-infantil.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-32-34-ensino-fundamental.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-58-60-educacao-especial.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "incorreta",
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-61-67-profissionais.txt",
+      "topico": "pg26-leg-ldb-lei-9-394-1996-arts-1-a-14-21-a-34-37-a-38-58-a-67-arts",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/lbi-27-30-educacao.txt",
+      "topico": "pg26-leg-lei-brasileira-de-inclusao-lei-13-146-2015-arts-27-a-30",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-1-2022.txt",
+      "topico": "pg26-leg-normas-sobre-computacao-na-educacao-basica-resolucao-cne-ceb",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15388-pne-p1.txt",
+      "topico": "pg26-leg-plano-nacional-de-educacao-lei-15-388-2026",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15388-pne-p2.txt",
+      "topico": "pg26-leg-plano-nacional-de-educacao-lei-15-388-2026",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l14533.txt",
+      "topico": "pg26-leg-politica-nacional-de-educacao-digital-lei-14-533-2023",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-d12686.txt",
+      "topico": "pg26-leg-politica-nacional-de-educacao-especial-inclusiva-decreto-12",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes",
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l14811.txt",
+      "topico": "pg26-leg-protecao-contra-violencia-em-estabelecimentos-educacionais-l",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/lei-13185-bullying.txt",
+      "topico": "pg26-leg-protecao-contra-violencia-em-estabelecimentos-educacionais-l",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-lgpd-14.txt",
+      "topico": "pg26-leg-protecao-de-dados-de-criancas-e-adolescentes-lgpd-lei-13-709",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-1-2024-p1.txt",
+      "topico": "pg26-leg-qualidade-e-equidade-para-a-educacao-infantil-resolucao-cne",
+      "estilos": [
+        "lacuna_lei",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-1-2024-p2.txt",
+      "topico": "pg26-leg-qualidade-e-equidade-para-a-educacao-infantil-resolucao-cne",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-d12385.txt",
+      "topico": "pg26-leg-regulamentacao-da-lei-15-100-2025-decreto-12-385-2025",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15100.txt",
+      "topico": "pg26-leg-uso-de-aparelhos-eletronicos-pessoais-nas-escolas-lei-15-100",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/autores/hoffmann.txt",
+      "topico": "pg26-ped-avaliacao-recuperacao-e-acompanhamento-das-aprendizagens",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-avaliacao-recuperacao-e-acompanhamento-das-aprendizagens",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/autores/bncc-educacao-infantil.txt",
+      "topico": "pg26-ped-base-nacional-comum-curricular-bncc",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-base-nacional-comum-curricular-bncc",
+      "estilos": [
+        "situacao_sala",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-1-2022.txt",
+      "topico": "pg26-ped-computacao-na-educacao-basica-complemento-a-bncc",
+      "estilos": [
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-computacao-na-educacao-basica-complemento-a-bncc",
+      "estilos": [
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/autores/freire.txt",
+      "topico": "pg26-ped-concepcoes-de-educacao-escola-curriculo-conhecimento-ensino",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/autores/zabala.txt",
+      "topico": "pg26-ped-concepcoes-de-educacao-escola-curriculo-conhecimento-ensino",
+      "estilos": [
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-concepcoes-de-educacao-escola-curriculo-conhecimento-ensino",
+      "estilos": [
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/lei-13185-bullying.txt",
+      "topico": "pg26-ped-convivencia-escolar-cultura-de-paz-e-prevencao-de-violencias",
+      "estilos": [
+        "situacao_sala",
+        "lacuna_lei"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l14811.txt",
+      "topico": "pg26-ped-convivencia-escolar-cultura-de-paz-e-prevencao-de-violencias",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-curriculo-interdisciplinaridade-e-temas-contemporaneos-trans",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-curriculo-paulista-educacao-infantil-e-ensino-fundamental",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/autores/zabala.txt",
+      "topico": "pg26-ped-didatica-planejamento-e-organizacao-do-trabalho-docente",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-didatica-planejamento-e-organizacao-do-trabalho-docente",
+      "estilos": [
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/cf-205-214-educacao.txt",
+      "topico": "pg26-ped-educacao-como-direito-social-e-funcao-da-escola-publica",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-1-6-principios.txt",
+      "topico": "pg26-ped-educacao-como-direito-social-e-funcao-da-escola-publica",
+      "estilos": [
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l14533.txt",
+      "topico": "pg26-ped-educacao-digital-letramento-e-cidadania-digital",
+      "estilos": [
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rceb-2-2025-p1.txt",
+      "topico": "pg26-ped-educacao-digital-letramento-e-cidadania-digital",
+      "estilos": [
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/autores/mantoan.txt",
+      "topico": "pg26-ped-educacao-inclusiva-equidade-e-acessibilidade-curricular",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/lbi-27-30-educacao.txt",
+      "topico": "pg26-ped-educacao-inclusiva-equidade-e-acessibilidade-curricular",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-rcp-1-2004.txt",
+      "topico": "pg26-ped-educacao-para-as-relacoes-etnico-raciais-e-combate-as-discri",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l11645.txt",
+      "topico": "pg26-ped-educacao-para-as-relacoes-etnico-raciais-e-combate-as-discri",
+      "estilos": [
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-metodologias-de-ensino-metodologias-ativas-e-praticas-invest",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-piaget-vigotski-e-wallon-desenvolvimento-e-aprendizagem",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-ldb-8-14.txt",
+      "topico": "pg26-ped-projeto-politico-pedagogico-e-gestao-democratica",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-projeto-politico-pedagogico-e-gestao-democratica",
+      "estilos": [
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/leis/ldb-61-67-profissionais.txt",
+      "topico": "pg26-ped-saberes-docentes-formacao-continuada-e-etica-profissional",
+      "estilos": [
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-ped-saberes-docentes-formacao-continuada-e-etica-profissional",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15100.txt",
+      "topico": "pg26-ped-uso-seguro-e-pedagogico-das-tecnologias-no-ambiente-escolar",
+      "estilos": [
+        "situacao_sala"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-l15211.txt",
+      "topico": "pg26-ped-uso-seguro-e-pedagogico-das-tecnologias-no-ambiente-escolar",
+      "estilos": [
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/leis/pg-d12385.txt",
+      "topico": "pg26-ped-uso-seguro-e-pedagogico-das-tecnologias-no-ambiente-escolar",
+      "estilos": [
+        "direta"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-classes-de-palavras-formacao-e-flexao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-coesao-coerencia-e-progressao-textual",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-concordancia-regencia-e-crase",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-leitura-e-interpretacao-de-textos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-ortografia-acentuacao-e-pontuacao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-pronomes-e-colocacao-pronominal",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-reescrita-e-equivalencia-de-sentido",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-sentido-das-palavras-e-efeitos-de-sentido",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-sintaxe-da-oracao-e-do-periodo",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "referencias/conteudos/bb-portugues.txt",
+      "topico": "pg26-lp-variacao-linguistica-norma-padrao-e-adequacao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-alfabetizacao-letramento-e-sistema-de-escrita-alfabetica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-ciencias-da-natureza-historia-geografia-arte-e-educacao-fisi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-concepcoes-de-infancia-crianca-desenvolvimento-e-aprendizage",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-direitos-de-aprendizagem-e-campos-de-experiencias-na-educaca",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-educacao-especial-inclusiva-aee-e-acessibilidade-curricular",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-eja-curriculo-praticas-sociais-metodologias-e-acesso",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-eja-direito-a-educacao-sujeitos-e-educacao-popular",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-interdisciplinaridade-projetos-e-sequencias-didaticas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-matematica-nos-anos-iniciais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-observacao-avaliacao-e-transicao-na-educacao-infantil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-oralidade-leitura-producao-escrita-generos-e-literatura-infa",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-planejamento-avaliacao-recuperacao-e-acompanhamento-da-apren",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-relacao-escola-familia-e-comunidade-e-educacao-digital",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-adj1-tempos-espacos-materiais-rotinas-brincadeiras-e-interacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-abordagem-triangular-e-praticas-contemporaneas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-arte-como-conhecimento-linguagem-e-producao-cultural",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-criacao-fruicao-reflexao-e-mediacao-cultural",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-cultura-visual-leitura-de-imagens-e-patrimonio-cultural",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-direitos-autorais-uso-etico-de-imagens-e-diversidade-cultura",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-ensino-de-arte-planejamento-e-avaliacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-historia-da-arte-e-manifestacoes-artisticas-em-diferentes-cu",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-inclusao-acessibilidade-e-adaptacao-de-materiais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-linguagens-artisticas-elementos-e-processos-de-criacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3art-tecnologias-digitais-e-producao-multimodal-em-arte",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-atmosfera-hidrosfera-geosfera-clima-e-dinamica-do-planeta",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-ecologia-ciclos-biogeoquimicos-e-biodiversidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-educacao-ambiental-e-sustentabilidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-energia-calor-ondas-eletricidade-magnetismo-e-movimento",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-ensino-de-ciencias-nos-anos-finais-e-na-eja",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-ensino-por-investigacao-e-comunicacao-cientifica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-genetica-corpo-humano-saude-reproducao-e-sexualidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-interdisciplinaridade-inclusao-avaliacao-e-especificidades-d",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-leitura-e-interpretacao-de-textos-imagens-tabelas-e-graficos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-materia-substancias-misturas-e-transformacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-natureza-historia-e-filosofia-das-ciencias-e-relacoes-com-a",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-organizacao-celular-diversidade-e-evolucao-dos-seres-vivos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-planejamento-de-atividades-praticas-e-seguranca-experimental",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3cie-universo-sistema-solar-e-movimentos-da-terra-e-da-lua",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-acessibilidade-curricular-e-recursos-de-apoio-a-aprendizagem",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-alfabetizacao-numeramento-autonomia-e-participacao-social",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-atendimento-educacional-especializado-organizacao-oferta-e-a",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-avaliacao-pedagogica-estudo-de-caso-paee-e-pei",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-deficiencia-intelectual-e-compreensao-das-necessidades-educa",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-educacao-especial-inclusiva-fundamentos-direitos-e-enfrentam",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-ensino-colaborativo-e-articulacao-com-familia-e-rede-interse",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-estrategias-pedagogicas-e-apoios-para-estudantes-com-deficie",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-materiais-acessiveis-e-avaliacao-inclusiva-individualizada",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3di-politica-nacional-de-educacao-especial-inclusiva-e-rede-naci",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-brincadeiras-jogos-e-esportes-no-ensino-fundamental-e-na-eja",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-corpo-atividade-fisica-saude-lazer-e-qualidade-de-vida",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-corpo-movimento-ludicidade-expressao-e-aprendizagem",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-educacao-fisica-na-educacao-infantil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-esporte-escolar-participacao-cooperacao-e-competicao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-fundamentos-da-educacao-fisica-escolar-e-cultura-corporal-de",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-ginasticas-dancas-lutas-e-praticas-corporais-de-aventura-e-c",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-inclusao-acessibilidade-e-adaptacao-das-praticas-para-estuda",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-interdisciplinaridade-etica-convivencia-e-diversidade-cultur",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-planejamento-metodologias-organizacao-e-avaliacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-seguranca-e-prevencao-de-acidentes-nas-praticas-corporais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ef-uso-critico-e-pedagogico-de-recursos-digitais-na-educacao-fi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-brasil-estado-de-sao-paulo-e-baixada-santista",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-cartografia-e-geotecnologias",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-economia-globalizacao-e-desigualdades-socioespaciais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-educacao-geografica-conceitos-e-raciocinio-geografico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-elementos-e-dinamicas-da-geografia-fisica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-inclusao-avaliacao-e-tecnologias-no-ensino-de-geografia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-metodologias-e-praticas-de-ensino-de-geografia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-populacao-migracoes-e-urbanizacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3geo-riscos-mudancas-climaticas-e-sustentabilidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-conhecimento-historico-conceitos-fontes-e-relacoes-temporais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-direitos-humanos-diversidade-e-grupos-historicamente-silenci",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-ensino-de-historia-nos-anos-finais-e-na-eja",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-historia-antiga-medieval-moderna-e-contemporanea",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-historia-da-africa-diasporas-e-culturas-afro-brasileiras",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-historia-do-brasil-da-colonizacao-as-transformacoes-contempo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-historia-e-culturas-dos-povos-indigenas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-historia-local-e-regional-praia-grande-baixada-santista-e-sa",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-investigacao-historica-e-uso-de-diferentes-fontes-e-recursos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3his-narrativas-argumentacao-interdisciplinaridade-inclusao-e-ava",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-abordagens-comunicativas-ensino-por-tarefas-generos-e-projet",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-compreensao-de-textos-e-construcao-de-sentidos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-especificidades-da-educacao-de-jovens-e-adultos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-generos-textuais-e-situacoes-comunicativas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-ingles-como-lingua-franca-e-diversidade-linguistica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-letramentos-multiletramentos-e-letramento-critico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-literatura-e-manifestacoes-culturais-de-paises-e-comunidades",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-morfossintaxe-da-lingua-inglesa-em-contexto",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-planejamento-materiais-didaticos-e-avaliacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-producao-e-interacao-oral-e-escrita",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-recursos-digitais-educacao-midiatica-inclusao-e-acessibilida",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3ing-vocabulario-semantica-e-pronuncia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-alfabetizacao-letramento-e-ensino-de-lingua-portuguesa-na-ej",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-concepcoes-de-linguagem-lingua-texto-discurso-e-gramatica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-concordancia-regencia-crase-colocacao-pronominal-e-pontuacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-fonetica-fonologia-ortografia-e-acentuacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-generos-campos-de-atuacao-e-situacoes-comunicativas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-literaturas-de-lingua-portuguesa-e-formacao-do-leitor",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-morfologia-formacao-de-palavras-e-classes-gramaticais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-multiletramentos-educacao-midiatica-e-uso-etico-das-tecnolog",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-planejamento-avaliacao-inclusao-e-acessibilidade-no-ensino",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-praticas-de-linguagem-e-estrategias-de-leitura",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-producao-textual-e-etapas-do-processo-de-escrita",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-semantica-pragmatica-e-efeitos-de-sentido",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-sintaxe-da-oracao-e-do-periodo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-textualidade-coesao-coerencia-e-progressao-tematica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3lp-variacao-linguistica-norma-padrao-e-preconceito-linguistico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-algebra-proporcionalidade-sequencias-e-funcoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-avaliacao-analise-de-erros-e-acompanhamento-da-aprendizagem",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-educacao-matematica-numeramento-e-letramento-matematico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-estatistica-e-probabilidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-geometria-plana-e-espacial",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-grandezas-medidas-e-sistema-monetario",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-historia-da-matematica-etnomatematica-e-praticas-sociocultur",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-inclusao-acessibilidade-educacao-digital-e-especificidades-d",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-jogos-materiais-manipulaveis-tecnologias-e-representacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-numeros-e-operacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-planejamento-e-organizacao-do-ensino-de-matematica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "pg26-p3mat-resolucao-de-problemas-e-processos-investigativos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    }
+  ]
+}
