@@ -108,3 +108,21 @@ export function pickFiltered(items: FilterItem[], last: Map<string, boolean>, n:
   const right = shuffle(items.filter((q) => last.get(q.id) === true));
   return [...fresh, ...wrong, ...right].slice(0, n).map((q) => q.id);
 }
+
+/** Ordena os ids sorteados por matéria e depois por assunto (na ordem dada), para o bloco vir organizado. */
+export function groupByMateria(ids: string[], items: FilterItem[], materiaOrder: string[], assuntoOrder: string[]): string[] {
+  const byId = new Map(items.map((q) => [q.id, q]));
+  const rank = (order: string[], v: string | null) => {
+    const i = v == null ? -1 : order.indexOf(v);
+    return i < 0 ? order.length : i;
+  };
+  return ids
+    .map((id, i) => ({ id, i, q: byId.get(id) }))
+    .sort(
+      (a, b) =>
+        rank(materiaOrder, a.q?.materia ?? null) - rank(materiaOrder, b.q?.materia ?? null) ||
+        rank(assuntoOrder, a.q?.assunto ?? null) - rank(assuntoOrder, b.q?.assunto ?? null) ||
+        a.i - b.i,
+    )
+    .map((x) => x.id);
+}

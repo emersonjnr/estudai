@@ -1,6 +1,7 @@
 import "server-only";
 import { requireUser } from "@/lib/supabase/server";
-import { AREAS } from "@/domain/areas";
+import { AREAS, type Area } from "@/domain/areas";
+import { PAST_TOPICS, subtopicKey } from "@/domain/past-topics";
 import type { FilterItem, Origin } from "@/domain/question-filter";
 import { getQuestionBank } from "./questions";
 import { pastOverview } from "./past-exams";
@@ -29,14 +30,28 @@ async function provas(): Promise<FilterPool> {
   const items: FilterItem[] = qs.flatMap((q) => {
     const e = meta.get(q.source_exam_id);
     if (!e) return []; // prova com poucas questões prontas ainda não aparece
-    return [{ id: q.id, materia: q.area && q.area in AREAS ? q.area : "especificos", assunto: null, banca: e.board, ano: e.year, prova: e.id }];
+    const materia = q.area && q.area in AREAS ? q.area : "especificos";
+    return [{ id: q.id, materia, assunto: q.subtopic ? subtopicKey(materia, q.subtopic) : null, banca: e.board, ano: e.year, prova: e.id }];
   });
+  // Assuntos que têm questão, na ordem da lista de cada matéria (as matérias sem lista, em ordem alfabética).
+  const seen = new Map<string, { id: string; title: string; materia: string }>();
+  for (const q of qs) {
+    if (!q.subtopic) continue;
+    const materia = q.area && q.area in AREAS ? q.area : "especificos";
+    const id = subtopicKey(materia, q.subtopic);
+    if (!seen.has(id)) seen.set(id, { id, title: q.subtopic, materia });
+  }
+  const rank = (a: { title: string; materia: string }) => {
+    const i = PAST_TOPICS[a.materia as Area]?.indexOf(a.title) ?? -1;
+    return i < 0 ? 999 : i;
+  };
+  const assuntos = [...seen.values()].sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, "pt-BR"));
   return {
     origem: "provas",
     items,
     last,
     materiaLabel: new Map(Object.entries(AREAS)),
-    assuntos: [],
+    assuntos,
     provas: exams.map((e) => ({ id: e.id, label: [e.cargo ?? e.title, e.org, e.year, e.board].filter(Boolean).join(" · ") })),
     examTitle: "",
   };

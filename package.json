@@ -30,7 +30,8 @@
     "acervo:processar": "tsx scripts/acervo/processar.mts",
     "acervo:resolver": "tsx scripts/acervo/resolver-pendentes.mts",
     "acervo:conferir": "tsx scripts/acervo/conferir.mts",
-    "aulas:gerar": "tsx scripts/aulas/gerar.mts"
+    "aulas:gerar": "tsx scripts/aulas/gerar.mts",
+    "acervo:classificar": "tsx scripts/acervo/classificar.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

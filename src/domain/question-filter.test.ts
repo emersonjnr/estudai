@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFilter, countBy, filterQuery, parseFilter, pickFiltered, type FilterItem } from "./question-filter";
+import { applyFilter, countBy, filterQuery, groupByMateria, parseFilter, pickFiltered, type FilterItem } from "./question-filter";
 
 const items: FilterItem[] = [
   { id: "a", materia: "portugues", assunto: null, banca: "IBAM", ano: 2022, prova: "p1" },
@@ -60,5 +60,13 @@ describe("countBy / pickFiltered", () => {
     expect(out.slice(0, 2).sort()).toEqual(["c", "d"]);
     expect(out.slice(2)).toEqual(["b", "a"]);
     expect(pickFiltered(items, last, 1)).toHaveLength(1);
+  });
+});
+
+describe("groupByMateria", () => {
+  it("agrupa por matéria e assunto mantendo o resto na ordem", () => {
+    const mk = (id: string, materia: string, assunto: string | null) => ({ id, materia, assunto, banca: null, ano: null, prova: null });
+    const items = [mk("1", "matematica", "m|b"), mk("2", "portugues", "p|b"), mk("3", "portugues", "p|a"), mk("4", "matematica", null)];
+    expect(groupByMateria(["1", "2", "3", "4"], items, ["portugues", "matematica"], ["p|a", "p|b", "m|b"])).toEqual(["3", "2", "1", "4"]);
   });
 });
