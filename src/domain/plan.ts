@@ -14,7 +14,7 @@
 import { addDays, daysBetween } from "./study";
 import { SECONDS_PER_CARD } from "./flash";
 
-export type ActivityKind = "estudo" | "revisao" | "flashcards" | "simulado";
+export type ActivityKind = "estudo" | "revisao" | "flashcards" | "simulado" | "redacao";
 export type RevKey = "rev_24h" | "rev_7d" | "rev_30d";
 
 export interface PlanPart {
@@ -48,6 +48,8 @@ export interface PlanInput {
   mockMinutes: number;
   /** Sem data de prova: quantos dias planejar. */
   horizonDays?: number;
+  /** Edital com redação/discursiva: uma por semana, com estes minutos. */
+  essayMinutes?: number | null;
   /** 'peso' (padrão): reparte os dias pelo peso de cada parte. 'minha': uma parte de cada vez, na ordem de `parts`. */
   order?: "peso" | "minha";
 }
@@ -183,6 +185,16 @@ function planFor(input: PlanInput): Plan {
     }
   }
 
+  // Redação: uma por semana (edital com redação), no dia com mais tempo que não seja o do simulado.
+  const essayDays = new Set<string>();
+  if (input.essayMinutes) {
+    for (let start = today; start <= last; start = addDays(start, 7)) {
+      const week = [...Array(7)].map((_, i) => addDays(start, i)).filter((d) => d <= last && weekMinutes[weekday(d)] > 0);
+      const best = week.filter((d) => !mockDays.has(d)).sort((a, b) => weekMinutes[weekday(b)] - weekMinutes[weekday(a)] || a.localeCompare(b))[0];
+      if (best) essayDays.add(best);
+    }
+  }
+
   const days: PlanDay[] = [];
   let included = 0;
   for (let date = today; date <= last; date = addDays(date, 1)) {
@@ -241,6 +253,19 @@ function planFor(input: PlanInput): Plan {
         partId: null,
         topicId: null,
         reason: "Reta final: um simulado por semana, com o tempo e os pesos da prova, para treinar o ritmo.",
+      });
+    }
+
+    // 4) Redação da semana.
+    if (essayDays.has(date) && input.essayMinutes) {
+      push({
+        id: `redacao:${date}`,
+        kind: "redacao",
+        title: "Redação no tempo da prova",
+        minutes: input.essayMinutes,
+        partId: null,
+        topicId: null,
+        reason: "Uma redação por semana, corrigida pelos critérios do edital: é o que leva a nota até o mínimo.",
       });
     }
 

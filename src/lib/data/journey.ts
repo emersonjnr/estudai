@@ -5,7 +5,12 @@ import { buildPlan, weekFromProfile, type PlanPart, type PlanTopic } from "@/dom
 import { todayISO } from "@/domain/study";
 import { log } from "@/lib/log";
 import { syncAutoCards } from "./auto-cards";
+import { essayRules, type EssayRules } from "@/domain/essay";
+
 import { createAdminClient } from "@/lib/supabase/server";
+
+/** Tempo da redação semanal no plano: ~1 h para redação, ~30 min para uma discursiva. */
+const essayMinutesOf = (r: EssayRules | null) => (r ? (r.kind === "discursiva" ? 30 : 60) : null);
 
 /** Tudo o que a Jornada precisa: o plano calculado agora e o histórico para os dias que já passaram. */
 export async function getJourney() {
@@ -14,7 +19,7 @@ export async function getJourney() {
   const { supabase, userId, exam, parts, topics, sessions } = ed;
   const [{ data: profile, error }, { data: catalog }] = await Promise.all([
     supabase.from("profiles").select("display_name, hours_per_day, study_weekdays, week_minutes, plan_order").eq("user_id", userId).maybeSingle(),
-    exam.exam_id ? supabase.from("exams").select("duration_minutes").eq("id", exam.exam_id).maybeSingle() : Promise.resolve({ data: null }),
+    exam.exam_id ? supabase.from("exams").select("duration_minutes, essay").eq("id", exam.exam_id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   if (error) log.error("db.journey_profile", { user: userId, code: error.code });
 
@@ -48,6 +53,7 @@ export async function getJourney() {
     topics: planTopics,
     dueCards: deck.queue.ids.length,
     mockMinutes: (catalog?.duration_minutes as number | null) ?? 120,
+    essayMinutes: essayMinutesOf(essayRules(catalog?.essay as Record<string, unknown> | null)),
     order: profile?.plan_order === "minha" ? "minha" : "peso",
   });
   // Cards automáticos dos assuntos que o plano de hoje traz (aparecem nos Flashcards a partir de agora).

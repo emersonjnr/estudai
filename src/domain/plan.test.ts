@@ -140,3 +140,18 @@ describe("apoio", () => {
     expect(fmtMinutes(180)).toBe("3h");
   });
 });
+
+describe("redação no plano", () => {
+  it("uma por semana, no dia com mais tempo, fora do dia do simulado", () => {
+    const p = buildPlan(base({ essayMinutes: 60, weekMinutes: [0, 60, 60, 60, 60, 60, 240] }));
+    const essays = p.days.filter((d) => d.activities.some((a) => a.kind === "redacao"));
+    expect(essays.length).toBeGreaterThanOrEqual(8);
+    const mocks = new Set(p.days.filter((d) => d.activities.some((a) => a.kind === "simulado")).map((d) => d.date));
+    for (const d of essays) expect(mocks.has(d.date)).toBe(false);
+    // antes da reta final (sem simulado na semana), vai para o sábado (240 min)
+    expect(new Date(`${essays[0].date}T12:00:00Z`).getUTCDay()).toBe(6);
+  });
+  it("sem redação no edital, nada de redação no plano", () => {
+    expect(buildPlan(base()).days.some((d) => d.activities.some((a) => a.kind === "redacao"))).toBe(false);
+  });
+});

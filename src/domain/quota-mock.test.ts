@@ -3,13 +3,15 @@ import { canStartMock, checkQuota, monthStartISO } from "./quota";
 import { selectMock, type PartSpec, type PoolQuestion } from "./mock-select";
 
 describe("cotas de IA", () => {
-  it("Essencial não inclui IA+ (redação, caderno → cards)", () => {
-    expect(checkQuota("essencial", "redacao", 0)).toMatchObject({ allowed: false, reason: "nao_incluso" });
+  it("Essencial não inclui IA+ (caderno → cards)", () => {
+    expect(checkQuota("essencial", "caderno_cards", 0)).toMatchObject({ allowed: false, reason: "nao_incluso" });
     expect(checkQuota("essencial", "ia_basica", 10).allowed).toBe(true);
   });
-  it("IA+ tem 12 redações por mês", () => {
-    expect(checkQuota("essencial_ia", "redacao", 11).allowed).toBe(true);
-    expect(checkQuota("essencial_ia", "redacao", 12)).toMatchObject({ allowed: false, reason: "esgotada" });
+  it("todos os planos têm 4 redações por mês", () => {
+    for (const lvl of ["gratis", "essencial", "essencial_ia"] as const) {
+      expect(checkQuota(lvl, "redacao", 3).allowed).toBe(true);
+      expect(checkQuota(lvl, "redacao", 4)).toMatchObject({ allowed: false, reason: "esgotada" });
+    }
   });
   it("modo leitura não usa IA", () => {
     expect(checkQuota("leitura", "ia_basica", 0).allowed).toBe(false);
@@ -38,7 +40,7 @@ describe("regra do simulado", () => {
 describe("montagem do simulado", () => {
   const seq = () => {
     let i = 0;
-    return () => ((i = (i * 9301 + 49297) % 233280) / 233280);
+    return () => (i = (i * 9301 + 49297) % 233280) / 233280;
   };
   const parts: PartSpec[] = [
     { name: "LP", questions: 2, weight: 1, topics: [{ topicId: "t1", title: "Crase", priority: "media" }] },
