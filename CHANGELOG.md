@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Não lançado]
+### Corrigido
+- 2026-12-01: **enunciado cortado nas inéditas**: a limpeza de "de acordo com a referência" deixava perguntas como "Qual encaminhamento está mais?"; agora vira "…está mais adequado?" (e `npm run questions:limpar` conserta as já gravadas: 11 enunciados). Explicação que começava frase com "a fonte" ganha maiúscula. Mutirão Praia Grande + SEDUC-SP pela aula guiada concluído: 599 inéditas novas (US$ 0,22), 598 aprovadas na conferência.
 ### Adicionado
 - 2026-12-01: **texto das questões inéditas** (gerar_questoes@4, `src/domain/question-text.ts`, `npm run questions:limpar`): o gerador não cita mais "a referência" (o aluno não a vê) nem "Texto 1/2" sem o trecho, e a explicação não fala mais da "primeira/segunda alternativa" (as alternativas são embaralhadas depois, a ordem não batia). A mesma limpeza roda antes de gravar e foi aplicada às 1.037 inéditas existentes (90 enunciados, ~600 explicações, 8 reprovadas).
 - 2026-12-01: **provas anteriores completas** (migração 0036, `npm run acervo:completude`, também na tarefa diária): questão que cita o texto sem tê-lo ganha o texto de apoio da questão anterior da mesma prova (146 recuperadas); a IA confere se cada questão dá para resolver só com o que o aluno vê e esconde (sem apagar) as que dependem de termo grifado, figura, foto, partitura ou estão ilegíveis (309 de 3.937 conteúdos, com o motivo em `hidden_reason`). Questões sobre o que um autor ou documento defende contam como completas (cobram a bibliografia).

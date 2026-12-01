@@ -3,10 +3,30 @@
  */
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Gênero do substantivo da pergunta ("Qual conclusão…" → a; "Qual encaminhamento…" → o). */
+const genero = (n: string) => (/(ção|são|dade|gem|a)$/i.test(n) ? "a" : "o");
+
+/**
+ * Conserta perguntas que terminavam em "…está (mais) de acordo com a referência?" e que a limpeza antiga deixou como
+ * "Qual encaminhamento está mais?": vira "Qual encaminhamento está mais adequado?".
+ */
+export function consertarPerguntaCortada(s: string) {
+  return s.replace(
+    /\b([Qq]ual|[Qq]ue) (\p{L}+)((?: \p{L}+){0,3}) (está|é)( mais)?\?\s*$/u,
+    (_, q, n, mid, v) => `${q} ${n}${mid} ${v} mais adequad${genero(n)}?`,
+  );
+}
+
 /** Tira do enunciado as menções à "referência" (o aluno não a vê). */
 export function limparEnunciado(s: string) {
   return cap(
     s
+      .replace(/ (está|é)( mais)? (de acordo com|conforme|coerente com|compatível com|alinhad[oa] (com|à)) a referência\?/g, " $1 mais ADEQ?")
+      .replace(
+        /\b([Qq]ual|[Qq]ue) (\p{L}+)((?: \p{L}+){0,3}) (está|é) mais ADEQ\?/gu,
+        (_, q, n, mid, v) => `${q} ${n}${mid} ${v} mais adequad${genero(n)}?`,
+      )
+      .replace(/ mais ADEQ\?/g, " mais adequada?")
       .replace(/Com base (exclusivamente )?nas (informações|regras|ideias) (da|apresentadas na) referência, (\w)/gi, (_, _a, _b, _c, l) =>
         l.toUpperCase(),
       )
@@ -35,7 +55,8 @@ export function limparExplicacao(e: string) {
     .replace(/\bna referência\b/gi, "na fonte")
     .replace(/\bda referência\b/gi, "da fonte")
     .replace(/\ba referência\b/gi, "a fonte")
-    .replace(/\bA referência\b/g, "A fonte");
+    .replace(/\bA referência\b/g, "A fonte")
+    .replace(/([.!?]\s+)a fonte\b/g, "$1A fonte");
   return out.length >= 40 ? out : e;
 }
 

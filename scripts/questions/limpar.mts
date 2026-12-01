@@ -8,7 +8,7 @@
  */
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
-import { citaTextoAusente, limparEnunciado, limparExplicacao } from "../../src/domain/question-text";
+import { citaTextoAusente, consertarPerguntaCortada, limparEnunciado, limparExplicacao } from "../../src/domain/question-text";
 
 config({ path: ".env.local", quiet: true });
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
@@ -35,7 +35,7 @@ for (const q of rows) {
     if (aplicar) await db.from("questions").update({ status: "rejeitada" }).eq("id", q.id);
     continue;
   }
-  const stem = limparEnunciado(q.stem);
+  const stem = consertarPerguntaCortada(limparEnunciado(q.stem));
   const explanation = q.explanation ? limparExplicacao(q.explanation) : q.explanation;
   if (stem !== q.stem) tot.enunciados++;
   if (explanation !== q.explanation) tot.explicacoes++;
