@@ -63,12 +63,21 @@ function env() {
 let anthropicClient: AnthropicFoundry | null = null;
 let openaiClient: OpenAI | null = null;
 let groqClient: OpenAI | null = null;
+let cerebrasClient: OpenAI | null = null;
 
 function groq() {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new AiTaskError("Defina GROQ_API_KEY (modo dev) ou use AI_MODE=prod.", "config");
   groqClient ??= new OpenAI({ apiKey, baseURL: "https://api.groq.com/openai/v1", maxRetries: 2, timeout: 2 * 60_000 });
   return groqClient;
+}
+
+/** Cerebras (grátis): API compatível com OpenAI. Só o conferente reserva usa. */
+function cerebras() {
+  const apiKey = process.env.CEREBRAS_API_KEY;
+  if (!apiKey) throw new AiTaskError("Defina CEREBRAS_API_KEY no .env.local para usar o conferente reserva.", "config");
+  cerebrasClient ??= new OpenAI({ apiKey, baseURL: "https://api.cerebras.ai/v1", maxRetries: 2, timeout: 2 * 60_000 });
+  return cerebrasClient;
 }
 
 function anthropic() {
@@ -107,7 +116,9 @@ export async function runTask<S extends z.ZodType>(opts: RunTaskOptions<S>): Pro
         ? await callClaude(opts, choice.deployment, choice.maxOutputTokens, choice.effort)
         : choice.provider === "groq"
           ? await callGroq(opts, choice.deployment, choice.maxOutputTokens)
-          : await callOpenAI(opts, choice.deployment, choice.maxOutputTokens);
+          : choice.provider === "cerebras"
+            ? await callGroq(opts, choice.deployment, choice.maxOutputTokens, cerebras())
+            : await callOpenAI(opts, choice.deployment, choice.maxOutputTokens);
 
     const ms = Date.now() - started;
     const costUsd = estimateCostUsd(choice.deployment, r.inputTokens, r.outputTokens);
@@ -185,10 +196,15 @@ async function callOpenAI<S extends z.ZodType>(opts: RunTaskOptions<S>, model: s
   };
 }
 
-/** Groq (modo dev): API compatível com OpenAI, chat completions + JSON schema. */
-async function callGroq<S extends z.ZodType>(opts: RunTaskOptions<S>, model: string, maxTokens: number): Promise<RawResult<z.infer<S>>> {
-  if (opts.pdf) throw new AiTaskError(`A tarefa ${opts.task} com PDF não roda no Groq.`, "config");
-  const r = await groq().chat.completions.create({
+/** Groq (modo dev) e Cerebras: APIs compatíveis com OpenAI, chat completions + JSON schema. */
+async function callGroq<S extends z.ZodType>(
+  opts: RunTaskOptions<S>,
+  model: string,
+  maxTokens: number,
+  client: OpenAI = groq(),
+): Promise<RawResult<z.infer<S>>> {
+  if (opts.pdf) throw new AiTaskError(`A tarefa ${opts.task} com PDF não roda no Groq/Cerebras.`, "config");
+  const r = await client.chat.completions.create({
     model,
     max_completion_tokens: maxTokens,
     messages: [

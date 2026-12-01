@@ -3,6 +3,7 @@
  * Um segundo modelo, de outra família (Groq, grátis), resolve às cegas. A questão é APROVADA sozinha quando:
  *   - as duas IAs dão a mesma letra, as duas com confiança ≥ 0,9;
  *   - não depende de imagem/destaque/texto ausente e ninguém apontou problema.
+ * Quando a cota diária do Groq acaba, segue com o mesmo modelo na Cerebras (grátis), se CEREBRAS_API_KEY estiver no .env.local.
  * O resto continua em rascunho para revisão humana (Admin → Provas anteriores), com a segunda opinião anotada.
  *
  *   npm run acervo:conferir
@@ -49,11 +50,14 @@ console.log(`${open.length} respostas da IA para conferir.`);
 
 const tot = { aprovadas: 0, revisar: 0 };
 let waits = 0;
+// Começa no Groq; quando a cota DIÁRIA dele acaba, passa para a reserva (Cerebras, grátis) se houver chave.
+let task: "conferir_gabarito" | "conferir_gabarito_reserva" = "conferir_gabarito";
+const temReserva = !!process.env.CEREBRAS_API_KEY;
 for (let i = 0; i < open.length; i += 6) {
   const batch = open.slice(i, i + 6);
   try {
     const r = await runTask({
-      task: "conferir_gabarito",
+      task,
       promptVersion: conferir.VERSION,
       system: conferir.system,
       input: conferir.buildInput({
@@ -93,9 +97,20 @@ for (let i = 0; i < open.length; i += 6) {
     const msg = String((e as Error).message);
     console.log(`\n✗ ${msg.slice(0, 140)}`);
     if (/quota|rate|429|limit/i.test(msg)) {
+      if (task === "conferir_gabarito" && temReserva && /per day|TPD|RPD/i.test(msg)) {
+        console.log("Cota diária do Groq acabou: seguindo com o conferente reserva (Cerebras).");
+        task = "conferir_gabarito_reserva";
+        waits = 0;
+        i -= 6;
+        continue;
+      }
       // Limite do plano grátis é por minuto (e por dia): espera e tenta o mesmo lote; depois de várias seguidas, para.
       if (++waits > 6) {
-        console.log("Cota grátis do conferente acabou por hoje; o resto fica para a próxima rodada.");
+        console.log(
+          temReserva
+            ? "Cotas grátis dos conferentes acabaram por hoje; o resto fica para a próxima rodada."
+            : "Cota grátis do conferente acabou por hoje (sem CEREBRAS_API_KEY não há reserva); o resto fica para a próxima rodada.",
+        );
         break;
       }
       await sleep(65_000);
