@@ -25,6 +25,8 @@ export interface GenerateInput {
   styles: gerar.Estilo[];
   /** Questões reais parecidas (RAG) como modelo de estilo. Padrão: busca no acervo. */
   examples?: boolean;
+  /** De onde veio a referência (arquivo ou "aula"), guardado na questão para rastrear e retomar mutirões. */
+  refPath?: string;
 }
 
 export interface GenerateReport {
@@ -121,7 +123,7 @@ export async function generateAndStore(db: SupabaseClient, input: GenerateInput)
       status: blocking ? "rejeitada" : "em_revisao",
       prompt_version: gerar.VERSION,
       model: result.model,
-      source_ref: { topico: topic.title, trecho_da_fonte: q.trecho_da_fonte },
+      source_ref: { topico: topic.title, trecho_da_fonte: q.trecho_da_fonte, ...(input.refPath ? { ref: input.refPath } : {}) },
       checks: issues,
       content_hash: questionHash(q.enunciado, q.correta),
     };

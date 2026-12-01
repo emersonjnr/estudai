@@ -1,9 +1,10 @@
 import "server-only";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
-import { AREAS, lawMayBeOutdated, type Area } from "@/domain/areas";
-import { PAST_TOPICS } from "@/domain/past-topics";
+import { AREAS, AREAS_BY_CAREER, lawMayBeOutdated, type Area } from "@/domain/areas";
+import { PAST_TOPICS, uniqueByContent } from "@/domain/past-topics";
 import type { BlockQuestion } from "./questions";
 import { allRows } from "./paged";
+import { getActiveExam } from "./queries";
 
 /**
  * Provas anteriores (questões reais). As tabelas source_* ficam fechadas para o aluno; aqui o servidor lê com a
@@ -31,11 +32,15 @@ export async function pastOverview() {
       supabase.from("source_attempts").select("source_question_id, correct").order("answered_at").range(a, b),
     ),
   ]);
+  const all = qs ?? [];
+  const unique = uniqueByContent(all);
   const byArea = new Map<Area, number>();
+  // A prova completa mostra todas as questões dela (inclusive as que se repetem em outras provas).
   const byExam = new Map<string, number>();
+  for (const q of all) byExam.set(q.source_exam_id, (byExam.get(q.source_exam_id) ?? 0) + 1);
   /** Matéria → assunto → nº de questões. */
   const byTopic = new Map<Area, Map<string, number>>();
-  for (const q of qs ?? []) {
+  for (const q of unique) {
     const a = ((q.area as Area) in AREAS ? q.area : "especificos") as Area;
     byArea.set(a, (byArea.get(a) ?? 0) + 1);
     if (q.subtopic) {
@@ -43,7 +48,6 @@ export async function pastOverview() {
       m.set(q.subtopic, (m.get(q.subtopic) ?? 0) + 1);
       byTopic.set(a, m);
     }
-    byExam.set(q.source_exam_id as string, (byExam.get(q.source_exam_id as string) ?? 0) + 1);
   }
   const list: PastExam[] = (exams ?? [])
     .filter((e) => (byExam.get(e.id as string) ?? 0) >= 5)
@@ -67,29 +71,51 @@ export async function pastOverview() {
     seen: new Set(answered.map((a) => a.source_question_id as string)),
     /** Última resposta do aluno em cada questão (true = acertou). */
     last: new Map(answered.map((a) => [a.source_question_id, a.correct])),
-    questions: qs,
+    /** Uma por conteúdo (sem as repetidas entre provas). */
+    questions: unique,
   };
 }
 
 /** Questões de provas anteriores prontas para o aluno (aprovadas, não anuladas, com resposta). Sem gabarito. */
 export async function approvedSourceQuestions() {
   const db = createAdminClient();
-  return allRows<{ id: string; area: string | null; subtopic: string | null; source_exam_id: string }>((a, b) =>
+  return allRows<PastRow>((a, b) =>
     db
       .from("source_questions")
-      .select("id, area, subtopic, source_exam_id")
+      .select("id, area, subtopic, source_exam_id, content_key, source_exams(year)")
       .eq("review_status", "aprovada")
       .eq("annulled", false)
       .not("correct_index", "is", null)
       .order("id")
-      .range(a, b),
+      .range(a, b)
+      .overrideTypes<PastRow[], { merge: false }>(),
   );
+}
+
+type PastRow = {
+  id: string;
+  area: string | null;
+  subtopic: string | null;
+  source_exam_id: string;
+  content_key: string;
+  source_exams: { year: number } | null;
+};
+
+/** Matérias da carreira do concurso ativo do aluno (ordem de exibição). As outras ficam escondidas por padrão. */
+export async function careerAreas(): Promise<Area[]> {
+  const { supabase, exam } = await getActiveExam();
+  const { data: cat } = exam.exam_id
+    ? await supabase.from("exams").select("positions(careers(slug))").eq("id", exam.exam_id).maybeSingle()
+    : { data: null };
+  const career = (cat?.positions as unknown as { careers: { slug: string } } | null)?.careers.slug ?? "educacao";
+  const profile = career === "bancaria" && /tecnologia/i.test(exam.title) ? "bancaria_ti" : career;
+  return AREAS_BY_CAREER[profile] ?? AREAS_BY_CAREER.educacao;
 }
 
 /** Sorteia até `n` questões aprovadas da área, preferindo as que o aluno ainda não fez. */
 export async function pickAreaBlock(area: Area, n = 10): Promise<string[]> {
   const { seen } = await pastOverview();
-  const rows = (await approvedSourceQuestions()).filter((q) => q.area === area);
+  const rows = uniqueByContent(await approvedSourceQuestions()).filter((q) => q.area === area);
   const ids = rows.map((q) => q.id);
   const fresh = ids.filter((id) => !seen.has(id));
   const pool = fresh.length >= n ? fresh : ids;
@@ -106,6 +132,32 @@ export async function pickAreaBlock(area: Area, n = 10): Promise<string[]> {
     return i >= 0 ? i : t ? 500 + t.charCodeAt(0) : 999;
   };
   return pool.slice(0, n).sort((x, y) => pos(x) - pos(y));
+}
+
+/** Questões reais (sem repetidas) ligadas a um assunto do catálogo, pelos assuntos de prova que ele cobre. */
+export async function pastForTopic(topicId: string) {
+  const db = createAdminClient();
+  const { data: t } = await db.from("topics").select("past_area, past_subtopics").eq("id", topicId).maybeSingle();
+  const area = (t?.past_area as Area | null) ?? null;
+  const subs = (t?.past_subtopics as string[] | null) ?? [];
+  if (!area || !subs.length) return null;
+  const ids = uniqueByContent(await approvedSourceQuestions())
+    .filter((q) => q.area === area && q.subtopic && subs.includes(q.subtopic))
+    .map((q) => q.id);
+  return { area, subtopics: subs, ids };
+}
+
+/** Sorteia até `n` questões reais do assunto, as que o aluno ainda não fez primeiro, agrupadas por assunto de prova. */
+export async function pickTopicBlock(topicId: string, n = 10): Promise<string[]> {
+  const [past, { seen }] = await Promise.all([pastForTopic(topicId), pastOverview()]);
+  if (!past?.ids.length) return [];
+  const fresh = past.ids.filter((id) => !seen.has(id));
+  const pool = fresh.length >= n ? fresh : past.ids;
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
 }
 
 export interface PastQuestion extends BlockQuestion {

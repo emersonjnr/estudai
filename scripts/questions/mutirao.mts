@@ -5,6 +5,10 @@
  *   npm run questions:mutirao                 # todos os lotes
  *   npm run questions:mutirao -- --so lerner  # só os lotes cujo arquivo contém "lerner"
  *   npm run questions:mutirao -- --plano referencias/mutirao-bb.json   # outro plano (ex.: Banco do Brasil)
+ *   npm run questions:mutirao -- --plano referencias/mutirao-pg.json --pular-feitos   # não repete lote que já gerou
+ *
+ * Lote com "ref": "aula" usa a AULA GUIADA do assunto (topic_lessons) como referência: só para assuntos sem texto
+ * oficial; essas questões pedem revisão mais cuidadosa.
  *
  * Em AI_MODE=dev (padrão) usa o Groq: custo zero. Pausa entre lotes por causa do limite do plano grátis.
  */
@@ -28,14 +32,61 @@ const plano = JSON.parse(await readFile(planoPath, "utf8")) as {
   lotes: { ref: string; topico: string; estilos: Estilo[] }[];
 };
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
-const lotes = plano.lotes.filter((l) => !so || l.ref.includes(so));
+let lotes = plano.lotes.filter((l) => !so || l.ref.includes(so) || l.topico.includes(so));
+
+// --pular-feitos: lote cuja referência já gerou questões para o assunto não roda de novo (retomar depois de parar).
+if (args.includes("--pular-feitos")) {
+  const feitos: { source_ref: unknown; topics: unknown }[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data } = await db
+      .from("questions")
+      .select("source_ref, topics!inner(slug)")
+      .is("owner_id", null)
+      .order("id")
+      .range(from, from + 999);
+    feitos.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  const chave = new Set(
+    feitos.map((q) => `${(q.topics as unknown as { slug: string }).slug}|${(q.source_ref as { ref?: string } | null)?.ref ?? ""}`),
+  );
+  const antes = lotes.length;
+  lotes = lotes.filter((l) => !chave.has(`${l.topico}|${l.ref}`));
+  console.log(`Pulando ${antes - lotes.length} lotes já feitos.`);
+}
+
+/** Aula guiada do assunto em texto corrido (referência dos lotes "aula"). */
+async function aulaComoTexto(slug: string): Promise<string> {
+  const { data } = await db.from("topic_lessons").select("content, grounded, topics!inner(slug, title)").eq("topics.slug", slug).maybeSingle();
+  if (!data) throw new Error("assunto ainda sem aula guiada");
+  const a = data.content as import("../../src/ai/prompts/aula-guiada").Output;
+  const t = (data.topics as unknown as { title: string }).title;
+  return [
+    `[AULA GUIADA — conteúdo didático gerado por IA${data.grounded ? " a partir de material de referência" : ""}; revisar com cuidado]`,
+    t,
+    "---",
+    `Objetivo: ${a.objetivo}`,
+    ...a.partes.map((x) => `## ${x.titulo}\n${x.texto}\nExemplo: ${x.exemplo}`),
+    a.comoCai.length ? `Como cai: ${a.comoCai.map((c) => `${c.resumo} (${c.dica})`).join(" ")}` : "",
+    `Pegadinhas: ${a.pegadinhas.join(" ")}`,
+    `Resumo: ${a.resumoFinal.join(" ")}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 
 const total = { saved: 0, rejected: 0, duplicates: 0, failed: 0, usd: 0 };
 for (const [i, lote] of lotes.entries()) {
   const nome = lote.ref.split("/").pop();
   try {
-    const reference = await readFile(lote.ref, "utf8");
-    const r = await generateAndStore(db, { boardSlug: plano.banca, topicSlug: lote.topico, reference, styles: girar(lote.estilos, rodada) });
+    const reference = lote.ref === "aula" ? await aulaComoTexto(lote.topico) : await readFile(lote.ref, "utf8");
+    const r = await generateAndStore(db, {
+      boardSlug: plano.banca,
+      topicSlug: lote.topico,
+      reference,
+      refPath: lote.ref,
+      styles: girar(lote.estilos, rodada),
+    });
     total.saved += r.saved;
     total.rejected += r.rejected;
     total.duplicates += r.duplicates;

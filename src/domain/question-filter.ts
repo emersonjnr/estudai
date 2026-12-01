@@ -14,6 +14,8 @@ export interface QFilter {
   anoMin: number | null;
   prova: string | null;
   situacao: Situation;
+  /** Provas anteriores: incluir matérias de outros cargos (saúde, direito…). Padrão: só as da carreira do aluno. */
+  todas: boolean;
 }
 
 export interface FilterItem {
@@ -54,6 +56,7 @@ export function parseFilter(sp: Params): QFilter {
     anoMin: Number.isInteger(ano) && ano >= 1990 && ano <= 2100 ? ano : null,
     prova: one(sp.prova),
     situacao: sit && sit in SITUATIONS ? (sit as Situation) : "todas",
+    todas: one(sp.todas) === "1",
   };
 }
 
@@ -67,6 +70,7 @@ export function filterQuery(f: QFilter): string {
   if (f.anoMin) p.set("ano", String(f.anoMin));
   if (f.prova) p.set("prova", f.prova);
   if (f.situacao !== "todas") p.set("situacao", f.situacao);
+  if (f.todas) p.set("todas", "1");
   return p.toString();
 }
 

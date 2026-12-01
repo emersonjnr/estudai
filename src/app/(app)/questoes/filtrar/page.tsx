@@ -38,7 +38,7 @@ function summary(f: QFilter): string {
 
 async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const f = parseFilter(await searchParams);
-  const [pool, notebooks] = await Promise.all([getFilterPool(f.origem), myNotebooks()]);
+  const [pool, notebooks] = await Promise.all([getFilterPool(f.origem, { todas: f.todas }), myNotebooks()]);
   const result = applyFilter(pool.items, f, pool.last);
   // Contagem de cada opção com os OUTROS filtros aplicados (quanto sobra se eu marcar esta).
   const byMateria = countBy(applyFilter(pool.items, { ...f, materias: [], assunto: null }, pool.last), "materia");
@@ -92,6 +92,12 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
                 </label>
               ))}
             </div>
+            {f.origem === "provas" && (
+              <label className="flex items-center gap-2 text-sm text-muted">
+                <input type="checkbox" name="todas" value="1" defaultChecked={f.todas} className="size-4" />
+                Mostrar também matérias de outros cargos (saúde, direito, engenharia…)
+              </label>
+            )}
           </fieldset>
 
           {pool.assuntos.length > 0 && (

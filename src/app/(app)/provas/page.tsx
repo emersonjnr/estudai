@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FileClock, Filter, Layers, ListOrdered } from "lucide-react";
-import { getActiveExam } from "@/lib/data/queries";
-import { pastOverview } from "@/lib/data/past-exams";
-import { AREAS, AREAS_BY_CAREER, type Area } from "@/domain/areas";
+import { careerAreas, pastOverview } from "@/lib/data/past-exams";
+import { AREAS, type Area } from "@/domain/areas";
 import { PAST_TOPICS, subtopicKey } from "@/domain/past-topics";
 import { PageHero } from "@/components/page-hero";
 import { Ring } from "@/components/ring";
@@ -23,15 +22,11 @@ export default function ProvasPage({ searchParams }: PageProps<"/provas">) {
 async function Provas({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const tab = sp.aba === "provas" ? "provas" : "materias";
-  const { supabase, exam } = await getActiveExam();
-  const { data: cat } = exam.exam_id
-    ? await supabase.from("exams").select("positions(careers(slug))").eq("id", exam.exam_id).maybeSingle()
-    : { data: null };
-  const career = (cat?.positions as unknown as { careers: { slug: string } } | null)?.careers.slug ?? "educacao";
-  const { byArea, byTopic, exams, totals } = await pastOverview();
-  const profile = career === "bancaria" && /tecnologia/i.test(exam.title) ? "bancaria_ti" : career;
-  const order = AREAS_BY_CAREER[profile] ?? AREAS_BY_CAREER.educacao;
-  const areas = [...order, ...(Object.keys(AREAS) as Area[]).filter((a) => !order.includes(a))].filter((a) => (byArea.get(a) ?? 0) > 0);
+  const todas = sp.todas === "1";
+  const [{ byArea, byTopic, exams, totals }, order] = await Promise.all([pastOverview(), careerAreas()]);
+  // Matérias da carreira do aluno; as de outros cargos (saúde, direito…) só quando ele pede.
+  const outras = (Object.keys(AREAS) as Area[]).filter((a) => !order.includes(a) && (byArea.get(a) ?? 0) > 0);
+  const areas = [...order, ...(todas ? outras : [])].filter((a) => (byArea.get(a) ?? 0) > 0);
   const total = [...byArea.values()].reduce((s, n) => s + n, 0);
   const pct = totals.answered ? Math.round((totals.correct / totals.answered) * 100) : 0;
 
@@ -83,6 +78,13 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
                   </li>
                 ))}
               </ul>
+              {outras.length > 0 && (
+                <Link href={todas ? "/provas" : "/provas?todas=1"} className="self-start text-sm text-muted underline">
+                  {todas
+                    ? "Mostrar só as matérias do meu concurso"
+                    : `Ver também matérias de outros cargos (${outras.map((a) => AREAS[a]).join(", ")})`}
+                </Link>
+              )}
             </section>
           ) : (
             <ExamList exams={exams} />

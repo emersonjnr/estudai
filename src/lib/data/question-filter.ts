@@ -4,7 +4,7 @@ import { AREAS, type Area } from "@/domain/areas";
 import { PAST_TOPICS, subtopicKey } from "@/domain/past-topics";
 import type { FilterItem, Origin } from "@/domain/question-filter";
 import { getQuestionBank } from "./questions";
-import { pastOverview } from "./past-exams";
+import { careerAreas, pastOverview } from "./past-exams";
 
 export interface FilterPool {
   origem: Origin;
@@ -20,12 +20,14 @@ export interface FilterPool {
 }
 
 /** Todas as questões que o aluno pode resolver numa origem, com os metadados para filtrar. Sem gabarito. */
-export async function getFilterPool(origem: Origin): Promise<FilterPool> {
-  return origem === "ineditas" ? ineditas() : provas();
+export async function getFilterPool(origem: Origin, opts: { todas?: boolean } = {}): Promise<FilterPool> {
+  return origem === "ineditas" ? ineditas() : provas(!!opts.todas);
 }
 
-async function provas(): Promise<FilterPool> {
-  const { exams, last, questions: qs } = await pastOverview();
+async function provas(todas: boolean): Promise<FilterPool> {
+  const [{ exams, last, questions: all }, mine] = await Promise.all([pastOverview(), careerAreas()]);
+  // Só as matérias da carreira do aluno, a não ser que ele peça as de outros cargos.
+  const qs = todas ? all : all.filter((q) => mine.includes((q.area ?? "especificos") as Area));
   const meta = new Map(exams.map((e) => [e.id, e]));
   const items: FilterItem[] = qs.flatMap((q) => {
     const e = meta.get(q.source_exam_id);

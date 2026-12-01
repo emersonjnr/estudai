@@ -19,7 +19,7 @@ function fromQuery(query: string) {
 /** Sorteia um bloco do resultado do filtro (não resolvidas primeiro) e abre a tela de resolver. */
 export async function startFiltered(query: string, size: number): Promise<R> {
   const f = fromQuery(String(query));
-  const pool = await getFilterPool(f.origem);
+  const pool = await getFilterPool(f.origem, { todas: f.todas });
   const max = f.origem === "provas" ? 30 : 20;
   const picked = pickFiltered(applyFilter(pool.items, f, pool.last), pool.last, Math.min(Math.max(1, Math.trunc(size) || 10), max));
   // Vem agrupado por matéria e assunto, não misturado.
