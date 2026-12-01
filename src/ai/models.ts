@@ -69,7 +69,7 @@ export const TASK_MODEL = {
   // Teoria rápida de um assunto (uma vez por assunto, serve a todos os alunos).
   primeiro_contato: luna(3000),
   // Aula guiada em partes (uma vez por assunto, serve a todos): mais longa que o primeiro contato.
-  aula_guiada: luna(12000),
+  aula_guiada: luna(20000),
   // Segunda opinião às cegas nas respostas da IA das provas anteriores: outro modelo (Groq, grátis) que o que resolveu (Luna).
   conferir_gabarito: { provider: "groq", deployment: "openai/gpt-oss-120b", maxOutputTokens: 4000 } as ModelChoice,
 } as const satisfies Record<string, ModelChoice>;
