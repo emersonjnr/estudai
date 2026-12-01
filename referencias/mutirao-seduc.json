@@ -1,0 +1,2526 @@
+{
+  "$comment": "Mutirão SEDUC-SP 01/2026 (FGV): sem texto oficial para estes assuntos (gestão de sala vem de livros; específicos sem norma), então a referência é a aula guiada de cada assunto. Revisão: conferência às cegas exige 0,95 + amostra humana.",
+  "banca": "fgv",
+  "lotes": [
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-ambiente-de-aprendizagem-respeito-e-cooperacao",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-articulacao-entre-planejamento-curriculo-ensino-e-avaliacao",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-avaliacao-e-acompanhamento-da-aprendizagem",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-cognicao-memoria-e-pratica-em-willingham",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-comunicacao-orientacao-e-intervencao-docente",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-conducao-do-ensino-e-engajamento-dos-estudantes",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-gestao-da-sala-de-aula-normas-tempo-e-motivacao-em-weinstein",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-gestao-do-tempo-e-do-espaco-pedagogico",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-inclusao-diversidade-e-adequacao-das-praticas-pedagogicas",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-mediacao-de-conflitos-e-gestao-do-comportamento",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-metodologias-ativas-participacao-e-colaboracao",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-planejamento-e-organizacao-do-trabalho-pedagogico",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-planejamento-reverso-e-avaliacao-em-wiggins-e-mctighe",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-gestao-tecnicas-de-planejamento-participacao-e-gestao-da-sala-em-le",
+      "estilos": [
+        "situacao_sala",
+        "proposicoes",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-alfabetizacao-letramento-e-metodos-de-alfabetizacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-analise-linguistica-e-ortografia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-area-e-perimetro-de-figuras-planas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-conjuntos-numericos-naturais-e-racionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-consciencia-fonologica-e-sistema-de-escrita-alfabetica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-figuras-geometricas-planas-e-espaciais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-fluencia-leitora",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-fracoes-representacao-comparacao-equivalencia-e-operacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-generos-discursivos-orais-escritos-e-multissemioticos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-grandezas-e-medidas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-oralidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-praticas-estrategias-e-compreensao-em-leitura",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-probabilidade-e-estatistica-graficos-e-tabelas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-producao-textual-analise-de-textos-e-compreensao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-resolucao-de-problemas-aditivos-e-multiplicativos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-sequencias-numericas-padroes-e-regularidades",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ai-sistema-de-numeracao-decimal-e-funcoes-dos-numeros",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-cultura-identidades-patrimonio-e-relacoes-etnico-raciais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-curadoria-expografia-e-mediacao-cultural",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-dancas-contemporaneas-urbanas-e-cultura-juvenil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-dancas-tradicionais-e-populares-e-matrizes-culturais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-elementos-da-linguagem-visual-e-relacoes-compositivas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-elementos-e-materialidades-da-cena-teatral",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-formas-animadas-circo-historia-do-riso-e-generos-teatrais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-fundamentos-e-praticas-pedagogicas-do-ensino-da-arte",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-jogos-teatrais-improvisacao-e-processos-colaborativos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-matrizes-culturais-manifestacoes-e-relacoes-entre-musica-e-s",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-movimento-consciencia-corporal-e-composicao-coreografica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-notacao-musical-composicao-arranjo-e-tecnologias-digitais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-parametros-do-som-elementos-musicais-e-paisagens-sonoras",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-praticas-e-materialidades-bidimensionais-e-tridimensionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-procedimentos-contemporaneos-intervencoes-espaciais-e-cultur",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-sistema-das-artes-circulacao-e-direitos-de-imagem",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-teatro-contemporaneo-performatividade-e-interfaces-audiovisu",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-arte-teoria-e-historia-da-arte-e-producoes-decoloniais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-anatomia-e-fisiologia-humana-e-comparada",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-bacterias-fungos-virus-e-protozoarios",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-bases-moleculares-da-hereditariedade-e-expressao-genica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-bioetica-e-implicacoes-dos-organismos-geneticamente-modifica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-biotecnologia-engenharia-genetica-e-transgenia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-ciclo-celular-mitose-e-meiose",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-classificacao-biologica-taxonomia-e-filogenia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-conceitos-ecologicos-e-ciclos-biogeoquimicos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-diversidade-vegetal-e-adaptacoes-ao-ambiente-terrestre",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-fotossintese-respiracao-celular-e-fermentacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-genetica-mendeliana-cruzamentos-e-heredogramas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-impactos-ambientais-e-mudancas-climaticas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-ligacao-genica-recombinacao-e-variabilidade-genetica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-morfologia-e-anatomia-dos-orgaos-vegetais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-organizacao-e-composicao-das-celulas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-origem-da-vida-hipoteses-e-experimentos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-saude-publica-prevencao-e-saneamento",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-bio-teorias-evolutivas-evidencias-e-evolucao-humana",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-anatomia-fisiologia-e-integracao-dos-sistemas-do-corpo-human",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-calor-temperatura-e-propagacao-do-calor",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-celulas-e-niveis-de-organizacao-biologica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-ecossistemas-relacoes-ecologicas-e-biodiversidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-energia-circuitos-eletricos-e-consumo-consciente",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-equacoes-quimicas-balanceamento-e-leis-ponderais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-hereditariedade-e-evolucao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-impactos-ambientais-sustentabilidade-e-alteracoes-climaticas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-maquinas-simples-maquinas-termicas-e-combustiveis",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-misturas-propriedades-dos-materiais-estados-fisicos-e-modelo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-modelos-atomicos-e-estrutura-da-materia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-nutricao-saude-e-prevencao-de-doencas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-radiacoes-eletromagneticas-aplicacoes-beneficios-e-riscos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-reproducao-sexualidade-e-saude-sexual-e-reprodutiva",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-sistema-solar-e-universo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-tempo-atmosferico-clima-e-variaveis-meteorologicas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-terra-movimentos-fases-da-lua-e-estacoes-do-ano",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-cie-transformacoes-fisicas-e-quimicas-e-materiais-sinteticos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-acessibilidade-pedagogica-recursos-e-flexibilizacao-do-ensin",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-avaliacao-processual-e-formativa-de-estudantes-com-di",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-barreiras-a-inclusao-e-atuacao-do-professor-especializado",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-documentacao-pedagogica-paee-pei-e-relatorio-as-familias",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-dua-e-planejamento-curricular-inclusivo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-educacao-inclusiva-direitos-diversidade-e-combate-a-infantil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-estrategias-especificas-para-di-comunicacao-funcional-e-habi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-estrategias-pedagogicas-tecnologia-assistiva-e-adaptacoes-de",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-estudo-de-caso-paee-e-identificacao-de-necessidades-educacio",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-independencia-transicao-para-a-vida-adulta-e-trabalho-colabo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-di-resolucao-seduc-n-129-2025",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-atividade-fisica-exercicio-aptidao-fisica-e-sedentarismo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-atividade-fisica-qualidade-de-vida-e-prevencao-de-doencas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-aventura-lazer-espacos-e-acesso-as-praticas-corporais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-capacidades-fisicas-e-praticas-corporais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-composicao-corporal-imagem-corporal-e-padroes-de-beleza",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-dancas-urbanas-e-dancas-de-salao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-esportes-paralimpicos-e-inclusao-de-pessoas-com-deficiencia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-esportes-pouco-praticados-no-brasil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-ginasticas-de-condicionamento-conscientizacao-corporal-e-par",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-identidade-cultural-diversidade-e-preconceitos-nas-praticas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-jogos-de-tabuleiro-jogos-eletronicos-e-cultura-digital",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-jogos-e-brincadeiras-populares-e-tradicionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-lutas-do-brasil-e-do-mundo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-modalidades-e-classificacao-dos-esportes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-praticas-corporais-de-aventura-e-seguranca",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-saude-coletiva-e-fatores-sociais-culturais-e-ambientais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-transformacoes-do-esporte-midia-e-industria-cultural",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ef-treinamento-fisico-e-adaptacoes-do-organismo-ao-exercicio",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-argumentos-invalidos-e-falacias-informais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-atitude-filosofica-questionamento-dialogo-argumentacao-e-cri",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-cidadania-moderna-e-geracoes-de-direitos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-condicao-humana-subjetividade-humanidade-natureza-e-cultura",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-contratualismo-classico-e-legitimidade-do-poder-soberano",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-dignidade-humana-como-principio-dos-direitos-humanos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-empirismo-racionalismo-e-criticismo-na-filosofia-moderna",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-esfera-publica-totalitarismo-poder-disciplinar-e-biopolitica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-etica-da-responsabilidade-bioetica-e-sociedade-tecnologica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-etica-e-principios-da-acao-moral",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-filosofia-antiga-e-autonomia-da-politica-em-maquiavel",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-liberdade-e-existencia-no-existencialismo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-monismo-dualismo-realismo-e-nominalismo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-origem-da-filosofia-consequencias-politicas-e-mythos-e-logos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-pos-modernidade-capitalismo-tardio-e-subjetividade-contempor",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-revolucao-cientifica-falseabilidade-e-programas-de-investiga",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-ser-e-arche-entre-os-pre-socraticos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-filo-teses-argumentos-silogismos-e-argumentos-indutivos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-acustica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-astronomia-e-evolucao-do-universo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-cinematica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-dinamica-trabalho-e-energia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-eletrodinamica-e-circuitos-eletricos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-eletromagnetismo-e-aplicacoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-eletrostatica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-fisica-quantica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-gravitacao-universal-e-leis-de-kepler",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-hidrostatica-e-hidrodinamica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-magnetismo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-ondulatoria",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-optica-geometrica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-termodinamica-e-maquinas-termicas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-fis-termologia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-atividades-economicas-e-organizacao-do-espaco-geografico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-capitalismo-globalizacao-economia-global-e-blocos-economicos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-cartografia-orientacao-coordenadas-escalas-e-mapas-tematicos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-conceitos-geograficos-e-producao-do-espaco",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-demografia-mundial-transicao-demografica-e-piramides-etarias",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-diversidade-regional-e-desigualdades-socioespaciais-no-brasi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-espaco-agrario-brasileiro-e-transformacoes-no-campo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-estado-nacao-territorio-soberania-e-relacoes-internacionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-estrutura-terrestre-relevo-clima-e-mudancas-climaticas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-formacao-territorial-e-regionalizacao-do-brasil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-geopolitica-contemporanea-disputas-territoriais-e-conflitos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-hidrosfera-recursos-naturais-biomas-e-sustentabilidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-industrializacao-industria-4-0-e-desigualdades-de-desenvolvi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-leitura-e-interpretacao-de-representacoes-espaciais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-migracoes-deslocamentos-forcados-e-refugiados",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-populacao-brasileira-indicadores-demograficos-e-migracoes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-geo-urbanizacao-redes-urbanas-e-problemas-socioambientais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-conhecimento-historico-origens-humanas-e-primeiras-sociedade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-constituicao-federal-de-1988",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-constituicao-politica-do-imperio-do-brasil-1824",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-era-vargas-e-republica-brasileira-de-1930-a-1964",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-expansao-maritima-e-colonizacao-das-americas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-grecia-e-roma-na-antiguidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-guerra-fria-ditaduras-e-redemocratizacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-guerras-mundiais-revolucao-russa-e-regimes-totalitarios",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-iluminismo-revolucoes-e-revolucao-industrial",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-imperialismo-e-neocolonialismo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-independencia-do-brasil-e-primeiro-reinado",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-mundo-medieval-renascimento-e-reformas-religiosas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-nova-republica-globalizacao-e-desafios-contemporaneos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-periodo-regencial-e-consolidacao-do-estado-nacional",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-primeira-republica-e-conflitos-sociais-no-brasil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-segundo-reinado-escravidao-e-crise-do-imperio",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-sociedades-africanas-e-povos-indigenas-nas-americas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-his-trafico-transatlantico-escravidao-e-diaspora-africana",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-argumentacao-persuasao-e-analise-critica-da-midia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-comparativos-superlativos-e-substantivos-contaveis-e-inconta",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-compreensao-e-producao-oral-e-escrita-em-situacoes-comunicat",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-estrategias-de-leitura-inferencia-skimming-e-scanning",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-finalidade-publico-contexto-e-organizacao-textual-fato-e-opi",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-futuro-com-will-e-going-to-e-verbos-modais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-generos-e-tipos-de-textos-para-leitura-e-compreensao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-lingua-inglesa-diversidade-cultural-identidade-e-contextos-s",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-passado-simples-verbos-perguntas-e-negativas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-planejamento-producao-revisao-e-edicao-de-textos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-prefixos-e-sufixos-na-formacao-de-palavras",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-presente-simples-auxiliares-do-e-does-e-adverbios-de-frequen",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-producao-de-relatos-descricoes-narrativas-biografias-e-texto",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-pronomes-pessoais-e-possessivos-genitivo-e-verbo-to-be",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-pronomes-relativos-e-oracoes-condicionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-textos-digitais-e-multimodais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-there-is-e-there-are-e-preposicoes-de-tempo-e-lugar",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-ing-vocabulario-para-interacao-apresentacoes-rotinas-lazer-e-pla",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-coesao-e-coerencia-textual",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-concordancia-verbal-e-nominal-e-colocacao-pronominal",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-construcao-de-sentidos-explicitos-e-implicitos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-construcao-literaria-e-dialogos-com-outras-manifestacoes-cul",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-figuras-de-linguagem-e-pontuacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-funcoes-sintaticas-e-periodo-composto",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-generos-discursivos-e-campos-de-atuacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-generos-literarios-e-literatura-como-pratica-social",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-intertextualidade-citacao-alusao-e-parodia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-linguagem-verbal-e-nao-verbal-em-textos-multissemioticos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-modalizacao-e-estrategias-argumentativas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-ortografia-oficial-e-acentuacao-grafica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-planejamento-revisao-reescrita-e-adequacao-textual",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-producao-de-textos-de-diferentes-generos-discursivos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-regencia-verbal-e-nominal-e-uso-da-crase",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-texto-literario-contexto-historico-e-movimentos-culturais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-lp-variacao-linguistica-e-adequacao-aos-contextos-de-uso",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-analise-combinatoria",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-conjuntos-numericos-reais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-estatistica-graficos-tabelas-e-medidas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-expressoes-algebricas-e-equacoes-polinomiais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-figuras-geometricas-planas-area-e-perimetro",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-fracoes-porcentagem-potenciacao-radiciacao-e-notacao-cientif",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-funcoes-polinomiais-exponenciais-logaritmicas-e-trigonometri",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-geometria-espacial-prismas-piramides-cilindros-e-cones",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-grandezas-diretamente-e-inversamente-proporcionais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-grandezas-e-medidas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-probabilidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-semelhanca-de-triangulos-teorema-de-pitagoras-e-trigonometri",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-sequencias-numericas-padroes-e-regularidades",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-mat-sistemas-de-equacoes-lineares",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-cinetica-quimica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-eletroquimica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-estrutura-atomica-e-ligacoes-quimicas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-estrutura-e-funcao-de-biomoleculas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-funcoes-inorganicas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-nomenclatura-cadeias-grupos-e-propriedades-dos-compostos-org",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-quimica-ambiental-e-ecotoxicologia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-quimica-analitica-qualitativa-e-quantitativa-e-metodos-class",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-quimica-nuclear-radioisotopos-e-decaimento-radioativo",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-reacoes-estereoquimica-sintese-organica-e-polimeros",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-solucoes-equilibrio-quimico-e-propriedades-coligativas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-termodinamica-quimica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-qui-transformacoes-quimicas-e-estequiometria",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-cidadania-civil-politica-e-social-e-sua-construcao-historica",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-conflitos-preconceito-discriminacao-e-intolerancia",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-cultura-etnocentrismo-relativismo-e-trocas-culturais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-cultura-politica-brasileira-patrimonialismo-autoritarismo-e",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-democracia-participacao-e-ciclo-das-politicas-publicas",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-desigualdades-no-brasil-mobilidade-exclusao-e-racismo-estrut",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-direitos-humanos-dignidade-igualdade-e-nao-discriminacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-diversidade-cultural-no-brasil-e-culturas-indigenas-e-afro-b",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-estado-moderno-e-divisao-dos-poderes",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-estranhamento-desnaturalizacao-e-senso-comum",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-globalizacao-modernidade-desencaixe-e-reflexividade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-industria-cultural-e-meios-de-comunicacao",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-metodos-e-tecnicas-de-pesquisa-nas-ciencias-sociais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-movimentos-sociais-e-acao-coletiva",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-producao-das-diferencas-estratificacao-e-marcadores-sociais",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-socializacao-e-formacao-das-identidades",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-surgimento-da-sociologia-e-conhecimento-cientifico",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-teorias-sociologicas-classicas-durkheim-weber-e-marx",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-soc-trabalho-contemporaneo-reestruturacao-produtiva-e-precarizac",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-acessibilidade-barreiras-e-ambientes-escolares-inclusivos",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-caracteristicas-educacionais-e-necessidades-de-apoio-no-tea",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-comunicacao-aumentativa-e-alternativa-tecnologia-assistiva-e",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-comunicacao-interacao-social-e-convivencia-escolar",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-desenho-universal-para-a-aprendizagem-aplicado-ao-tea",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-dupla-excepcionalidade-tea-e-altas-habilidades-ou-superdotac",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-educacao-inclusiva-e-neurodiversidade",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-equidade-singularidades-e-participacao-escolar-no-tea",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-estrategias-pedagogicas-baseadas-em-evidencias-e-autorregula",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-estudo-de-caso-e-identificacao-de-apoios-necessarios",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-paee-e-pei-planejamento-do-atendimento-e-da-aprendizagem",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-planejamento-curricular-flexibilidade-e-avaliacao-no-tea",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-prevencao-de-discriminacao-isolamento-exclusao-e-bullying",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-relatorio-de-acolhimento-e-acompanhamento-bimestral-da-famil",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-resolucao-seduc-n-129-2025",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-rotinas-visuais-ambientes-estruturados-e-acolhimento",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "seduc26-tea-trabalho-colaborativo-e-articulacao-com-as-familias",
+      "estilos": [
+        "direta",
+        "situacao_sala",
+        "incorreta"
+      ]
+    }
+  ]
+}
