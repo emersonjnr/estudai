@@ -34,7 +34,8 @@
     "acervo:classificar": "tsx scripts/acervo/classificar.mts",
     "acervo:mapear": "tsx scripts/acervo/mapear-assuntos.mts",
     "questions:conferir": "tsx scripts/questions/conferir.mts",
-    "acervo:completude": "tsx scripts/acervo/completude.mts"
+    "acervo:completude": "tsx scripts/acervo/completude.mts",
+    "questions:limpar": "tsx scripts/questions/limpar.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

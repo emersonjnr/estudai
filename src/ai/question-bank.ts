@@ -15,6 +15,7 @@ import * as gerar from "./prompts/gerar-questoes";
 import { placeBlock } from "@/domain/answer-position";
 import { log } from "@/lib/log";
 import { styleSummary } from "@/corpus/style";
+import { citaTextoAusente, limparEnunciado, limparExplicacao } from "@/domain/question-text";
 import { asExamples, ragQuery, similarRealQuestions } from "@/corpus/rag";
 
 export interface GenerateInput {
@@ -109,15 +110,18 @@ export async function generateAndStore(db: SupabaseClient, input: GenerateInput)
   for (let i = 0; i < qs.length; i++) {
     const q = qs[i];
     const issues = checkQuestion(q, input.reference, perfil.alternativas);
+    // O aluno não vê a referência: questão que cita "Texto 1/2" dela sem trazer o trecho não tem como ser respondida.
+    if (citaTextoAusente(q.enunciado))
+      issues.push({ code: "texto_ausente", detail: "Cita Texto 1/2 da referência sem trazer o trecho.", blocking: true });
     const blocking = issues.some((x) => x.blocking);
     const row = {
       origin: "ia",
       board_id: boardId,
       topic_id: topic.id,
-      stem: q.enunciado,
+      stem: limparEnunciado(q.enunciado),
       options: placed[i].options,
       correct_index: placed[i].correctIndex,
-      explanation: q.explicacao,
+      explanation: limparExplicacao(q.explicacao),
       question_style: q.estilo,
       confidence: q.confianca === "alta" ? 0.9 : q.confianca === "media" ? 0.6 : 0.3,
       status: blocking ? "rejeitada" : "em_revisao",
