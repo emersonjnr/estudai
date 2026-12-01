@@ -17,8 +17,11 @@ export async function buildLesson(
   if (!mat) {
     // Um material costuma cobrir vários assuntos (ex.: "Banco de dados relacional"): busca o mais parecido pelo título do assunto e da parte.
     const { data: best } = await db.rpc("best_materials", { p_query: `${p.title} ${p.part}`, p_limit: 1 });
-    const top = (best as { id: string; rank: number }[] | null)?.[0];
-    if (top && top.rank >= 0.25) {
+    const top = (best as { id: string; title: string; rank: number }[] | null)?.[0];
+    const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    // Aceita com ranking menor quando o material é da mesma matéria (ex.: "MATEMÁTICA PARA O BANCO DO BRASIL" para a parte "Matemática").
+    const samePart = !!top && !!p.part && fold(top.title).includes(fold(p.part));
+    if (top && (top.rank >= 0.25 || (samePart && top.rank >= 0.05))) {
       const { data } = await db.from("materials").select("id, text, status").eq("id", top.id).single();
       if (data) mat = data;
     }
