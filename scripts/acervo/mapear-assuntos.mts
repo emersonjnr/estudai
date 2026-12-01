@@ -4,6 +4,7 @@
  *
  *   npm run acervo:mapear              # só os assuntos ainda não ligados
  *   npm run acervo:mapear -- --refazer
+ *   npm run acervo:mapear -- --refazer --area informatica   # só os assuntos ligados a uma matéria
  *
  * Grátis (Groq) com AI_MODE=dev; pago (Luna, centavos no total) com AI_MODE=prod.
  */
@@ -16,6 +17,7 @@ const mp = await import("../../src/ai/prompts/mapear-assunto");
 const { canonSubtopic, PAST_TOPICS } = await import("../../src/domain/past-topics");
 
 const refazer = process.argv.includes("--refazer");
+const soArea = process.argv.includes("--area") ? process.argv[process.argv.indexOf("--area") + 1] : null;
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
 // Assuntos que estão em algum edital, com o nome da parte (ajuda a decidir a matéria).
@@ -31,7 +33,9 @@ for (let from = 0; ; from += 1000) {
   if (!data || data.length < 1000) break;
 }
 const uniq = new Map<string, { titulo: string; parte: string }>();
-for (const r of rows) if (refazer || !r.topics.past_area) uniq.set(r.topic_id, { titulo: r.topics.title, parte: r.exam_parts.name });
+for (const r of rows)
+  if ((refazer && (!soArea || r.topics.past_area === soArea)) || !r.topics.past_area)
+    uniq.set(r.topic_id, { titulo: r.topics.title, parte: r.exam_parts.name });
 const todos = [...uniq].map(([id, t]) => ({ id, ...t }));
 console.log(`${todos.length} assuntos para ligar.`);
 

@@ -5,6 +5,7 @@
  *   npm run acervo:classificar                 # só as que faltam
  *   npm run acervo:classificar -- --limite 60  # teste pequeno
  *   npm run acervo:classificar -- --refazer    # reclassifica tudo (nova versão da lista)
+ *   npm run acervo:classificar -- --refazer --area informatica   # só uma matéria (lista dela mudou)
  *
  * Grátis (Groq) com AI_MODE=dev; pago (Luna, ~US$ 0,0007 por lote) com AI_MODE=prod.
  */
@@ -20,6 +21,7 @@ const { AREAS } = await import("../../src/domain/areas");
 const args = process.argv.slice(2);
 const limite = args.includes("--limite") ? Number(args[args.indexOf("--limite") + 1]) : Infinity;
 const refazer = args.includes("--refazer");
+const soArea = args.includes("--area") ? args[args.indexOf("--area") + 1] : null;
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -44,6 +46,7 @@ for (let from = 0; ; from += 1000) {
     .order("number")
     .range(from, from + 999);
   if (!refazer) q = q.or(`classified_v.is.null,classified_v.neq.${cls.VERSION}`);
+  if (soArea) q = q.eq("area", soArea);
   const { data, error } = await q;
   if (error) throw error;
   all.push(...((data ?? []) as unknown as Q[]));
