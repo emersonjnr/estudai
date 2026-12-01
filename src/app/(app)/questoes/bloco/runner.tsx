@@ -218,13 +218,20 @@ export function Runner({
         <article className="paper-card flex flex-col gap-4" aria-labelledby="enunciado">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex flex-wrap gap-2 text-xs">
+              {/* Origem em destaque: no bloco misto o aluno precisa ver na hora se é de prova real ou inédita. */}
+              {q.sourceLabel ? (
+                <span className="chip border-transparent bg-[color-mix(in_srgb,var(--good)_16%,transparent)] font-bold text-good">
+                  Prova real · {q.sourceLabel}
+                </span>
+              ) : (
+                <span className="chip border-transparent bg-[color-mix(in_srgb,var(--marker)_28%,transparent)] font-bold text-[var(--text)]">
+                  Inédita{q.board ? ` · estilo ${q.board}` : ""}
+                </span>
+              )}
               <span className="chip border-[var(--rule)] bg-soft">
                 <span className="size-1.5 rounded-full bg-[var(--ink)]" aria-hidden /> {q.topicTitle || q.partName}
               </span>
               <span className="chip border-[var(--rule)] bg-soft font-mono">#{q.id.slice(0, 6).toUpperCase()}</span>
-              <span className="chip border-[var(--rule)] bg-soft">
-                {q.sourceLabel ? `Prova real · ${q.sourceLabel}` : `Inédita${q.board ? ` · estilo ${q.board}` : ""}`}
-              </span>
             </div>
             <div className="flex gap-1">
               <button
