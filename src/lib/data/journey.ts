@@ -4,6 +4,8 @@ import { getFlashDeck } from "./flashcards";
 import { buildPlan, weekFromProfile, type PlanPart, type PlanTopic } from "@/domain/plan";
 import { todayISO } from "@/domain/study";
 import { log } from "@/lib/log";
+import { syncAutoCards } from "./auto-cards";
+import { createAdminClient } from "@/lib/supabase/server";
 
 /** Tudo o que a Jornada precisa: o plano calculado agora e o histórico para os dias que já passaram. */
 export async function getJourney() {
@@ -48,5 +50,10 @@ export async function getJourney() {
     mockMinutes: (catalog?.duration_minutes as number | null) ?? 120,
     order: profile?.plan_order === "minha" ? "minha" : "peso",
   });
+  // Cards automáticos dos assuntos que o plano de hoje traz (aparecem nos Flashcards a partir de agora).
+  const todayTopics = (plan.days.find((d) => d.date === today)?.activities ?? [])
+    .filter((a) => a.kind === "estudo" && a.topicId)
+    .map((a) => a.topicId!);
+  await syncAutoCards(supabase, createAdminClient(), userId, todayTopics);
   return { ...ed, profile, week, today, plan, planParts, planTopics, sessions, cardsToday: deck.queue.ids.length };
 }

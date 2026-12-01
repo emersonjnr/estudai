@@ -1,6 +1,8 @@
 import "server-only";
 import { getActiveExam } from "./queries";
 import { log } from "@/lib/log";
+import { syncAutoCards } from "./auto-cards";
+import { createAdminClient } from "@/lib/supabase/server";
 import { forecast7, introducedToday, isMastered, isNew, todayQueue, DEFAULT_NEW_CAP, type FlashCard } from "@/domain/flash";
 import { todayISO } from "@/domain/study";
 
@@ -11,12 +13,19 @@ export async function getFlashDeck() {
     supabase.from("user_parts").select("id, name, color, sort").eq("user_exam_id", exam.id).order("sort"),
     supabase
       .from("user_topics")
-      .select("id, title, user_part_id, created_at, user_parts!inner(user_exam_id)")
+      .select("id, title, user_part_id, created_at, first_session_on, auto_cards_done, user_parts!inner(user_exam_id)")
       .eq("user_parts.user_exam_id", exam.id)
       .order("created_at"),
     supabase.from("profiles").select("cards_new_cap").eq("user_id", userId).maybeSingle(),
   ]);
   const topicIds = (topics.data ?? []).map((t) => t.id as string);
+  // Cards automáticos dos assuntos já estudados (os do plano do dia entram pela Jornada).
+  await syncAutoCards(
+    supabase,
+    createAdminClient(),
+    userId,
+    (topics.data ?? []).filter((t) => t.first_session_on && !t.auto_cards_done).map((t) => t.id as string),
+  );
   const since = new Date(Date.now() - 120 * 86_400_000).toISOString();
   const [cards, reviews] = await Promise.all([
     topicIds.length

@@ -6,6 +6,7 @@ rem   2. organiza as provas novas em questões e lê o gabarito oficial (IA paga
 rem   3. a IA responde as questões que ficaram sem gabarito (vão para conferência)
 rem   4. outra IA (grátis) confere às cegas; o que as duas concordam com confiança alta é aprovado sozinho
 rem   5. organiza as questões novas por matéria e assunto (IA paga, centavos)
+rem   6. cards automáticos dos assuntos com aula guiada nova (IA paga, ~US$ 0,001 por assunto)
 cd /d "%~dp0.."
 if not exist logs mkdir logs
 echo ==== %date% %time% >> logs\acervo-diario.log
@@ -19,3 +20,4 @@ call npx tsx scripts/acervo/classificar.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/mapear-assuntos.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/questions/conferir.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/completude.mts >> logs\acervo-diario.log 2>&1
+call npx tsx scripts/cards/gerar.mts >> logs\acervo-diario.log 2>&1
