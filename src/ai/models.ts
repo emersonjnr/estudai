@@ -52,7 +52,8 @@ export const TASK_MODEL = {
   gerar_questoes: luna(16000),
   revisar_questoes: sonnet("high", 8000),
   extrair_prova_pdf: sonnet("medium", 32000),
-  corrigir_redacao: sonnet("high", 8000),
+  corrigir_redacao: luna(6000),
+  tema_redacao: luna(8000),
   extrair_edital_pdf: sonnet("medium", 16000),
   // Barato e frequente
   conferir_resposta: luna(1200),
@@ -102,6 +103,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   gerar_questoes: groq("openai/gpt-oss-120b", 16000),
   revisar_questoes: groq("openai/gpt-oss-120b", 8000),
   corrigir_redacao: groq("openai/gpt-oss-120b", 8000),
+  tema_redacao: groq("openai/gpt-oss-120b", 8000),
   conferir_resposta: groq("openai/gpt-oss-20b", 2000),
   me_explica: groq("openai/gpt-oss-20b", 2000),
   caderno_para_cards: groq("openai/gpt-oss-20b", 4000),

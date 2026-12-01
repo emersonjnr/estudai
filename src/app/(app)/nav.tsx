@@ -20,6 +20,7 @@ import {
   Shield,
   UserCheck,
   ListChecks,
+  PenLine,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -59,6 +60,7 @@ const TOOLS: Item[] = [
     short: "Simulado",
     icon: ClipboardCheck,
   },
+  { href: "/redacao", label: "Redação", icon: PenLine },
   { href: "/concursos", label: "Meus concursos", icon: Trophy },
 ];
 const ACCOUNT: Item[] = [

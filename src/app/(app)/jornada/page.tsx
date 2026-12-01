@@ -11,6 +11,7 @@ import {
   Compass,
   LayoutGrid,
   Layers,
+  PenLine,
   RotateCcw,
   SlidersHorizontal,
   type LucideIcon,
@@ -44,6 +45,7 @@ const KIND: Record<ActivityKind, { icon: LucideIcon; label: string; tint: string
   revisao: { icon: RotateCcw, label: "Revisão", tint: "bg-[color-mix(in_srgb,var(--good)_14%,transparent)] text-good" },
   flashcards: { icon: Layers, label: "Flashcards", tint: "bg-[color-mix(in_srgb,var(--marker)_25%,transparent)]" },
   simulado: { icon: ClipboardCheck, label: "Simulado", tint: "bg-[color-mix(in_srgb,#8a5cd6_16%,transparent)] text-[#8a5cd6]" },
+  redacao: { icon: PenLine, label: "Redação", tint: "bg-[color-mix(in_srgb,#d6457a_14%,transparent)] text-[#c23a6c]" },
 };
 const REV_TEXT = { rev_24h: "Revisão de 24 horas", rev_7d: "Revisão de 7 dias", rev_30d: "Revisão de 30 dias" } as const;
 
@@ -52,6 +54,7 @@ function startHref(a: Activity) {
   if (a.kind === "estudo") return `/edital/${a.topicId}?primeiro=1`;
   if (a.kind === "revisao") return `/edital/${a.topicId}`;
   if (a.kind === "flashcards") return "/treinar?escopo=hoje";
+  if (a.kind === "redacao") return "/redacao";
   return "/simulado";
 }
 
@@ -145,7 +148,13 @@ async function Jornada({ searchParams }: { searchParams: Promise<Record<string, 
                       : [
                           ...new Set(
                             (pd?.activities ?? []).map((a) =>
-                              a.partId ? (partOf.get(a.partId)?.color ?? "blue") : a.kind === "simulado" ? "purple" : "orange",
+                              a.partId
+                                ? (partOf.get(a.partId)?.color ?? "blue")
+                                : a.kind === "simulado"
+                                  ? "purple"
+                                  : a.kind === "redacao"
+                                    ? "pink"
+                                    : "orange",
                             ),
                           ),
                         ];
@@ -349,8 +358,8 @@ function DayDetail({
     const k = a.partId ?? a.kind;
     groups.set(k, [...(groups.get(k) ?? []), a]);
   }
-  const label = (k: string) => (k === "flashcards" ? "Flashcards" : k === "simulado" ? "Simulado" : partName(k));
-  const color = (k: string) => (k === "flashcards" ? "orange" : k === "simulado" ? "purple" : partColor(k));
+  const label = (k: string) => (k === "flashcards" ? "Flashcards" : k === "simulado" ? "Simulado" : k === "redacao" ? "Redação" : partName(k));
+  const color = (k: string) => (k === "flashcards" ? "orange" : k === "simulado" ? "purple" : k === "redacao" ? "pink" : partColor(k));
   const title = fmt(date, { weekday: "long", day: "numeric", month: "long" });
 
   return (

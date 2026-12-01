@@ -1,7 +1,7 @@
 /**
  * Cotas mensais de IA e regra do simulado (puro e testado).
- * Custos de referência: Luna ~R$ 0,001 por chamada; correção de redação no Sonnet ~R$ 0,40.
- * IA+ (R$ 9,99) com 12 redações ≈ R$ 4,80 de custo no pior caso.
+ * Custos de referência: Luna ~R$ 0,001 por chamada; correção de redação também na Luna (~R$ 0,02).
+ * Redação: 4 correções por mês em todos os planos (1 por semana, como o plano de estudos sugere).
  */
 import type { AccessLevel } from "./access";
 
@@ -17,9 +17,9 @@ export const TASK_GROUP: Record<string, QuotaGroup> = {
 
 /** Limite por mês (0 = não incluso no plano). */
 export const MONTHLY_QUOTA: Record<AccessLevel, Record<QuotaGroup, number>> = {
-  gratis: { ia_basica: 100, caderno_cards: 5, redacao: 2, analise_texto: 10 },
-  essencial: { ia_basica: 300, caderno_cards: 0, redacao: 0, analise_texto: 0 },
-  essencial_ia: { ia_basica: 600, caderno_cards: 60, redacao: 12, analise_texto: 150 },
+  gratis: { ia_basica: 100, caderno_cards: 5, redacao: 4, analise_texto: 10 },
+  essencial: { ia_basica: 300, caderno_cards: 0, redacao: 4, analise_texto: 0 },
+  essencial_ia: { ia_basica: 600, caderno_cards: 60, redacao: 4, analise_texto: 150 },
   leitura: { ia_basica: 0, caderno_cards: 0, redacao: 0, analise_texto: 0 },
 };
 

@@ -14,6 +14,7 @@ export const PLANS: Record<PlanId, { name: string; priceCents: number; features:
       "Método Reverso e painel de evolução",
       "IA para conferir resposta e explicar (uso diário)",
       "Simulados no formato da prova",
+      "4 redações corrigidas por mês pelos critérios do edital",
     ],
   },
   essencial_ia: {
@@ -22,7 +23,6 @@ export const PLANS: Record<PlanId, { name: string; priceCents: number; features:
     features: [
       "Tudo do Essencial",
       "Estude até 3 concursos ao mesmo tempo",
-      "Correção de redação pelos critérios do edital",
       "Caderno → cards e foto do caderno → cards",
       "Mais questões e simulados extras gerados por IA",
     ],

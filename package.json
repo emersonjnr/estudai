@@ -23,6 +23,8 @@
     "radar": "tsx scripts/radar-run.mts",
     "smoke:radar": "tsx scripts/smoke-radar.mts",
     "smoke:cards": "tsx --conditions=react-server scripts/smoke-auto-cards.mts",
+    "smoke:redacao": "tsx --conditions=react-server scripts/smoke-redacao.mts",
+    "redacao:temas": "tsx scripts/redacao/temas.mts",
     "cards:gerar": "tsx scripts/cards/gerar.mts",
     "questions:mutirao": "tsx scripts/questions/mutirao.mts",
     "corpus:organize": "tsx scripts/corpus/extract-text.mts",
