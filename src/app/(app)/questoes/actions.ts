@@ -5,7 +5,8 @@ import { z } from "zod";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
 import { blockedReason } from "@/lib/data/access";
 import { getQuestionBank } from "@/lib/data/questions";
-import { pickBlock, type BlockMode } from "@/domain/question-block";
+import { encodeMixed, mixBlock, pickBlock, type BlockMode } from "@/domain/question-block";
+import { pickTopicBlock } from "@/lib/data/past-exams";
 import { finishSession } from "@/lib/data/actions";
 import { log } from "@/lib/log";
 
@@ -20,11 +21,16 @@ export async function startBlock(mode: BlockMode, filterId: string | null): Prom
   if (!m.success || (filterId != null && !z.uuid().safeParse(filterId).success)) return { ok: false, message: "Escolha válida, por favor." };
   const bank = await getQuestionBank();
   const ids = pickBlock(bank.pool, bank.history, m.data, filterId);
+  // Por assunto: um bloco só com questões de provas reais (~60%) e inéditas (~40%).
+  if (m.data === "assunto" && filterId) {
+    const mixed = mixBlock(await pickTopicBlock(filterId), ids);
+    if (mixed.length) redirect(`/questoes/bloco?ids=${encodeMixed(mixed)}&t=${filterId}`);
+  }
   if (!ids.length) {
     const msg: Record<BlockMode, string> = {
       mix: "Ainda não há questões revisadas para o seu edital. Elas chegam aos poucos, conferidas uma a uma.",
       parte: "Ainda não há questões revisadas desta parte.",
-      assunto: "Ainda não há questões revisadas deste assunto.",
+      assunto: "Ainda não há questões deste assunto, nem inéditas nem de provas anteriores.",
       erradas: "Você não tem questões erradas para refazer. 🎉",
       favoritas: "Você ainda não favoritou nenhuma questão.",
     };

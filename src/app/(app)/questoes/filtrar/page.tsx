@@ -19,15 +19,16 @@ export default function FiltrarPage({ searchParams }: PageProps<"/questoes/filtr
 }
 
 const ORIGINS = [
+  ["todas", "Todas", "Provas reais e inéditas juntas; as inéditas vêm marcadas como “Inédita”"],
   ["provas", "Provas anteriores", "Questões reais, com gabarito oficial"],
   ["ineditas", "Inéditas do meu edital", "Feitas para o seu concurso, revisadas"],
 ] as const;
 
 /** Resumo curto de um caderno salvo. */
 function summary(f: QFilter): string {
-  const parts: string[] = [f.origem === "provas" ? "Provas anteriores" : "Inéditas"];
+  const parts: string[] = [f.origem === "provas" ? "Provas anteriores" : f.origem === "todas" ? "Todas" : "Inéditas"];
   if (f.materias.length)
-    parts.push(f.origem === "provas" ? f.materias.map((m) => AREAS[m as keyof typeof AREAS] ?? m).join(", ") : `${f.materias.length} matéria(s)`);
+    parts.push(f.origem !== "ineditas" ? f.materias.map((m) => AREAS[m as keyof typeof AREAS] ?? m).join(", ") : `${f.materias.length} matéria(s)`);
   if (f.assunto) parts.push("1 assunto");
   if (f.bancas.length) parts.push(f.bancas.join(", "));
   if (f.anoMin) parts.push(`desde ${f.anoMin}`);
@@ -50,7 +51,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
   const anos = [...byAno.keys()].sort((a, b) => b - a);
   const query = filterQuery(f);
   const unseen = result.filter((q) => !pool.last.has(q.id)).length;
-  const max = f.origem === "provas" ? 30 : 20;
+  const max = f.origem === "ineditas" ? 20 : 30;
 
   return (
     <>
@@ -81,7 +82,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
           <p className="text-sm text-muted">{ORIGINS.find(([id]) => id === f.origem)?.[2]}.</p>
 
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 font-bold">{f.origem === "provas" ? "Matéria" : "Parte do edital"}</legend>
+            <legend className="mb-1 font-bold">{f.origem !== "ineditas" ? "Matéria" : "Parte do edital"}</legend>
             {materias.length === 0 && <p className="text-sm text-muted">Ainda não há questões nesta origem.</p>}
             <div className="grid gap-1.5 sm:grid-cols-2">
               {materias.map(([id, label]) => (
@@ -92,7 +93,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
                 </label>
               ))}
             </div>
-            {f.origem === "provas" && (
+            {f.origem !== "ineditas" && (
               <label className="flex items-center gap-2 text-sm text-muted">
                 <input type="checkbox" name="todas" value="1" defaultChecked={f.todas} className="size-4" />
                 Mostrar também matérias de outros cargos (saúde, direito, engenharia…)
@@ -138,7 +139,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {f.origem === "provas" && (
+            {f.origem !== "ineditas" && (
               <label className="flex flex-col gap-1">
                 <span className="font-bold">Ano</span>
                 <select name="ano" defaultValue={f.anoMin ?? ""} className="field py-2 text-base">
@@ -163,7 +164,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
             </label>
           </div>
 
-          {f.origem === "provas" && pool.provas.length > 0 && (
+          {f.origem !== "ineditas" && pool.provas.length > 0 && (
             <label className="flex flex-col gap-1">
               <span className="font-bold">Prova específica (opcional)</span>
               <select name="prova" defaultValue={f.prova ?? ""} className="field py-2 text-base">

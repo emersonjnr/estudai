@@ -1,0 +1,1815 @@
+{
+  "$comment": "Mutirão BB Agente de Tecnologia pela aula guiada (Cesgranrio), com as provas reais de TI do BB/Banese/Basa como modelo de formato (RAG). Mais lotes para TI e para assuntos ainda sem inéditas.",
+  "banca": "cesgranrio",
+  "lotes": [
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-colocacao-dos-pronomes-obliquos-atonos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-emprego-do-acento-indicativo-de-crase",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-classes-e-emprego-de-palavras",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-concordancia-verbal-e-nominal",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-sintaxe-da-oracao-e-do-periodo",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-regencia-verbal-e-nominal",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-ortografia-oficial",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-emprego-dos-sinais-de-pontuacao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-compreensao-de-textos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-compreensao-de-textos",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-compreensao-de-textos",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-lp-compreensao-de-textos",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ing-vocabulario-fundamental-e-gramatica-basica-para-compreensao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-logica-proposicional",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-matrizes-determinantes-e-sistemas-lineares",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-relacoes-e-funcoes-polinomiais-exponenciais-e-logaritmicas",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-numeros-inteiros-racionais-e-reais-e-problemas-de-contagem",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-razoes-proporcoes-divisao-proporcional-regra-de-tres-e-porce",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-sequencias-progressoes-aritmeticas-e-progressoes-geometricas",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-nocoes-de-conjuntos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-mat-sistema-legal-de-medidas",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-sistema-de-bancos-sombra-shadow-banking",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-sistema-de-bancos-sombra-shadow-banking",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-arranjos-de-pagamentos-e-sistema-de-pagamentos-instantaneos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-arranjos-de-pagamentos-e-sistema-de-pagamentos-instantaneos",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-dinheiro-digital-blockchain-bitcoin-e-criptomoedas",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-dinheiro-digital-blockchain-bitcoin-e-criptomoedas",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-marketplace",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-marketplace",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-correspondentes-bancarios",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-correspondentes-bancarios",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-transformacao-digital-no-sistema-financeiro",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-transformacao-digital-no-sistema-financeiro",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-open-banking-novos-modelos-de-negocios-e-fintechs",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-open-banking-novos-modelos-de-negocios-e-fintechs",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-segmentacao-e-interacoes-digitais",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-segmentacao-e-interacoes-digitais",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-funcoes-da-moeda",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-funcoes-da-moeda",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-bancos-na-era-digital-internet-banking-e-mobile-banking",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-atual-bancos-na-era-digital-internet-banking-e-mobile-banking",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-populacao-e-amostra",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-populacao-e-amostra",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-populacao-e-amostra",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-populacao-e-amostra",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-amostragem-e-inferencia-estatistica",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-amostragem-e-inferencia-estatistica",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-amostragem-e-inferencia-estatistica",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-amostragem-e-inferencia-estatistica",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-teorema-de-bayes",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-teorema-de-bayes",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variancia-covariancia-e-correlacao-linear-simples",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variancia-covariancia-e-correlacao-linear-simples",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-probabilidade-condicional",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-probabilidade-condicional",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-probabilidade-condicional",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-probabilidade-condicional",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-representacao-tabular-e-grafica",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-representacao-tabular-e-grafica",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-representacao-tabular-e-grafica",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-representacao-tabular-e-grafica",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variaveis-aleatorias-e-distribuicao-de-probabilidade",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variaveis-aleatorias-e-distribuicao-de-probabilidade",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variaveis-aleatorias-e-distribuicao-de-probabilidade",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-variaveis-aleatorias-e-distribuicao-de-probabilidade",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-dispersao-amplitude-variancia-desvio-padrao-coefi",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-dispersao-amplitude-variancia-desvio-padrao-coefi",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-tendencia-central-e-de-posicao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-tendencia-central-e-de-posicao",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-tendencia-central-e-de-posicao",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-medidas-de-tendencia-central-e-de-posicao",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-distribuicoes-binomial-e-normal",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-prob-distribuicoes-binomial-e-normal",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-resolucao-cmn-n-4-893-2021-seguranca-cibernetica",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-resolucao-cmn-n-4-893-2021-seguranca-cibernetica",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-resolucao-cmn-n-4-893-2021-seguranca-cibernetica",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-resolucao-cmn-n-4-893-2021-seguranca-cibernetica",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-bancario-tesouraria-varejo-e-recuperacao-de-credito",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-bancario-tesouraria-varejo-e-recuperacao-de-credito",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-bancario-tesouraria-varejo-e-recuperacao-de-credito",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-bancario-tesouraria-varejo-e-recuperacao-de-credito",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-circular-n-3-978-2020",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-circular-n-3-978-2020",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-circular-n-3-978-2020",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-circular-n-3-978-2020",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-produtos-bancarios-e-servicos-financeiros",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-produtos-bancarios-e-servicos-financeiros",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-produtos-bancarios-e-servicos-financeiros",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-produtos-bancarios-e-servicos-financeiros",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-sistema-financeiro-nacional-estrutura-orgaos-e-instituicoes",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-sistema-financeiro-nacional-estrutura-orgaos-e-instituicoes",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-carta-circular-n-4-001-2020",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-carta-circular-n-4-001-2020",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-carta-circular-n-4-001-2020",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-carta-circular-n-4-001-2020",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-decreto-n-11-129-2022",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-decreto-n-11-129-2022",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-decreto-n-11-129-2022",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-decreto-n-11-129-2022",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-garantias-do-sistema-financeiro-nacional",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-garantias-do-sistema-financeiro-nacional",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-garantias-do-sistema-financeiro-nacional",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-garantias-do-sistema-financeiro-nacional",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-orcamento-publico-titulos-do-tesouro-nacional-e-divida-publi",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-orcamento-publico-titulos-do-tesouro-nacional-e-divida-publi",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-orcamento-publico-titulos-do-tesouro-nacional-e-divida-publi",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-orcamento-publico-titulos-do-tesouro-nacional-e-divida-publi",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-moeda-politica-monetaria-selic-e-curva-de-juros",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-moeda-politica-monetaria-selic-e-curva-de-juros",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-moeda-politica-monetaria-selic-e-curva-de-juros",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-moeda-politica-monetaria-selic-e-curva-de-juros",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-13-709-2018-lei-geral-de-protecao-de-dados",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-13-709-2018-lei-geral-de-protecao-de-dados",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-taxas-de-cambio-comercio-exterior-e-fluxo-de-capitais",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-taxas-de-cambio-comercio-exterior-e-fluxo-de-capitais",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-taxas-de-cambio-comercio-exterior-e-fluxo-de-capitais",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-taxas-de-cambio-comercio-exterior-e-fluxo-de-capitais",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercados-financeiro-monetario-de-credito-de-capitais-e-inter",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercados-financeiro-monetario-de-credito-de-capitais-e-inter",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercados-financeiro-monetario-de-credito-de-capitais-e-inter",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercados-financeiro-monetario-de-credito-de-capitais-e-inter",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-12-846-2013-legislacao-anticorrupcao",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-12-846-2013-legislacao-anticorrupcao",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-12-846-2013-legislacao-anticorrupcao",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-12-846-2013-legislacao-anticorrupcao",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-complementar-n-105-2001-sigilo-bancario",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-complementar-n-105-2001-sigilo-bancario",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-complementar-n-105-2001-sigilo-bancario",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-complementar-n-105-2001-sigilo-bancario",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lavagem-de-dinheiro-conceito-e-etapas",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lavagem-de-dinheiro-conceito-e-etapas",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lavagem-de-dinheiro-conceito-e-etapas",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lavagem-de-dinheiro-conceito-e-etapas",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-politica-de-responsabilidade-socioambiental-do-banco-do-bras",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-politica-de-responsabilidade-socioambiental-do-banco-do-bras",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-politica-de-responsabilidade-socioambiental-do-banco-do-bras",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-politica-de-responsabilidade-socioambiental-do-banco-do-bras",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-autorregulacao-bancaria-etica-e-codigo-de-etica-do-banco-do",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-autorregulacao-bancaria-etica-e-codigo-de-etica-do-banco-do",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-autorregulacao-bancaria-etica-e-codigo-de-etica-do-banco-do",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-autorregulacao-bancaria-etica-e-codigo-de-etica-do-banco-do",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-9-613-1998-lavagem-de-dinheiro",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-9-613-1998-lavagem-de-dinheiro",
+      "estilos": [
+        "lacuna_lei",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-9-613-1998-lavagem-de-dinheiro",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-lei-n-9-613-1998-lavagem-de-dinheiro",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-de-cambio-regimes-e-taxas-cambiais",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-de-cambio-regimes-e-taxas-cambiais",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-de-cambio-regimes-e-taxas-cambiais",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-banc-mercado-de-cambio-regimes-e-taxas-cambiais",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelo-relacional-normalizacao-e-postgresql",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelo-relacional-normalizacao-e-postgresql",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelo-relacional-normalizacao-e-postgresql",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelo-relacional-normalizacao-e-postgresql",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-ansible",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-ansible",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-ansible",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-ansible",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-big-data-e-preparacao-e-apresentacao-de-dados",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-big-data-e-preparacao-e-apresentacao-de-dados",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-big-data-e-preparacao-e-apresentacao-de-dados",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-big-data-e-preparacao-e-apresentacao-de-dados",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelagem-conceitual-de-dados-e-entidade-relacionamento",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelagem-conceitual-de-dados-e-entidade-relacionamento",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelagem-conceitual-de-dados-e-entidade-relacionamento",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-modelagem-conceitual-de-dados-e-entidade-relacionamento",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-java-se-11-java-ee-8-e-typescript-4-0",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-java-se-11-java-ee-8-e-typescript-4-0",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-java-se-11-java-ee-8-e-typescript-4-0",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-java-se-11-java-ee-8-e-typescript-4-0",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-estruturas-de-dados-busca-ordenacao-e-algoritmos",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-estruturas-de-dados-busca-ordenacao-e-algoritmos",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-estruturas-de-dados-busca-ordenacao-e-algoritmos",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-estruturas-de-dados-busca-ordenacao-e-algoritmos",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-linguagens-e-frameworks-para-desenvolvimento-mobile",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-linguagens-e-frameworks-para-desenvolvimento-mobile",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-linguagens-e-frameworks-para-desenvolvimento-mobile",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-linguagens-e-frameworks-para-desenvolvimento-mobile",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-nosql-bancos-orientados-a-diferentes-modelos-mongodb-e-sql20",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-nosql-bancos-orientados-a-diferentes-modelos-mongodb-e-sql20",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-nosql-bancos-orientados-a-diferentes-modelos-mongodb-e-sql20",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-nosql-bancos-orientados-a-diferentes-modelos-mongodb-e-sql20",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-sistemas-android-e-ios",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-sistemas-android-e-ios",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-sistemas-android-e-ios",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-sistemas-android-e-ios",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-conceitos-de-banco-de-dados-e-sgbd",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-conceitos-de-banco-de-dados-e-sgbd",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-conceitos-de-banco-de-dados-e-sgbd",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-conceitos-de-banco-de-dados-e-sgbd",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-aprendizagem-de-maquina-e-processamento-de-linguagem-natural",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-aprendizagem-de-maquina-e-processamento-de-linguagem-natural",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-aprendizagem-de-maquina-e-processamento-de-linguagem-natural",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-aprendizagem-de-maquina-e-processamento-de-linguagem-natural",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-python-para-ia-aprendizado-de-maquina-e-analytics",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-python-para-ia-aprendizado-de-maquina-e-analytics",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-python-para-ia-aprendizado-de-maquina-e-analytics",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-python-para-ia-aprendizado-de-maquina-e-analytics",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-data-warehouse-e-dados-multidimensionais",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "proposicoes"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-data-warehouse-e-dados-multidimensionais",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-data-warehouse-e-dados-multidimensionais",
+      "estilos": [
+        "incorreta",
+        "direta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "bb22-ti-data-warehouse-e-dados-multidimensionais",
+      "estilos": [
+        "direta",
+        "proposicoes",
+        "incorreta"
+      ]
+    }
+  ]
+}

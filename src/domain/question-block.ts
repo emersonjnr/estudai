@@ -71,3 +71,46 @@ export function pace(elapsedSec: number, answered: number, remaining: number) {
   const per = elapsedSec / answered;
   return { perQuestion: Math.round(per), forecast: Math.round(per * remaining) };
 }
+
+/** Questão de um bloco misto: inédita (banco) ou de prova anterior (provas). */
+export interface MixedItem {
+  kind: "banco" | "provas";
+  id: string;
+}
+
+/** Parte das questões reais no bloco misto (o resto são inéditas). */
+export const PAST_SHARE = 0.6;
+
+/**
+ * Junta questões de prova real e inéditas num bloco só: ~60% reais, 40% inéditas; se faltar de um lado, completa com o
+ * outro. Intercaladas, começando por uma real (mostra como a banca cobra), sem repetir.
+ */
+export function mixBlock(past: string[], banco: string[], size = BLOCK_SIZE, share = PAST_SHARE): MixedItem[] {
+  let nPast = Math.min(past.length, Math.round(size * share));
+  const nBanco = Math.min(banco.length, size - nPast);
+  nPast = Math.min(past.length, size - nBanco);
+  const p = past.slice(0, nPast).map((id) => ({ kind: "provas" as const, id }));
+  const b = banco.slice(0, nBanco).map((id) => ({ kind: "banco" as const, id }));
+  // Intercala proporcionalmente: a cada passo entra quem está mais "atrasado" em relação à sua cota.
+  const out: MixedItem[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < p.length || j < b.length) {
+    const takePast = j >= b.length || (i < p.length && (i + 1) / p.length <= (j + 1) / b.length);
+    out.push(takePast ? p[i++] : b[j++]);
+  }
+  return out;
+}
+
+/** Bloco misto na URL: inédita = id; prova anterior = "p" + id. */
+export const encodeMixed = (items: MixedItem[]) => items.map((x) => (x.kind === "provas" ? `p${x.id}` : x.id)).join(",");
+export function parseMixed(raw: string): MixedItem[] {
+  const uuid = /^[0-9a-f-]{36}$/i;
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .flatMap((s): MixedItem[] =>
+      uuid.test(s) ? [{ kind: "banco", id: s }] : s[0] === "p" && uuid.test(s.slice(1)) ? [{ kind: "provas", id: s.slice(1) }] : [],
+    )
+    .slice(0, 30);
+}

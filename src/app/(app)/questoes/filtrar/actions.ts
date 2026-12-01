@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
 import { getFilterPool } from "@/lib/data/question-filter";
 import { applyFilter, filterQuery, groupByMateria, parseFilter, pickFiltered } from "@/domain/question-filter";
+import { encodeMixed, mixBlock } from "@/domain/question-block";
 import { log } from "@/lib/log";
 
 type R = { ok: false; message: string } | { ok: true };
@@ -20,8 +21,27 @@ function fromQuery(query: string) {
 export async function startFiltered(query: string, size: number): Promise<R> {
   const f = fromQuery(String(query));
   const pool = await getFilterPool(f.origem, { todas: f.todas });
-  const max = f.origem === "provas" ? 30 : 20;
-  const picked = pickFiltered(applyFilter(pool.items, f, pool.last), pool.last, Math.min(Math.max(1, Math.trunc(size) || 10), max));
+  const max = f.origem === "ineditas" ? 20 : 30;
+  const n = Math.min(Math.max(1, Math.trunc(size) || 10), max);
+  const found = applyFilter(pool.items, f, pool.last);
+  // "Todas": ~60% de provas reais e 40% de inéditas (no máximo 20 inéditas por bloco).
+  const kindOf = new Map(found.map((q) => [q.id, q.kind ?? (f.origem === "ineditas" ? "banco" : "provas")]));
+  const picked =
+    f.origem === "todas"
+      ? mixBlock(
+          pickFiltered(
+            found.filter((q) => q.kind === "provas"),
+            pool.last,
+            n,
+          ),
+          pickFiltered(
+            found.filter((q) => q.kind === "banco"),
+            pool.last,
+            Math.min(n, 20),
+          ),
+          n,
+        ).map((x) => x.id)
+      : pickFiltered(found, pool.last, n);
   // Vem agrupado por matéria e assunto, não misturado.
   const ids = groupByMateria(
     picked,
@@ -30,6 +50,7 @@ export async function startFiltered(query: string, size: number): Promise<R> {
     pool.assuntos.map((x) => x.id),
   );
   if (!ids.length) return { ok: false, message: "Nenhuma questão com esses filtros. Tire algum filtro e tente de novo." };
+  if (f.origem === "todas") redirect(`/questoes/bloco?ids=${encodeMixed(ids.map((id) => ({ id, kind: kindOf.get(id) ?? "provas" })))}`);
   redirect(`${f.origem === "provas" ? "/provas/bloco" : "/questoes/bloco"}?ids=${ids.join(",")}`);
 }
 
