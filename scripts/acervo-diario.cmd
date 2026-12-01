@@ -18,3 +18,4 @@ call npx tsx scripts/acervo/conferir.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/classificar.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/acervo/mapear-assuntos.mts >> logs\acervo-diario.log 2>&1
 call npx tsx scripts/questions/conferir.mts >> logs\acervo-diario.log 2>&1
+call npx tsx scripts/acervo/completude.mts >> logs\acervo-diario.log 2>&1

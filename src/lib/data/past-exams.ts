@@ -85,6 +85,7 @@ export async function approvedSourceQuestions() {
       .select("id, area, subtopic, source_exam_id, content_key, source_exams(year)")
       .eq("review_status", "aprovada")
       .eq("annulled", false)
+      .is("hidden_reason", null) // incompleta (grifo, figura ou texto que não veio no PDF): escondida do aluno
       .not("correct_index", "is", null)
       .order("id")
       .range(a, b)
@@ -180,6 +181,7 @@ export async function loadPastBlock(p: { ids?: string[]; examId?: string }): Pro
     )
     .eq("review_status", "aprovada")
     .eq("annulled", false)
+    .is("hidden_reason", null) // incompleta (grifo, figura ou texto que não veio no PDF): escondida do aluno
     .not("correct_index", "is", null);
   if (p.examId) q = q.eq("source_exam_id", p.examId).order("number").limit(150);
   else q = q.in("id", (p.ids ?? []).slice(0, 30));
