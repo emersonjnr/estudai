@@ -8,7 +8,7 @@
  * Regra: tarefa onde erro custa caro (questão publicada, gabarito, correção de redação, leitura de prova) → Sonnet.
  * Tarefa curta, frequente e de baixo risco → Luna. Toda troca deve passar pelo eval (scripts/ai/eval.mts).
  */
-export type Provider = "foundry-anthropic" | "foundry-openai" | "groq";
+export type Provider = "foundry-anthropic" | "foundry-openai" | "groq" | "cerebras";
 export type Effort = "low" | "medium" | "high";
 
 export interface ModelChoice {
@@ -27,6 +27,8 @@ export const PRICES_USD_PER_MTOK: Record<string, { input: number; output: number
   // Groq no plano grátis: custo zero (limites de requisições por minuto/dia).
   "openai/gpt-oss-120b": { input: 0, output: 0 },
   "openai/gpt-oss-20b": { input: 0, output: 0 },
+  // Cerebras no plano grátis (conferente reserva): custo zero.
+  "gpt-oss-120b": { input: 0, output: 0 },
 };
 
 const sonnet = (effort: Effort, maxOutputTokens: number): ModelChoice => ({
@@ -72,6 +74,8 @@ export const TASK_MODEL = {
   aula_guiada: luna(20000),
   // Segunda opinião às cegas nas respostas da IA das provas anteriores: outro modelo (Groq, grátis) que o que resolveu (Luna).
   conferir_gabarito: { provider: "groq", deployment: "openai/gpt-oss-120b", maxOutputTokens: 4000 } as ModelChoice,
+  // Reserva do conferente quando a cota diária grátis do Groq acaba: mesmo modelo, outro provedor grátis (Cerebras).
+  conferir_gabarito_reserva: { provider: "cerebras", deployment: "gpt-oss-120b", maxOutputTokens: 4000 } as ModelChoice,
 } as const satisfies Record<string, ModelChoice>;
 
 export type AiTask = keyof typeof TASK_MODEL;
@@ -104,6 +108,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   primeiro_contato: groq("openai/gpt-oss-20b", 3500),
   aula_guiada: groq("openai/gpt-oss-120b", 10000),
   conferir_gabarito: groq("openai/gpt-oss-120b", 4000),
+  conferir_gabarito_reserva: TASK_MODEL.conferir_gabarito_reserva,
 };
 
 export type AiMode = "dev" | "prod";
