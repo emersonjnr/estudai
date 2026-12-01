@@ -72,6 +72,8 @@ export const TASK_MODEL = {
   primeiro_contato: luna(3000),
   // Aula guiada em partes (uma vez por assunto, serve a todos): mais longa que o primeiro contato.
   aula_guiada: luna(20000),
+  // Matéria e assunto de cada questão das provas anteriores (em lote, uma vez por questão).
+  classificar_prova: luna(3000),
   // Segunda opinião às cegas nas respostas da IA das provas anteriores: outro modelo (Groq, grátis) que o que resolveu (Luna).
   conferir_gabarito: { provider: "groq", deployment: "openai/gpt-oss-120b", maxOutputTokens: 4000 } as ModelChoice,
   // Reserva do conferente quando a cota diária grátis do Groq acaba: mesmo modelo, outro provedor grátis (Cerebras).
@@ -109,6 +111,7 @@ export const DEV_TASK_MODEL: Partial<Record<AiTask, ModelChoice>> = {
   aula_guiada: groq("openai/gpt-oss-120b", 10000),
   conferir_gabarito: groq("openai/gpt-oss-120b", 4000),
   conferir_gabarito_reserva: TASK_MODEL.conferir_gabarito_reserva,
+  classificar_prova: groq("openai/gpt-oss-20b", 3000),
 };
 
 export type AiMode = "dev" | "prod";

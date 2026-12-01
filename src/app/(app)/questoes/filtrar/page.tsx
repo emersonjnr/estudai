@@ -42,6 +42,7 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
   const result = applyFilter(pool.items, f, pool.last);
   // Contagem de cada opção com os OUTROS filtros aplicados (quanto sobra se eu marcar esta).
   const byMateria = countBy(applyFilter(pool.items, { ...f, materias: [], assunto: null }, pool.last), "materia");
+  const byAssunto = countBy(applyFilter(pool.items, { ...f, assunto: null }, pool.last), "assunto");
   const byBanca = countBy(applyFilter(pool.items, { ...f, bancas: [] }, pool.last), "banca");
   const byAno = countBy(applyFilter(pool.items, { ...f, anoMin: null }, pool.last), "ano");
   const materias = [...pool.materiaLabel].filter(([id]) => byMateria.has(id) || f.materias.includes(id));
@@ -93,22 +94,25 @@ async function Filtrar({ searchParams }: { searchParams: Promise<Record<string, 
             </div>
           </fieldset>
 
-          {f.origem === "ineditas" && pool.assuntos.length > 0 && (
+          {pool.assuntos.length > 0 && (
             <label className="flex flex-col gap-1">
               <span className="font-bold">Assunto</span>
               <select name="assunto" defaultValue={f.assunto ?? ""} className="field py-2 text-base">
                 <option value="">Todos os assuntos</option>
-                {[...pool.materiaLabel].map(([pid, pname]) => (
-                  <optgroup key={pid} label={pname}>
-                    {pool.assuntos
-                      .filter((a) => a.materia === pid)
-                      .map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {a.title}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
+                {[...pool.materiaLabel]
+                  // Só as matérias com assunto (e, se o aluno marcou matérias, só as marcadas).
+                  .filter(([pid]) => pool.assuntos.some((a) => a.materia === pid) && (!f.materias.length || f.materias.includes(pid)))
+                  .map(([pid, pname]) => (
+                    <optgroup key={pid} label={pname}>
+                      {pool.assuntos
+                        .filter((a) => a.materia === pid)
+                        .map((a) => (
+                          <option key={a.id} value={a.id}>
+                            {a.title} ({byAssunto.get(a.id) ?? 0})
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
               </select>
             </label>
           )}

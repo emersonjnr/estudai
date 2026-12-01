@@ -49,7 +49,11 @@ export async function meExplica(cardId: string): Promise<UserTaskResult<explica.
     task: "me_explica",
     promptVersion: explica.VERSION,
     system: explica.system,
-    input: explica.buildInput({ pergunta: card.question, referencia: referenceOf(card), notasAluno: notes?.html ? notesToText(notes.html).slice(0, 4000) : undefined }),
+    input: explica.buildInput({
+      pergunta: card.question,
+      referencia: referenceOf(card),
+      notasAluno: notes?.html ? notesToText(notes.html).slice(0, 4000) : undefined,
+    }),
     schema: explica.schema,
   });
 }

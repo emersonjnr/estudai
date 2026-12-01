@@ -5,6 +5,7 @@ import { FileClock, Filter, Layers, ListOrdered } from "lucide-react";
 import { getActiveExam } from "@/lib/data/queries";
 import { pastOverview } from "@/lib/data/past-exams";
 import { AREAS, AREAS_BY_CAREER, type Area } from "@/domain/areas";
+import { PAST_TOPICS, subtopicKey } from "@/domain/past-topics";
 import { PageHero } from "@/components/page-hero";
 import { Ring } from "@/components/ring";
 import { AreaStart, ExamList } from "./provas-ui";
@@ -27,7 +28,7 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
     ? await supabase.from("exams").select("positions(careers(slug))").eq("id", exam.exam_id).maybeSingle()
     : { data: null };
   const career = (cat?.positions as unknown as { careers: { slug: string } } | null)?.careers.slug ?? "educacao";
-  const { byArea, exams, totals } = await pastOverview();
+  const { byArea, byTopic, exams, totals } = await pastOverview();
   const profile = career === "bancaria" && /tecnologia/i.test(exam.title) ? "bancaria_ti" : career;
   const order = AREAS_BY_CAREER[profile] ?? AREAS_BY_CAREER.educacao;
   const areas = [...order, ...(Object.keys(AREAS) as Area[]).filter((a) => !order.includes(a))].filter((a) => (byArea.get(a) ?? 0) > 0);
@@ -76,8 +77,9 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
               <p className="text-sm text-muted">Blocos de 10 questões de provas diferentes. As que você ainda não fez aparecem primeiro.</p>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {areas.map((a, i) => (
-                  <li key={a}>
+                  <li key={a} className="flex flex-col gap-1">
                     <AreaStart area={a} label={AREAS[a]} count={byArea.get(a) ?? 0} highlight={i < 3} />
+                    <TopicLinks area={a} topics={byTopic.get(a)} />
                   </li>
                 ))}
               </ul>
@@ -105,5 +107,31 @@ async function Provas({ searchParams }: { searchParams: Promise<Record<string, s
         </aside>
       </div>
     </>
+  );
+}
+
+/** Assuntos da matéria (com o nº de questões); cada um abre o filtro já marcado. */
+function TopicLinks({ area, topics }: { area: Area; topics?: Map<string, number> }) {
+  if (!topics?.size) return null;
+  const order = PAST_TOPICS[area] ?? [];
+  const pos = (t: string) => (order.indexOf(t) < 0 ? 999 : order.indexOf(t));
+  const list = [...topics].sort(([a], [b]) => pos(a) - pos(b) || a.localeCompare(b, "pt-BR"));
+  return (
+    <details className="rounded-xl bg-soft px-3 py-2 text-sm">
+      <summary className="cursor-pointer font-bold">Por assunto ({list.length})</summary>
+      <ul className="mt-2 flex flex-col gap-1">
+        {list.map(([t, n]) => (
+          <li key={t}>
+            <Link
+              href={`/questoes/filtrar?origem=provas&materia=${area}&assunto=${encodeURIComponent(subtopicKey(area, t))}`}
+              className="flex justify-between gap-2 underline-offset-2 hover:underline"
+            >
+              <span>{t}</span>
+              <span className="text-muted">{n}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

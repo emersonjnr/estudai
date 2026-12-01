@@ -12,8 +12,7 @@ import { log } from "@/lib/log";
 
 if (typeof window !== "undefined") throw new Error("mock.ts é só para o servidor.");
 
-const admin = () =>
-  createSb(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+const admin = () => createSb(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
 export class MockError extends Error {}
 
@@ -121,12 +120,7 @@ export async function answerItem(userId: string, mockId: string, position: numbe
     await finishMock(userId, mockId);
     throw new MockError("O tempo acabou! Entregamos seu simulado.");
   }
-  await admin()
-    .from("mock_exam_items")
-    .update({ chosen_index: chosen })
-    .eq("mock_exam_id", mockId)
-    .eq("position", position)
-    .eq("user_id", userId);
+  await admin().from("mock_exam_items").update({ chosen_index: chosen }).eq("mock_exam_id", mockId).eq("position", position).eq("user_id", userId);
 }
 
 /** Corrige no servidor (idempotente: só o 1º "entregar" calcula). */
@@ -165,9 +159,9 @@ export async function finishMock(userId: string, mockId: string) {
   );
   await db.from("mock_exams").update({ result }).eq("id", mockId);
   // Alimenta pontos fracos e "já vistas".
-  await db.from("question_attempts").insert(
-    graded.map((g) => ({ user_id: userId, question_id: g.question_id, chosen_index: g.chosen_index, correct: g.correct })),
-  );
+  await db
+    .from("question_attempts")
+    .insert(graded.map((g) => ({ user_id: userId, question_id: g.question_id, chosen_index: g.chosen_index, correct: g.correct })));
   log.info("mock.finished", { user: userId, pct: result.pct });
 }
 

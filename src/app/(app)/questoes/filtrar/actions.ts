@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
 import { getFilterPool } from "@/lib/data/question-filter";
-import { applyFilter, filterQuery, parseFilter, pickFiltered } from "@/domain/question-filter";
+import { applyFilter, filterQuery, groupByMateria, parseFilter, pickFiltered } from "@/domain/question-filter";
 import { log } from "@/lib/log";
 
 type R = { ok: false; message: string } | { ok: true };
@@ -21,7 +21,14 @@ export async function startFiltered(query: string, size: number): Promise<R> {
   const f = fromQuery(String(query));
   const pool = await getFilterPool(f.origem);
   const max = f.origem === "provas" ? 30 : 20;
-  const ids = pickFiltered(applyFilter(pool.items, f, pool.last), pool.last, Math.min(Math.max(1, Math.trunc(size) || 10), max));
+  const picked = pickFiltered(applyFilter(pool.items, f, pool.last), pool.last, Math.min(Math.max(1, Math.trunc(size) || 10), max));
+  // Vem agrupado por matéria e assunto, não misturado.
+  const ids = groupByMateria(
+    picked,
+    pool.items,
+    [...pool.materiaLabel.keys()],
+    pool.assuntos.map((x) => x.id),
+  );
   if (!ids.length) return { ok: false, message: "Nenhuma questão com esses filtros. Tire algum filtro e tente de novo." };
   redirect(`${f.origem === "provas" ? "/provas/bloco" : "/questoes/bloco"}?ids=${ids.join(",")}`);
 }

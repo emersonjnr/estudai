@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
 import { AREAS, lawMayBeOutdated, type Area } from "@/domain/areas";
+import { PAST_TOPICS } from "@/domain/past-topics";
 import type { BlockQuestion } from "./questions";
 import { allRows } from "./paged";
 
@@ -32,9 +33,16 @@ export async function pastOverview() {
   ]);
   const byArea = new Map<Area, number>();
   const byExam = new Map<string, number>();
+  /** Matéria → assunto → nº de questões. */
+  const byTopic = new Map<Area, Map<string, number>>();
   for (const q of qs ?? []) {
     const a = ((q.area as Area) in AREAS ? q.area : "especificos") as Area;
     byArea.set(a, (byArea.get(a) ?? 0) + 1);
+    if (q.subtopic) {
+      const m = byTopic.get(a) ?? new Map<string, number>();
+      m.set(q.subtopic, (m.get(q.subtopic) ?? 0) + 1);
+      byTopic.set(a, m);
+    }
     byExam.set(q.source_exam_id as string, (byExam.get(q.source_exam_id as string) ?? 0) + 1);
   }
   const list: PastExam[] = (exams ?? [])
@@ -53,6 +61,7 @@ export async function pastOverview() {
   return {
     userId,
     byArea,
+    byTopic,
     exams: list,
     totals: { answered: answered.length, correct: answered.filter((a) => a.correct).length },
     seen: new Set(answered.map((a) => a.source_question_id as string)),
@@ -65,10 +74,10 @@ export async function pastOverview() {
 /** Questões de provas anteriores prontas para o aluno (aprovadas, não anuladas, com resposta). Sem gabarito. */
 export async function approvedSourceQuestions() {
   const db = createAdminClient();
-  return allRows<{ id: string; area: string | null; source_exam_id: string }>((a, b) =>
+  return allRows<{ id: string; area: string | null; subtopic: string | null; source_exam_id: string }>((a, b) =>
     db
       .from("source_questions")
-      .select("id, area, source_exam_id")
+      .select("id, area, subtopic, source_exam_id")
       .eq("review_status", "aprovada")
       .eq("annulled", false)
       .not("correct_index", "is", null)
@@ -80,14 +89,23 @@ export async function approvedSourceQuestions() {
 /** Sorteia até `n` questões aprovadas da área, preferindo as que o aluno ainda não fez. */
 export async function pickAreaBlock(area: Area, n = 10): Promise<string[]> {
   const { seen } = await pastOverview();
-  const ids = (await approvedSourceQuestions()).filter((q) => q.area === area).map((q) => q.id);
+  const rows = (await approvedSourceQuestions()).filter((q) => q.area === area);
+  const ids = rows.map((q) => q.id);
   const fresh = ids.filter((id) => !seen.has(id));
   const pool = fresh.length >= n ? fresh : ids;
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return pool.slice(0, n);
+  // O bloco vem agrupado por assunto (na ordem da lista da matéria), não misturado.
+  const sub = new Map(rows.map((q) => [q.id, q.subtopic]));
+  const order = PAST_TOPICS[area] ?? [];
+  const pos = (id: string) => {
+    const t = sub.get(id);
+    const i = t ? order.indexOf(t) : -1;
+    return i >= 0 ? i : t ? 500 + t.charCodeAt(0) : 999;
+  };
+  return pool.slice(0, n).sort((x, y) => pos(x) - pos(y));
 }
 
 export interface PastQuestion extends BlockQuestion {
@@ -105,7 +123,9 @@ export async function loadPastBlock(p: { ids?: string[]; examId?: string }): Pro
   const db = createAdminClient();
   let q = db
     .from("source_questions")
-    .select("id, number, stem, options, part_name, area, answer_source, support_text, source_exams!inner(org_label, year, cargo, exam_boards(name))")
+    .select(
+      "id, number, stem, options, part_name, area, subtopic, answer_source, support_text, source_exams!inner(org_label, year, cargo, exam_boards(name))",
+    )
     .eq("review_status", "aprovada")
     .eq("annulled", false)
     .not("correct_index", "is", null);
@@ -122,7 +142,9 @@ export async function loadPastBlock(p: { ids?: string[]; examId?: string }): Pro
       stem: support && stem.startsWith(support) ? stem.slice(support.length).trim() : stem,
       options: r.options as string[],
       board: (e.exam_boards as { name: string } | null)?.name ?? null,
-      topicTitle: AREAS[(r.area as Area) ?? "especificos"] ?? (r.part_name as string) ?? "",
+      topicTitle: [AREAS[(r.area as Area) ?? "especificos"] ?? (r.part_name as string) ?? "", (r.subtopic as string | null) ?? ""]
+        .filter(Boolean)
+        .join(" › "),
       userTopicId: null,
       partName: (r.part_name as string | null) ?? "",
       supportText: support,
