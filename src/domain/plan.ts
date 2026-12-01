@@ -82,6 +82,22 @@ export interface Plan {
   /** Os que não cabem, por parte, na ordem do edital. */
   leftOut: PlanTopic[];
   weeklyMinutes: number;
+  /** Último dia com assunto novo no plano (sem data de prova: quando o edital termina no ritmo atual). */
+  endsBy: string | null;
+}
+
+/** Sem data de prova, o plano cresce até caber o edital inteiro (no máximo 1 ano). */
+const OPEN_HORIZONS = [56, 112, 182, 273, 365];
+
+export function buildPlan(input: PlanInput): Plan {
+  const hasDate = !!input.examDate && daysBetween(input.today, input.examDate) > 0;
+  if (hasDate || input.horizonDays) return planFor(input);
+  let plan = planFor({ ...input, horizonDays: OPEN_HORIZONS[0] });
+  for (const h of OPEN_HORIZONS.slice(1)) {
+    if (!plan.leftOut.length) break;
+    plan = planFor({ ...input, horizonDays: h });
+  }
+  return plan;
 }
 
 export const STUDY_MINUTES: Record<"alta" | "media" | "baixa", number> = { alta: 90, media: 60, baixa: 45 };
@@ -113,7 +129,7 @@ export function phases(today: string, examDate: string | null) {
   return { base, reta };
 }
 
-export function buildPlan(input: PlanInput): Plan {
+function planFor(input: PlanInput): Plan {
   const { today, examDate, weekMinutes, parts, topics } = input;
   const last = examDate && daysBetween(today, examDate) > 0 ? addDays(examDate, -1) : addDays(today, (input.horizonDays ?? DEFAULT_HORIZON) - 1);
   const { base, reta } = phases(today, examDate);
@@ -255,7 +271,8 @@ export function buildPlan(input: PlanInput): Plan {
 
   const leftOut = [...queues.values()].flat();
   const weeklyMinutes = weekMinutes.reduce((a, b) => a + Math.max(0, b), 0);
-  return { days, base, reta, pending, included, leftOut, weeklyMinutes };
+  const studyDays = days.filter((d) => d.activities.some((a) => a.kind === "estudo"));
+  return { days, base, reta, pending, included, leftOut, weeklyMinutes, endsBy: studyDays.at(-1)?.date ?? null };
 }
 
 /** "2h05min", "45min", "3h". */

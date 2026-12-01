@@ -88,6 +88,22 @@ describe("buildPlan", () => {
     expect(p.leftOut.some((t) => t.id === "e0")).toBe(false);
   });
 
+  it("sem data de prova, o plano cresce até caber o edital inteiro e diz quando termina", () => {
+    const many = [...Array(60)].map((_, i) => topic(`e${i}`, "esp"));
+    const p = buildPlan(base({ examDate: null, weekMinutes: [0, 90, 90, 90, 0, 0, 0], topics: many }));
+    expect(p.leftOut).toHaveLength(0);
+    expect(p.included).toBe(60);
+    expect(p.days.length).toBeGreaterThan(56);
+    expect(p.endsBy! > "2027-03-01").toBe(true);
+    expect(p.reta).toBeNull();
+  });
+
+  it("sem data e com edital curto, continua nas 8 semanas", () => {
+    const p = buildPlan(base({ examDate: null }));
+    expect(p.days).toHaveLength(56);
+    expect(p.endsBy).toBe(p.days.filter((d) => d.activities.some((a) => a.kind === "estudo")).at(-1)!.date);
+  });
+
   it("reta final tem simulado semanal no dia com mais tempo", () => {
     const p = buildPlan(base({ weekMinutes: [0, 60, 60, 60, 60, 60, 240] }));
     const mocks = p.days.filter((d) => d.activities.some((a) => a.kind === "simulado"));

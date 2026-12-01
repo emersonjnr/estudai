@@ -23,6 +23,7 @@ import { PageHero } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
 import { Ring } from "@/components/ring";
 import { ActivityActions, ShortfallNote } from "./journey-ui";
+import { ExamDateForm } from "@/components/exam-date-form";
 
 export const metadata: Metadata = { title: "Jornada" };
 
@@ -260,10 +261,22 @@ async function Jornada({ searchParams }: { searchParams: Promise<Record<string, 
                 </p>
               </>
             )}
-            {!exam.exam_date && (
-              <p className="text-sm text-muted">
-                Sem data de prova: mostrando as próximas 8 semanas. Quando a data sair, a reta final aparece sozinha.
-              </p>
+            {!exam.exam_date ? (
+              <div className="flex flex-col gap-2">
+                <p className="text-sm text-muted">
+                  Sem data de prova: o plano vai até cobrir o edital inteiro no seu ritmo
+                  {plan.endsBy ? (
+                    <>
+                      {" "}
+                      (último assunto novo em <b className="text-[var(--text)]">{short(plan.endsBy)}</b>)
+                    </>
+                  ) : null}
+                  . Quando você definir a data, entra a reta final com simulados.
+                </p>
+                <ExamDateForm id={exam.id} date={null} min={addDays(today, 1)} />
+              </div>
+            ) : (
+              <ExamDateForm id={exam.id} date={exam.exam_date} min={addDays(today, 1)} compact />
             )}
           </section>
 
