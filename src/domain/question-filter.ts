@@ -3,7 +3,8 @@
  * Puro: recebe a lista de questões já com os metadados e a última resposta do aluno.
  * Os filtros vivem na URL (?origem=provas&materia=portugues&banca=IBAM…), então um "caderno" é só uma URL salva.
  */
-export type Origin = "provas" | "ineditas";
+/** "todas" (padrão): provas anteriores e inéditas juntas, pela matéria e assunto das provas. */
+export type Origin = "todas" | "provas" | "ineditas";
 export type Situation = "todas" | "nao_resolvidas" | "resolvidas" | "erradas";
 
 export interface QFilter {
@@ -28,6 +29,8 @@ export interface FilterItem {
   ano: number | null;
   /** Prova de origem (só provas anteriores). */
   prova: string | null;
+  /** Na origem "todas": de onde vem a questão. */
+  kind?: "banco" | "provas";
 }
 
 export const SITUATIONS: Record<Situation, string> = {
@@ -49,7 +52,7 @@ export function parseFilter(sp: Params): QFilter {
   const ano = Number(one(sp.ano));
   const sit = one(sp.situacao);
   return {
-    origem: one(sp.origem) === "ineditas" ? "ineditas" : "provas",
+    origem: one(sp.origem) === "ineditas" ? "ineditas" : one(sp.origem) === "provas" ? "provas" : "todas",
     materias: list(sp.materia),
     assunto: one(sp.assunto),
     bancas: list(sp.banca),

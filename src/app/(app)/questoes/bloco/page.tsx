@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { loadBlock } from "@/lib/data/questions";
-import { Runner } from "./runner";
+import { getQuestionBank, loadBlock } from "@/lib/data/questions";
+import { loadPastBlock } from "@/lib/data/past-exams";
+import { parseMixed } from "@/domain/question-block";
+import { analyzePastText, answerPastQuestion } from "../../provas/actions";
+import { Runner, type RunnerQuestion } from "./runner";
 
 export const metadata: Metadata = { title: "Resolver questões" };
 
@@ -14,10 +17,30 @@ export default function BlocoPage({ searchParams }: PageProps<"/questoes/bloco">
   );
 }
 
+/**
+ * Bloco de questões: inéditas (id) e, no bloco misto, questões de provas anteriores ("p" + id), na ordem da URL.
+ * `t` = assunto do edital (catálogo): as questões de prova entram no progresso desse assunto.
+ */
 async function Bloco({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const ids = (typeof sp.ids === "string" ? sp.ids : "").split(",").filter((s) => /^[0-9a-f-]{36}$/i.test(s));
-  const { questions, favorites } = await loadBlock(ids);
+  const items = parseMixed(typeof sp.ids === "string" ? sp.ids : "");
+  const topicId = typeof sp.t === "string" && /^[0-9a-f-]{36}$/i.test(sp.t) ? sp.t : null;
+  const bancoIds = items.filter((x) => x.kind === "banco").map((x) => x.id);
+  const pastIds = items.filter((x) => x.kind === "provas").map((x) => x.id);
+  const [{ questions: banco, favorites }, past, bank] = await Promise.all([
+    bancoIds.length ? loadBlock(bancoIds) : Promise.resolve({ questions: [], favorites: [] as string[] }),
+    pastIds.length ? loadPastBlock({ ids: pastIds }) : Promise.resolve([]),
+    topicId && pastIds.length ? getQuestionBank() : Promise.resolve(null),
+  ]);
+  const topic = topicId ? bank?.topicInfo.get(topicId) : undefined;
+  const byId = new Map<string, RunnerQuestion>([
+    ...banco.map((q) => [`b${q.id}`, { ...q, origin: "banco" as const }] as const),
+    ...past.map(
+      (q) =>
+        [`p${q.id}`, { ...q, origin: "provas" as const, ...(topic ? { userTopicId: topic.userTopicId, topicTitle: topic.title } : {}) }] as const,
+    ),
+  ]);
+  const questions = items.flatMap((x) => byId.get(`${x.kind === "banco" ? "b" : "p"}${x.id}`) ?? []);
   if (!questions.length) {
     return (
       <section className="paper-card flex flex-col gap-3">
@@ -29,5 +52,13 @@ async function Bloco({ searchParams }: { searchParams: Promise<Record<string, st
     );
   }
   // key: bloco novo (outros ids) recomeça o placar.
-  return <Runner key={ids.join(",")} questions={questions} initialFavorites={favorites} />;
+  return (
+    <Runner
+      key={items.map((x) => x.id).join(",")}
+      questions={questions}
+      initialFavorites={favorites}
+      answerPast={answerPastQuestion}
+      analyze={past.length ? analyzePastText : undefined}
+    />
+  );
 }

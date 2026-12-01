@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pace, pickBlock, weight, type History, type PoolItem } from "./question-block";
+import { pace, pickBlock, weight, type History, type PoolItem, encodeMixed, mixBlock, parseMixed } from "./question-block";
 
 const q = (id: string, partId = "p1", topicId = "t1", priority: PoolItem["priority"] = "media"): PoolItem => ({ id, partId, topicId, priority });
 const empty = (): History => ({ last: new Map(), favorites: new Set(), topicAccuracy: new Map() });
@@ -43,5 +43,33 @@ describe("pace", () => {
   it("média e previsão", () => {
     expect(pace(120, 2, 8)).toEqual({ perQuestion: 60, forecast: 480 });
     expect(pace(30, 0, 10)).toEqual({ perQuestion: null, forecast: null });
+  });
+});
+
+describe("mixBlock", () => {
+  const P = [...Array(20)].map((_, i) => `p${i}`);
+  const B = [...Array(20)].map((_, i) => `b${i}`);
+  it("60% reais e 40% inéditas, intercaladas, começando por uma real", () => {
+    const m = mixBlock(P, B, 10);
+    expect(m.filter((x) => x.kind === "provas")).toHaveLength(6);
+    expect(m.filter((x) => x.kind === "banco")).toHaveLength(4);
+    expect(m[0].kind).toBe("provas");
+    expect(m.map((x) => x.kind[0]).join("")).not.toMatch(/ppp|bb/);
+  });
+  it("completa com o outro lado quando falta", () => {
+    expect(mixBlock(P.slice(0, 2), B, 10).filter((x) => x.kind === "banco")).toHaveLength(8);
+    expect(mixBlock(P, B.slice(0, 1), 10).filter((x) => x.kind === "provas")).toHaveLength(9);
+    expect(mixBlock([], B, 10)).toHaveLength(10);
+    expect(mixBlock([], [], 10)).toHaveLength(0);
+  });
+  it("ida e volta pela URL", () => {
+    const id1 = "11111111-1111-1111-1111-111111111111";
+    const id2 = "22222222-2222-2222-2222-222222222222";
+    const items = [
+      { kind: "provas" as const, id: id1 },
+      { kind: "banco" as const, id: id2 },
+    ];
+    expect(parseMixed(encodeMixed(items))).toEqual(items);
+    expect(parseMixed("lixo,p123")).toEqual([]);
   });
 });

@@ -21,7 +21,45 @@ export interface FilterPool {
 
 /** Todas as questões que o aluno pode resolver numa origem, com os metadados para filtrar. Sem gabarito. */
 export async function getFilterPool(origem: Origin, opts: { todas?: boolean } = {}): Promise<FilterPool> {
+  if (origem === "todas") return todas(!!opts.todas);
   return origem === "ineditas" ? ineditas() : provas(!!opts.todas);
+}
+
+/**
+ * Provas anteriores + inéditas num pool só. A inédita entra pela matéria e assunto de prova ligados ao assunto do edital
+ * (topics.past_area / past_subtopics); sem ligação, fica em "Conhecimentos específicos".
+ */
+async function todas(outrosCargos: boolean): Promise<FilterPool> {
+  const [p, i, bank] = await Promise.all([provas(outrosCargos), ineditas(), getQuestionBank()]);
+  const topicIds = [...bank.topicInfo.keys()];
+  const map = new Map<string, { area: string; sub: string | null }>();
+  for (let k = 0; k < topicIds.length; k += 300) {
+    const { data } = await bank.supabase
+      .from("topics")
+      .select("id, past_area, past_subtopics")
+      .in("id", topicIds.slice(k, k + 300));
+    for (const t of data ?? []) {
+      const area = t.past_area && t.past_area in AREAS ? (t.past_area as string) : "especificos";
+      map.set(t.id as string, { area, sub: ((t.past_subtopics as string[] | null) ?? [])[0] ?? null });
+    }
+  }
+  const topicOf = new Map(bank.pool.map((q) => [q.id, q.topicId]));
+  const banco: FilterItem[] = i.items.map((q) => {
+    const m = map.get(topicOf.get(q.id) ?? "") ?? { area: "especificos", sub: null };
+    return { ...q, materia: m.area, assunto: m.sub ? subtopicKey(m.area, m.sub) : null, kind: "banco" };
+  });
+  const known = new Set(p.assuntos.map((a) => a.id));
+  const extra = [...map.values()].flatMap((m) =>
+    m.sub && !known.has(subtopicKey(m.area, m.sub)) ? [{ id: subtopicKey(m.area, m.sub), title: m.sub, materia: m.area }] : [],
+  );
+  return {
+    ...p,
+    origem: "todas",
+    items: [...p.items.map((q) => ({ ...q, kind: "provas" as const })), ...banco],
+    last: new Map([...p.last, ...i.last]),
+    assuntos: [...p.assuntos, ...new Map(extra.map((a) => [a.id, a])).values()],
+    examTitle: i.examTitle,
+  };
 }
 
 async function provas(todas: boolean): Promise<FilterPool> {

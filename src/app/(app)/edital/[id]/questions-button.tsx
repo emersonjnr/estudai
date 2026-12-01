@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { ArrowRight } from "lucide-react";
 import { startBlock } from "../../questoes/actions";
 
-/** "Agora as questões": bloco de questões do assunto; sem questões revisadas, oferece provas anteriores ou registrar a sessão. */
+/** "Agora as questões": bloco do assunto com questões de provas reais (~60%) e inéditas; sem nenhuma, oferece provas anteriores ou registrar a sessão. */
 export function QuestionsButton({ userTopicId, topicId }: { userTopicId: string; topicId: string | null }) {
   const [none, setNone] = useState(false);
   const [pending, start] = useTransition();
@@ -23,7 +23,7 @@ export function QuestionsButton({ userTopicId, topicId }: { userTopicId: string;
       </button>
       {none && (
         <div className="note-err flex flex-col gap-2 text-sm">
-          <p>Ainda não há questões revisadas deste assunto. Enquanto isso, treine com questões reais de provas anteriores ou registre a sessão.</p>
+          <p>Ainda não há questões deste assunto. Enquanto isso, treine com provas anteriores de outras matérias ou registre a sessão.</p>
           <div className="flex flex-wrap gap-2">
             <Link href="/questoes/filtrar?origem=provas" className="btn text-sm">
               Questões de provas anteriores

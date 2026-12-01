@@ -9,9 +9,13 @@ const items: FilterItem[] = [
 ];
 
 describe("parseFilter / filterQuery", () => {
-  it("lê listas, ano válido e situação; padrão é provas anteriores", () => {
+  it("lê listas, ano válido e situação; padrão é todas (provas + inéditas)", () => {
     const f = parseFilter({ materia: ["portugues", "matematica"], banca: "IBAM", ano: "2020", situacao: "erradas" });
-    expect(f).toMatchObject({ origem: "provas", materias: ["portugues", "matematica"], bancas: ["IBAM"], anoMin: 2020, situacao: "erradas" });
+    expect(f).toMatchObject({ origem: "todas", materias: ["portugues", "matematica"], bancas: ["IBAM"], anoMin: 2020, situacao: "erradas" });
+  });
+  it("origem explícita continua valendo", () => {
+    expect(parseFilter({ origem: "provas" }).origem).toBe("provas");
+    expect(parseFilter({ origem: "xyz" }).origem).toBe("todas");
   });
   it("ignora ano e situação inválidos", () => {
     const f = parseFilter({ ano: "abc", situacao: "qualquer", origem: "ineditas" });

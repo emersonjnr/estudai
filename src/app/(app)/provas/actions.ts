@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
 import { blockedReason } from "@/lib/data/access";
-import { pickAreaBlock, pickTopicBlock } from "@/lib/data/past-exams";
+import { pickAreaBlock } from "@/lib/data/past-exams";
 import { runUserTask } from "@/ai/user-task";
 import * as analisar from "@/ai/prompts/analisar-texto";
 import { AREAS, type Area } from "@/domain/areas";
@@ -19,14 +19,6 @@ export async function startAreaBlock(area: string): Promise<R> {
   if (!(area in AREAS)) return { ok: false, message: "Matéria inválida." };
   const ids = await pickAreaBlock(area as Area);
   if (!ids.length) return { ok: false, message: "Ainda não há questões prontas desta matéria." };
-  redirect(`/provas/bloco?ids=${ids.join(",")}`);
-}
-
-/** Bloco de questões reais ligadas a um assunto do edital (pelo catálogo). */
-export async function startTopicPastBlock(topicId: string): Promise<R> {
-  if (!z.uuid().safeParse(topicId).success) return { ok: false, message: "Assunto inválido." };
-  const ids = await pickTopicBlock(topicId);
-  if (!ids.length) return { ok: false, message: "Ainda não há questões de provas anteriores deste assunto." };
   redirect(`/provas/bloco?ids=${ids.join(",")}`);
 }
 

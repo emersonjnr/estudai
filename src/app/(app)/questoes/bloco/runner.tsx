@@ -16,7 +16,13 @@ const SIZES = ["text-base", "text-lg", "text-xl"];
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 /** Questão com campos extras das provas anteriores (texto de apoio, fonte e tipo de gabarito). */
-export type RunnerQuestion = BlockQuestion & { supportText?: string | null; sourceLabel?: string; answerLabel?: string };
+export type RunnerQuestion = BlockQuestion & {
+  supportText?: string | null;
+  sourceLabel?: string;
+  answerLabel?: string;
+  /** Bloco misto: de onde vem a questão (corrige no lugar certo). Padrão: o modo do bloco. */
+  origin?: "banco" | "provas";
+};
 type AnswerFn = (
   id: string,
   chosen: number,
@@ -38,6 +44,7 @@ export function Runner({
   initialFavorites,
   mode = "banco",
   answer = answerQuestion,
+  answerPast,
   analyze,
 }: {
   questions: RunnerQuestion[];
@@ -45,6 +52,8 @@ export function Runner({
   /** "banco": questões inéditas (favoritas, caderno, lançar no progresso). "provas": questões de provas anteriores. */
   mode?: "banco" | "provas";
   answer?: AnswerFn;
+  /** Bloco misto: corrige as questões de prova anterior. */
+  answerPast?: AnswerFn;
   analyze?: AnalyzeFn;
 }) {
   const [analysis, setAnalysis] = useState<Record<string, TextAnalysis | string>>({});
@@ -87,11 +96,11 @@ export function Runner({
   const respond = useCallback(() => {
     if (!q || ans || picked[q.id] == null || pending) return;
     start(async () => {
-      const r = await answer(q.id, picked[q.id]);
+      const r = await (q.origin === "provas" && answerPast ? answerPast : answer)(q.id, picked[q.id]);
       if (!r.ok) return toast(r.message);
       setAnswers((a) => ({ ...a, [q.id]: { chosen: picked[q.id], correct: r.correct, correctIndex: r.correctIndex, explanation: r.explanation } }));
     });
-  }, [q, ans, picked, pending, toast, answer]);
+  }, [q, ans, picked, pending, toast, answer, answerPast]);
 
   async function runAnalysis() {
     if (!q || !analyze || analyzing) return;
@@ -102,7 +111,7 @@ export function Runner({
   }
 
   const fav = useCallback(() => {
-    if (!q) return;
+    if (!q || q.origin === "provas" || mode === "provas") return;
     const on = !favs.has(q.id);
     setFavs((s) => {
       const n = new Set(s);
@@ -111,7 +120,7 @@ export function Runner({
       return n;
     });
     toggleFavorite(q.id, on).then((r) => !r.ok && toast(r.message));
-  }, [q, favs, toast]);
+  }, [q, favs, toast, mode]);
 
   const choose = useCallback(
     (k: number) => {
@@ -233,7 +242,7 @@ export function Runner({
               )}
               <button
                 type="button"
-                className={`btn px-2.5 py-1.5 text-sm ${mode === "provas" ? "hidden" : ""}`}
+                className={`btn px-2.5 py-1.5 text-sm ${mode === "provas" || q.origin === "provas" ? "hidden" : ""}`}
                 onClick={fav}
                 aria-pressed={favs.has(q.id)}
               >
