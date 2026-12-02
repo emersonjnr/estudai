@@ -12,8 +12,18 @@ export async function buildLesson(
   db: SupabaseClient,
   p: { topicId: string; title: string; part: string; exam: string; boardSlug?: string | null; boardName?: string | null; userId?: string },
 ): Promise<{ lesson: aula.Output; grounded: boolean; real: number }> {
-  const { data: mats } = await db.from("materials").select("id, text, status").eq("topic_id", p.topicId).limit(5);
-  let mat = (mats ?? []).sort((a, b) => Number(b.status === "validado") - Number(a.status === "validado"))[0];
+  const { data: mats } = await db.from("materials").select("id, text, status, source_file").eq("topic_id", p.topicId).limit(8);
+  const sorted = (mats ?? []).sort(
+    (a, b) =>
+      Number(b.status === "validado") - Number(a.status === "validado") || String(a.source_file ?? "").localeCompare(String(b.source_file ?? "")),
+  );
+  // Lei longa dividida em partes (ex.: Estatuto de Santos em 6 arquivos): a aula vê o começo de cada parte, não só uma.
+  const parts = sorted.filter((m) => m.status === sorted[0]?.status);
+  let mat: { id: string; text: string; status: string } | undefined = sorted[0];
+  if (parts.length > 1) {
+    const each = Math.floor(23000 / parts.length);
+    mat = { ...parts[0], text: parts.map((m) => String(m.text).slice(0, each)).join("\n\n[…]\n\n") };
+  }
   if (!mat) {
     // Um material costuma cobrir vários assuntos (ex.: "Banco de dados relacional"): busca o mais parecido pelo título do assunto e da parte.
     const { data: best } = await db.rpc("best_materials", { p_query: `${p.title} ${p.part}`, p_limit: 1 });

@@ -12,7 +12,7 @@ import { detectTitle } from "../../src/corpus/material";
 config({ path: ".env.local", quiet: true });
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
-const planos = ["referencias/mutirao.json", "referencias/mutirao-bb.json", "referencias/mutirao-bb-basicos.json"];
+const planos = ["referencias/mutirao.json", "referencias/mutirao-bb.json", "referencias/mutirao-bb-basicos.json", "referencias/mutirao-santos.json"];
 const vistos = new Map<string, { topico: string; banca: string }>();
 for (const p of planos) {
   const plano = JSON.parse(await readFile(p, "utf8")) as { banca: string; lotes: { ref: string; topico: string }[] };

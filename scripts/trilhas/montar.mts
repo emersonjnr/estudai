@@ -23,6 +23,17 @@ const PROFESSOR: TrackBucket[] = [
   { name: "Conhecimentos específicos", match: /espec/, max: 30 },
 ];
 
+/** Leis de Santos: opcional nas trilhas de Professor (concursos da Prefeitura de Santos cobram). */
+const SANTOS = {
+  name: "Leis de Santos (opcional)",
+  topics: [
+    "santos-estatuto-magisterio-lc-752-2012",
+    "santos-lei-organica",
+    "santos-estatuto-servidores-lei-4623-84",
+    "santos-plano-municipal-educacao-lei-3914-2021",
+  ],
+};
+
 interface Def {
   slug: string;
   title: string;
@@ -30,6 +41,8 @@ interface Def {
   sources: string[];
   /** null = cada parte do edital vira uma parte da trilha (trilha de um edital só). */
   buckets: TrackBucket[] | null;
+  /** Parte opcional (0 questões no simulado), com assuntos do catálogo pelo slug. */
+  extra?: { name: string; topics: string[] };
 }
 
 const DEFS: Def[] = [
@@ -39,6 +52,7 @@ const DEFS: Def[] = [
     position: "peb-i",
     sources: ["praia-grande-2026-003-professor-adjunto-i", "santos-2026-79-professor-adjunto-i", "seduc-sp-2026-01-pefm-anos-iniciais"],
     buckets: PROFESSOR,
+    extra: SANTOS,
   },
   {
     slug: "trilha-professor-peb-ii-lingua-portuguesa",
@@ -46,6 +60,7 @@ const DEFS: Def[] = [
     position: "peb-ii",
     sources: ["praia-grande-2026-003-professor-iii-lingua-portuguesa", "seduc-sp-2026-01-pefm-lingua-portuguesa"],
     buckets: PROFESSOR,
+    extra: SANTOS,
   },
   {
     slug: "trilha-professor-peb-ii-matematica",
@@ -53,6 +68,7 @@ const DEFS: Def[] = [
     position: "peb-ii",
     sources: ["praia-grande-2026-003-professor-iii-matematica", "seduc-sp-2026-01-pefm-matematica"],
     buckets: PROFESSOR,
+    extra: SANTOS,
   },
   {
     slug: "trilha-bancario-escriturario",
@@ -228,6 +244,18 @@ for (const d of DEFS) {
     .single();
   if (e1) throw e1;
   await db.from("exam_parts").delete().eq("exam_id", ex.id);
+  // Parte opcional, fora da contagem da prova (0 questões): ex.: leis de Santos para quem mira a Prefeitura de Santos.
+  if (d.extra) {
+    const { data: et } = await db.from("topics").select("id, slug").in("slug", d.extra.topics);
+    const bySlug = new Map((et ?? []).map((t) => [t.slug as string, t.id as string]));
+    const missing = d.extra.topics.filter((s) => !bySlug.has(s));
+    if (missing.length) throw new Error(`${d.slug}: assuntos faltando ${missing.join(", ")}`);
+    track.parts.push({
+      name: d.extra.name,
+      questions: 0,
+      topics: d.extra.topics.map((s) => ({ id: bySlug.get(s)!, priority: "baixa" as const, score: 0 })),
+    });
+  }
   for (const [i, p] of track.parts.entries()) {
     const { data: part, error: e2 } = await db
       .from("exam_parts")
