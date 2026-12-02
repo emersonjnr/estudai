@@ -7,6 +7,7 @@ export interface UserExam {
   exam_id: string | null;
   title: string;
   exam_date: string | null;
+  base_synced_at?: string | null;
 }
 
 export interface UserPart {
@@ -16,6 +17,8 @@ export interface UserPart {
   questions_count: number | null;
   weight: number | null;
   sort: number;
+  /** Parte "Cursos base" (opcional, fora do simulado). */
+  is_base?: boolean;
 }
 
 export interface UserTopic {

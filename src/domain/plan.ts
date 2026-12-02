@@ -23,6 +23,8 @@ export interface PlanPart {
   color: string;
   /** Pontos da parte na prova (questões × peso). Sem dado: 1. */
   points: number;
+  /** Parte "Cursos base": suas lições entram logo antes do primeiro assunto que depende delas. */
+  base?: boolean;
 }
 
 export interface PlanTopic {
@@ -33,6 +35,8 @@ export interface PlanTopic {
   /** Data da 1ª sessão (null = ainda não estudado). */
   firstSession: string | null;
   rev: Record<RevKey, boolean>;
+  /** Lições base (ids de assuntos da parte base) que este assunto pede antes, na ordem. */
+  requires?: string[];
 }
 
 export interface PlanInput {
@@ -154,13 +158,21 @@ function planFor(input: PlanInput): Plan {
   for (const p of parts) queues.set(p.id, []);
   for (const t of topics) if (!t.firstSession) (queues.get(t.partId) ?? queues.set(t.partId, []).get(t.partId)!).push(t);
   const pending = topics.filter((t) => !t.firstSession).length;
+  // Lição base → parte onde ela está.
+  const baseHome = new Map(topics.filter((t) => partById.get(t.partId)?.base).map((t) => [t.id, t.partId]));
   const given = new Map<string, number>();
-  const nextPart = () => {
-    if (input.order === "minha") return parts.find((p) => queues.get(p.id)?.length)?.id ?? null;
+  const isBase = (id: string) => !!partById.get(id)?.base;
+  const nextPart = (): string | null => {
+    const p = nextEditalPart();
+    // Sem assunto do edital pendente: as lições base que sobraram (nenhum assunto pendente pedia) vêm no fim.
+    return p ?? parts.find((x) => x.base && queues.get(x.id)?.length)?.id ?? null;
+  };
+  const nextEditalPart = () => {
+    if (input.order === "minha") return parts.find((p) => !p.base && queues.get(p.id)?.length)?.id ?? null;
     let best: string | null = null;
     let bestScore = Infinity;
     for (const [id, q] of queues) {
-      if (!q.length) continue;
+      if (!q.length || isBase(id)) continue;
       const pts = Math.max(partById.get(id)?.points ?? 1, 0.1);
       const score = (given.get(id) ?? 0) / pts;
       if (score < bestScore) {
@@ -271,13 +283,26 @@ function planFor(input: PlanInput): Plan {
 
     // 4) Assuntos novos no tempo que sobra.
     for (;;) {
-      const pid = nextPart();
+      let pid = nextPart();
       if (!pid) break;
-      const t = queues.get(pid)![0];
+      let t = queues.get(pid)![0];
+      // Pré-requisito: a 1ª lição base ainda pendente que este assunto pede entra antes dele.
+      const dependent = t;
+      for (const rid of t.requires ?? []) {
+        const bp = baseHome.get(rid);
+        const bq = bp ? queues.get(bp) : undefined;
+        const k = bq?.findIndex((x) => x.id === rid) ?? -1;
+        if (bp && bq && k >= 0) {
+          pid = bp;
+          t = bq[k];
+          break;
+        }
+      }
       // Nunca passa do tempo do dia: num dia de 1h, o assunto de 90 min vira uma sessão de 1h.
       const m = Math.min(studyMinutes(t.priority), capacity);
       if (!fits(m)) break;
-      queues.get(pid)!.shift();
+      const q = queues.get(pid)!;
+      q.splice(q.indexOf(t), 1);
       given.set(pid, (given.get(pid) ?? 0) + m);
       included++;
       const pts = partById.get(pid)?.points;
@@ -288,7 +313,9 @@ function planFor(input: PlanInput): Plan {
         minutes: m,
         partId: pid,
         topicId: t.id,
-        reason: `Próximo assunto de ${partName(pid)} na ordem do edital${input.order === "minha" ? " (você escolheu estudar as partes na sua ordem)" : pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
+        reason: isBase(pid)
+          ? `Curso base: ${dependent !== t ? `prepara para “${dependent.title}”, que vem a seguir` : "fundamento que ajuda nos assuntos do edital"}. Já domina? Marque o curso como concluído em Cursos base.`
+          : `Próximo assunto de ${partName(pid)} na ordem do edital${input.order === "minha" ? " (você escolheu estudar as partes na sua ordem)" : pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
       });
       queueRevisions(t, date);
     }

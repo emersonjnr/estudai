@@ -1,0 +1,204 @@
+/**
+ * Cursos base: o que precisa saber ANTES de assuntos difíceis do edital (lógica antes de Java, porcentagem antes de
+ * probabilidade…). Cada lição é um tópico do catálogo (slug `base-<curso>-NN`), com aula guiada, cards e questões.
+ * Um curso entra na trilha de um concurso quando o edital tem pelo menos MIN_DEPENDENTES assuntos que dependem dele.
+ */
+export interface BaseCourse {
+  slug: string;
+  title: string;
+  /** Uma frase: para que serve. */
+  pitch: string;
+  /** Assuntos de prova (matéria › assunto, de src/domain/past-topics.ts) que dependem deste curso. */
+  needs: { area: string; subtopics?: string[] }[];
+  /** Mínimo de assuntos dependentes para entrar (padrão MIN_DEPENDENTES). Inglês costuma ser 1 assunto só no edital. */
+  min?: number;
+  /** Na ordem de ensinar. `n` é fixo (vira o slug base-<curso>-NN); lição nova ganha o próximo n, em qualquer posição. */
+  lessons: { n: number; title: string }[];
+}
+
+export const MIN_DEPENDENTES = 2;
+
+const PROG = [
+  "Lógica de programação e algoritmos",
+  "Estruturas de dados, busca e ordenação",
+  "Java",
+  "Python",
+  "JavaScript, TypeScript e desenvolvimento web",
+  "Desenvolvimento mobile",
+  "Outras linguagens de programação",
+  "Engenharia de software",
+];
+
+export const BASE_COURSES: BaseCourse[] = [
+  {
+    slug: "logica",
+    title: "Lógica de programação",
+    pitch: "A base para Java, Python, estruturas de dados e qualquer questão com código.",
+    needs: [{ area: "informatica", subtopics: PROG }],
+    lessons: [
+      { n: 1, title: "Algoritmos, pseudocódigo e fluxogramas" },
+      { n: 2, title: "Variáveis, tipos de dados e operadores" },
+      { n: 9, title: "Operadores lógicos e tabela-verdade no código" },
+      { n: 3, title: "Estruturas condicionais (se, senão, escolha)" },
+      { n: 4, title: "Estruturas de repetição (enquanto, para, faça-enquanto)" },
+      { n: 5, title: "Vetores, matrizes e strings" },
+      { n: 6, title: "Funções, parâmetros e retorno" },
+      { n: 10, title: "Escopo de variáveis e passagem por valor e por referência" },
+      { n: 7, title: "Recursão" },
+      { n: 11, title: "Busca e ordenação: as ideias por trás" },
+      { n: 12, title: "Orientação a objetos: classe, objeto, atributo e método" },
+      { n: 8, title: "Teste de mesa: rastrear o código passo a passo" },
+    ],
+  },
+  {
+    slug: "computacao",
+    title: "Fundamentos de computação",
+    pitch: "Como o computador, a internet e os dados funcionam por dentro, sem jargão.",
+    needs: [
+      {
+        area: "informatica",
+        subtopics: [
+          "Hardware",
+          "Windows e sistema operacional",
+          "Linux",
+          "Sistemas Android e iOS",
+          "Redes de computadores",
+          "Segurança da informação",
+          "Nuvem e infraestrutura",
+          "DevOps e automação (Ansible, contêineres, CI/CD)",
+          "Banco de dados: conceitos, SGBD e transações",
+          "Banco de dados: modelagem conceitual (entidade-relacionamento)",
+          "Banco de dados: modelo relacional, normalização e SQL",
+          "Banco de dados: NoSQL (MongoDB e outros)",
+          "Data warehouse, BI e big data",
+        ],
+      },
+    ],
+    lessons: [
+      { n: 1, title: "Bits, bytes e sistemas de numeração (binário e hexadecimal)" },
+      { n: 7, title: "Codificação de caracteres: ASCII e Unicode" },
+      { n: 2, title: "Hardware: processador, memória e armazenamento" },
+      { n: 8, title: "Hierarquia de memória: registradores, cache, RAM e disco" },
+      { n: 3, title: "Sistema operacional: processos, memória e arquivos" },
+      { n: 9, title: "Arquivos, pastas e sistemas de arquivos" },
+      { n: 4, title: "Redes e internet: IP, DNS e HTTP" },
+      { n: 10, title: "Segurança: senhas, criptografia e ameaças comuns" },
+      { n: 11, title: "Nuvem e virtualização: o básico" },
+      { n: 5, title: "Programas, compiladores e interpretadores" },
+      { n: 6, title: "Dados e bancos de dados: tabelas, registros e chaves" },
+    ],
+  },
+  {
+    slug: "matematica",
+    title: "Matemática básica",
+    pitch: "Frações, porcentagem, potências e equações: o que destrava matemática, raciocínio e matemática financeira.",
+    needs: [{ area: "matematica" }, { area: "raciocinio" }, { area: "bancarios", subtopics: ["Matemática financeira bancária"] }],
+    lessons: [
+      { n: 1, title: "Operações, expressões numéricas e ordem das operações" },
+      { n: 8, title: "Divisibilidade, MDC e MMC" },
+      { n: 2, title: "Frações e números decimais" },
+      { n: 3, title: "Razão, proporção e regra de três" },
+      { n: 4, title: "Porcentagem e variação percentual" },
+      { n: 5, title: "Potências, raízes e notação científica" },
+      { n: 6, title: "Logaritmos sem medo" },
+      { n: 7, title: "Equações do 1º e do 2º grau" },
+      { n: 9, title: "Sistemas de equações do 1º grau" },
+      { n: 10, title: "Funções: ler e interpretar gráficos" },
+      { n: 11, title: "Juros simples e compostos: a ideia" },
+    ],
+  },
+  {
+    slug: "estatistica",
+    title: "Noções de estatística e probabilidade",
+    pitch: "Média, gráficos e chance de acontecer: a porta de entrada para estatística, probabilidade e aprendizado de máquina.",
+    needs: [
+      { area: "matematica", subtopics: ["Estatística", "Probabilidade e análise combinatória"] },
+      { area: "informatica", subtopics: ["Estatística e análise de dados", "Aprendizado de máquina, IA e processamento de linguagem natural"] },
+    ],
+    lessons: [
+      { n: 6, title: "População, amostra e tipos de variáveis" },
+      { n: 1, title: "Média, mediana e moda" },
+      { n: 2, title: "Leitura de tabelas e gráficos" },
+      { n: 3, title: "Dispersão: amplitude, variância e desvio padrão" },
+      { n: 4, title: "Contagem: princípio multiplicativo e combinações" },
+      { n: 5, title: "Probabilidade: chance, eventos e complementar" },
+      { n: 7, title: "Probabilidade condicional e eventos independentes" },
+      { n: 8, title: "Correlação: quando duas variáveis andam juntas" },
+    ],
+  },
+  {
+    slug: "ingles",
+    title: "Inglês instrumental",
+    pitch: "Estratégias para entender textos em inglês de prova, mesmo sem falar a língua.",
+    needs: [{ area: "ingles" }],
+    min: 1,
+    lessons: [
+      { n: 1, title: "Estratégias de leitura: skimming, scanning e cognatos" },
+      { n: 2, title: "Falsos cognatos e vocabulário de tecnologia e finanças" },
+      { n: 5, title: "Grupos nominais: ler substantivos em sequência" },
+      { n: 6, title: "Prefixos e sufixos que ajudam a deduzir palavras" },
+      { n: 3, title: "Conectivos e referência no texto" },
+      { n: 4, title: "Tempos verbais para reconhecer na leitura" },
+    ],
+  },
+  {
+    slug: "gramatica",
+    title: "Gramática essencial",
+    pitch: "As bases que aparecem em toda questão de português: classes, frase, concordância e pontuação.",
+    needs: [{ area: "portugues" }],
+    lessons: [
+      { n: 7, title: "Ortografia e acentuação: o essencial" },
+      { n: 1, title: "Classes de palavras" },
+      { n: 2, title: "Frase, oração e período: sujeito, predicado e complementos" },
+      { n: 3, title: "Concordância verbal e nominal: o essencial" },
+      { n: 4, title: "Regência e crase: o essencial" },
+      { n: 8, title: "Pronomes e colocação pronominal: o essencial" },
+      { n: 5, title: "Pontuação: vírgula e outros sinais" },
+      { n: 6, title: "Coesão e conectivos" },
+      { n: 9, title: "Interpretação de texto: tema, tese e argumentos" },
+    ],
+  },
+];
+
+const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+export const lessonSlug = (course: string, n: number) => `base-${course}-${String(n).padStart(2, "0")}`;
+export const courseOfSlug = (slug: string) => /^base-([a-z]+)-\d+$/.exec(slug)?.[1] ?? null;
+export const courseBySlug = (slug: string) => BASE_COURSES.find((c) => c.slug === slug) ?? null;
+
+/** Quais cursos um assunto do edital pede (pela matéria e assuntos de prova ligados a ele). */
+export function coursesFor(area: string | null, subtopics: string[] | null): string[] {
+  if (!area) return [];
+  const subs = new Set((subtopics ?? []).map(fold));
+  return BASE_COURSES.filter((c) => c.needs.some((n) => n.area === area && (!n.subtopics || n.subtopics.some((s) => subs.has(fold(s)))))).map(
+    (c) => c.slug,
+  );
+}
+
+/** Cursos necessários para um edital: os que têm pelo menos MIN_DEPENDENTES assuntos dependentes. */
+export function coursesNeeded(topics: { area: string | null; subtopics: string[] | null }[]): string[] {
+  const count = new Map<string, number>();
+  for (const t of topics) for (const c of coursesFor(t.area, t.subtopics)) count.set(c, (count.get(c) ?? 0) + 1);
+  return BASE_COURSES.filter((c) => (count.get(c.slug) ?? 0) >= (c.min ?? MIN_DEPENDENTES)).map((c) => c.slug);
+}
+
+/** Para o plano: de cada assunto do edital, as lições base (ids do aluno) que ele pede, na ordem de ensinar. */
+export function requiresMap(
+  rows: { id: string; isBase: boolean; slug: string | null; area: string | null; subtopics: string[] | null; sort: number }[],
+) {
+  const byCourse = new Map<string, string[]>();
+  for (const r of rows
+    .filter((r) => r.isBase && r.slug)
+    .slice()
+    .sort((a, b) => a.sort - b.sort)) {
+    const c = courseOfSlug(r.slug!);
+    if (c) byCourse.set(c, [...(byCourse.get(c) ?? []), r.id]);
+  }
+  const out = new Map<string, string[]>();
+  for (const r of rows) {
+    if (r.isBase) continue;
+    const req = coursesFor(r.area, r.subtopics).flatMap((c) => byCourse.get(c) ?? []);
+    if (req.length) out.set(r.id, req);
+  }
+  return out;
+}

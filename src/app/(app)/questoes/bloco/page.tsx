@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getQuestionBank, loadBlock } from "@/lib/data/questions";
 import { loadPastBlock } from "@/lib/data/past-exams";
 import { parseMixed } from "@/domain/question-block";
+import { courseBySlug } from "@/domain/base-courses";
 import { analyzePastText, answerPastQuestion } from "../../provas/actions";
 import { Runner, type RunnerQuestion } from "./runner";
 
@@ -24,6 +25,7 @@ export default function BlocoPage({ searchParams }: PageProps<"/questoes/bloco">
 async function Bloco({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const items = parseMixed(typeof sp.ids === "string" ? sp.ids : "");
+  const course = typeof sp.curso === "string" ? courseBySlug(sp.curso) : null;
   const topicId = typeof sp.t === "string" && /^[0-9a-f-]{36}$/i.test(sp.t) ? sp.t : null;
   const bancoIds = items.filter((x) => x.kind === "banco").map((x) => x.id);
   const pastIds = items.filter((x) => x.kind === "provas").map((x) => x.id);
@@ -59,6 +61,7 @@ async function Bloco({ searchParams }: { searchParams: Promise<Record<string, st
       initialFavorites={favorites}
       answerPast={answerPastQuestion}
       analyze={past.length ? analyzePastText : undefined}
+      course={course ? { slug: course.slug, title: course.title } : undefined}
     />
   );
 }

@@ -1,5 +1,10 @@
 "use client";
 
+import { LessonFigure } from "@/components/lesson-figure";
+import type { Figure } from "@/domain/figure";
+
+/** A IA às vezes numera o título ("2. Data Warehouse"); a tela já numera. */
+const semNumero = (t: string) => t.replace(/^\s*(parte\s*)?\d+\s*[.)\-–:]\s*/i, "");
 import { useState, useTransition } from "react";
 import { ArrowLeft, ArrowRight, Check, GraduationCap, PlayCircle, X } from "lucide-react";
 import { generateLesson } from "./lesson-actions";
@@ -131,6 +136,8 @@ export function LessonCard({
   const parts = lesson.partes;
   const end = step >= parts.length;
   const part = parts[Math.min(step, parts.length - 1)];
+  // Figura desta parte (desenhada pelo código a partir da descrição; ver src/domain/figure.ts).
+  const figure = end ? undefined : (lesson as Lesson & { figuras?: Figure[] }).figuras?.find((x) => x.parte === step);
 
   return (
     <section className={`paper-card flex flex-col gap-4 ${highlight ? "ring-2 ring-[var(--marker)]" : ""}`} aria-labelledby="aula-t">
@@ -148,7 +155,7 @@ export function LessonCard({
       </div>
 
       <ol className="flex flex-wrap gap-1.5" aria-label="Partes da aula">
-        {[...parts.map((p) => p.titulo), "Revisão"].map((t, i) => (
+        {[...parts.map((p) => semNumero(p.titulo)), "Revisão"].map((t, i) => (
           <li key={i}>
             <button
               type="button"
@@ -165,9 +172,10 @@ export function LessonCard({
       {!end ? (
         <article className="flex flex-col gap-3 leading-relaxed">
           <h3 className="text-xl font-bold">
-            Parte {step + 1} de {parts.length} · {part.titulo}
+            Parte {step + 1} de {parts.length} · {semNumero(part.titulo)}
           </h3>
           <Rich text={part.texto} />
+          {figure && <LessonFigure figure={figure} />}
           {part.exemplo.trim() && (
             <div className="rounded-lg bg-soft px-3 py-2">
               <p className="text-xs font-bold text-muted">EXEMPLO</p>

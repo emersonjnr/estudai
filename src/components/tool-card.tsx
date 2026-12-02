@@ -6,6 +6,8 @@ const ART = {
   verde: "from-[#0f5a45] to-[#0b1f1c]",
   roxo: "from-[#3b2a7a] to-[#130f2a]",
   ambar: "from-[#7a4a0c] to-[#22160a]",
+  teal: "from-[#0f5a63] to-[#0b1c20]",
+  rosa: "from-[#6e1d4f] to-[#260b1a]",
 } as const;
 
 /**
