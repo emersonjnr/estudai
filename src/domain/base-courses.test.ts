@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PAST_TOPICS } from "./past-topics";
 import { BASE_COURSES, coursesFor, coursesNeeded, courseOfSlug, lessonSlug, requiresMap } from "./base-courses";
 
 describe("cursos base", () => {
@@ -7,6 +8,10 @@ describe("cursos base", () => {
     expect(lessonSlug("logica", 3)).toBe("base-logica-03");
     expect(courseOfSlug("base-logica-03")).toBe("logica");
     expect(courseOfSlug("bb22-ti-java")).toBeNull();
+  });
+  it("cada lição aponta para um assunto de prova que existe na matéria do curso", () => {
+    for (const c of BASE_COURSES)
+      for (const l of c.lessons) expect(PAST_TOPICS[c.area as keyof typeof PAST_TOPICS], `${c.slug} ${l.n}`).toContain(l.sub);
   });
   it("Java pede lógica; probabilidade pede estatística e matemática; inglês pede inglês instrumental", () => {
     expect(coursesFor("informatica", ["Java"])).toEqual(["logica"]);

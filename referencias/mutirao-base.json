@@ -58,6 +58,33 @@
     },
     {
       "ref": "aula",
+      "topico": "base-logica-09",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-09",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-09",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-logica-03",
       "estilos": [
         "direta",
@@ -166,6 +193,33 @@
     },
     {
       "ref": "aula",
+      "topico": "base-logica-10",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-10",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-10",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-logica-07",
       "estilos": [
         "direta",
@@ -185,6 +239,60 @@
     {
       "ref": "aula",
       "topico": "base-logica-07",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-11",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-11",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-11",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-12",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-12",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-12",
       "estilos": [
         "direta",
         "direta",
@@ -247,6 +355,33 @@
     },
     {
       "ref": "aula",
+      "topico": "base-computacao-07",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-07",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-07",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-computacao-02",
       "estilos": [
         "direta",
@@ -266,6 +401,33 @@
     {
       "ref": "aula",
       "topico": "base-computacao-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-08",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-08",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-08",
       "estilos": [
         "direta",
         "direta",
@@ -301,6 +463,33 @@
     },
     {
       "ref": "aula",
+      "topico": "base-computacao-09",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-09",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-09",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-computacao-04",
       "estilos": [
         "direta",
@@ -320,6 +509,60 @@
     {
       "ref": "aula",
       "topico": "base-computacao-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-10",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-10",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-10",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-11",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-11",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-11",
       "estilos": [
         "direta",
         "direta",
@@ -401,6 +644,33 @@
     {
       "ref": "aula",
       "topico": "base-matematica-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-08",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-08",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-08",
       "estilos": [
         "direta",
         "direta",
@@ -571,6 +841,114 @@
     },
     {
       "ref": "aula",
+      "topico": "base-matematica-09",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-09",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-09",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-10",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-10",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-10",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-11",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-11",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-11",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-estatistica-01",
       "estilos": [
         "direta",
@@ -706,6 +1084,60 @@
     },
     {
       "ref": "aula",
+      "topico": "base-estatistica-07",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-07",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-07",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-08",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-08",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-08",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-ingles-01",
       "estilos": [
         "direta",
@@ -760,6 +1192,60 @@
     },
     {
       "ref": "aula",
+      "topico": "base-ingles-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-ingles-03",
       "estilos": [
         "direta",
@@ -806,6 +1292,33 @@
     {
       "ref": "aula",
       "topico": "base-ingles-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-07",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-07",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-07",
       "estilos": [
         "direta",
         "direta",
@@ -922,6 +1435,33 @@
     },
     {
       "ref": "aula",
+      "topico": "base-gramatica-08",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-08",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-08",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
       "topico": "base-gramatica-05",
       "estilos": [
         "direta",
@@ -968,6 +1508,33 @@
     {
       "ref": "aula",
       "topico": "base-gramatica-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-09",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-09",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-09",
       "estilos": [
         "direta",
         "direta",

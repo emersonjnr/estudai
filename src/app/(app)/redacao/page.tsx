@@ -16,6 +16,8 @@ export default function RedacaoPage() {
 }
 
 const br = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", timeZone: "America/Sao_Paulo" }).format(new Date(iso));
+/** O tema exato, quando o enunciado o traz entre aspas (“…”). */
+const proposta = (statement: string) => /[“"]([^”"]{20,220})[”"]/.exec(statement)?.[1] ?? null;
 const fmt = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
 async function Redacao() {
@@ -88,6 +90,9 @@ async function Redacao() {
             <article key={t.id} className="paper-card flex flex-wrap items-center justify-between gap-3">
               <span className="min-w-0 flex-1">
                 <b>{t.title}</b>
+                {!done.has(t.id) && proposta(t.statement) && (
+                  <span className="block text-sm text-muted line-clamp-2">Tema: {proposta(t.statement)}</span>
+                )}
                 {done.has(t.id) && (
                   <span className={`block text-sm ${pass(score ?? null) ? "text-good" : "text-muted"}`}>
                     Já escrito · nota {score != null ? fmt(score) : "—"} de {fmt(rules.maxScore)}

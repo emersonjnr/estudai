@@ -69,8 +69,13 @@ describe("nota com pesos (Santos 79/2026)", () => {
 });
 
 describe("15 questões por dia", () => {
-  const t = (id: string, incidence: number, partWeight: number, accuracy: number | null, status: TopicForMix["status"] = "estudando"): TopicForMix =>
-    ({ id, incidence, partWeight, accuracy, status });
+  const t = (
+    id: string,
+    incidence: number,
+    partWeight: number,
+    accuracy: number | null,
+    status: TopicForMix["status"] = "estudando",
+  ): TopicForMix => ({ id, incidence, partWeight, accuracy, status });
 
   it("soma exatamente 15", () => {
     const mix = dailyMix([t("a", 0.1, 3, 0.4), t("b", 0.05, 2, 0.9), t("c", 0.02, 1, null), t("d", 0.08, 3, 0.7)]);
@@ -104,5 +109,20 @@ describe("posição da resposta certa", () => {
     });
     expect(Math.max(...counts)).toBeLessThanOrEqual(4);
     expect(Math.min(...counts)).toBeGreaterThanOrEqual(3);
+  });
+
+  it("blocos pequenos (3 questões, 5 alternativas) usam todas as letras, inclusive D e E", () => {
+    const counts = [0, 0, 0, 0, 0];
+    for (let r = 0; r < 400; r++) {
+      const items = Array.from({ length: 3 }, (_, i) => ({ correct: `c${i}`, distractors: ["a", "b", "d", "e"] }));
+      const block = placeBlock(items);
+      expect(new Set(block.map((q) => q.correctIndex)).size).toBe(3); // sem letra repetida no bloco
+      block.forEach((q, i) => {
+        expect(q.options[q.correctIndex]).toBe(`c${i}`);
+        counts[q.correctIndex]++;
+      });
+    }
+    // 1200 questões: cada letra perto de 20% (240); antes D e E ficavam em 0.
+    for (const c of counts) expect(c).toBeGreaterThan(160);
   });
 });
