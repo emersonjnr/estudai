@@ -192,7 +192,30 @@ function Hierarquia({ itens }: { itens: FigureItem[] }) {
   );
 }
 
+/** Formas geométricas desenhadas (viewBox 48x32): quando a 1ª coluna nomeia uma forma, ela aparece ao lado do nome. */
+const SHAPES: [RegExp, string][] = [
+  [/^(oval|elipse|terminal|capsula)/, "M12 4h24a12 12 0 0 1 0 24H12a12 12 0 0 1 0-24z"],
+  [/^(retangulo|processo|quadrado)/, "M4 5h40v22H4z"],
+  [/^paralelogramo/, "M12 5h34l-10 22H2z"],
+  [/^(losango|diamante|decisao)/, "M24 2l22 14-22 14L2 16z"],
+  [/^(circulo|conector)/, "M24 3a13 13 0 1 1 0 26a13 13 0 1 1 0-26z"],
+  [/^hexagono/, "M12 4h24l9 12-9 12H12L3 16z"],
+  [/^trapezio/, "M2 5h44l-8 22H10z"],
+  [/^triangulo/, "M24 3l21 26H3z"],
+  [/^(seta|flecha)/, "M3 13h30V6l12 10-12 10v-7H3z"],
+  [/^documento/, "M5 4h38v20c-6-4-13 4-19 1S11 21 5 25z"],
+  [/^(cilindro|banco de dados)/, "M6 8c0-6 36-6 36 0v16c0 6-36 6-36 0zM6 8c0 6 36 6 36 0"],
+];
+const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function shapeOf(text: string) {
+  const t = plain(text);
+  return SHAPES.find(([re]) => re.test(t))?.[1];
+}
+
 function Tabela({ colunas, linhas }: { colunas: string[]; linhas: string[][] }) {
+  // Só desenha se a maioria das linhas nomeia uma forma (tabela de símbolos), para não enfeitar tabela comum.
+  const shapes = linhas.map((l) => shapeOf(l[0] ?? ""));
+  const showShapes = shapes.filter(Boolean).length >= Math.max(2, Math.ceil(linhas.length / 2));
   return (
     <div className="overflow-x-auto rounded-2xl border border-[var(--rule)]">
       <table className="w-full text-sm">
@@ -211,7 +234,22 @@ function Tabela({ colunas, linhas }: { colunas: string[]; linhas: string[][] }) 
               {l.map((c, j) =>
                 j === 0 ? (
                   <th key={j} scope="row" className="px-3 py-2 text-left font-semibold">
-                    {c}
+                    {showShapes && shapes[i] ? (
+                      <span className="flex items-center gap-3">
+                        <svg viewBox="0 0 48 32" className="h-8 w-12 shrink-0" aria-hidden>
+                          <path
+                            d={shapes[i]}
+                            fill={`color-mix(in srgb, ${TINTS[i % TINTS.length]} 22%, transparent)`}
+                            stroke={TINTS[i % TINTS.length]}
+                            strokeWidth="2"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        {c}
+                      </span>
+                    ) : (
+                      c
+                    )}
                   </th>
                 ) : (
                   <td key={j} className="px-3 py-2">

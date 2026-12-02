@@ -92,3 +92,39 @@ describe("LessonFigure", () => {
     expect(tab).toContain("<table");
   });
 });
+
+describe("tabela de formas", () => {
+  const fig = (linhas: string[][]): Figure => ({
+    ...(raw("tabela", 0) as unknown as Figure),
+    itens: [],
+    colunas: ["Forma", "Significado"],
+    linhas,
+  });
+  const svgs = (html: string) => (html.match(/<svg/g) ?? []).length;
+
+  it("desenha a forma ao lado do nome quando a tabela é de símbolos", () => {
+    const html = renderToStaticMarkup(
+      createElement(LessonFigure, {
+        figure: fig([
+          ["Oval", "Início ou fim"],
+          ["Retângulo", "Processamento"],
+          ["Paralelogramo", "Entrada ou saída"],
+          ["Losango", "Decisão"],
+        ]),
+      }),
+    );
+    expect(svgs(html)).toBeGreaterThanOrEqual(4);
+  });
+
+  it("não enfeita tabela comum", () => {
+    const html = renderToStaticMarkup(
+      createElement(LessonFigure, {
+        figure: fig([
+          ["RAM", "Volátil"],
+          ["ROM", "Não volátil"],
+        ]),
+      }),
+    );
+    expect(svgs(html)).toBe(0);
+  });
+});
