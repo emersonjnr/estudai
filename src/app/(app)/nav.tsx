@@ -16,6 +16,7 @@ import {
   Settings,
   FileClock,
   FileUp,
+  GraduationCap,
   Radar,
   Shield,
   UserCheck,
@@ -53,6 +54,7 @@ const TOOLS: Item[] = [
     short: "Edital",
     icon: BookOpenCheck,
   },
+  { href: "/base", label: "Cursos base", icon: GraduationCap },
   { href: "/treinar", label: "Flashcards", short: "Cards", icon: Layers },
   {
     href: "/simulado",

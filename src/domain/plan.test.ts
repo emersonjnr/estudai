@@ -155,3 +155,45 @@ describe("redação no plano", () => {
     expect(buildPlan(base()).days.some((d) => d.activities.some((a) => a.kind === "redacao"))).toBe(false);
   });
 });
+
+describe("cursos base no plano", () => {
+  const parts = [
+    { id: "base", name: "Cursos base", color: "teal", points: 1, base: true },
+    { id: "lp", name: "Português", color: "blue", points: 10 },
+    { id: "ti", name: "TI", color: "green", points: 60 },
+  ];
+  it("a lição base entra logo antes do primeiro assunto que depende dela, e não antes dos outros", () => {
+    const p = buildPlan(
+      base({
+        order: "minha",
+        parts: [parts[0], parts[1], parts[2]],
+        topics: [
+          topic("b1", "base"),
+          topic("b2", "base"),
+          topic("lp1", "lp"),
+          topic("java", "ti", { requires: ["b1", "b2"] }),
+          topic("py", "ti", { requires: ["b1", "b2"] }),
+        ],
+      }),
+    );
+    const seq = p.days.flatMap((d) => d.activities.filter((a) => a.kind === "estudo").map((a) => a.topicId));
+    expect(seq).toEqual(["lp1", "b1", "b2", "java", "py"]);
+    expect(p.days.flatMap((d) => d.activities).find((a) => a.topicId === "b1")!.reason).toMatch(/prepara para “Assunto java”/);
+  });
+  it("lição base sem dependente pendente vai para o fim, e lição já estudada não volta", () => {
+    const p = buildPlan(
+      base({
+        parts,
+        topics: [
+          topic("b1", "base", { firstSession: "2026-11-20" }),
+          topic("b9", "base"),
+          topic("lp1", "lp"),
+          topic("java", "ti", { requires: ["b1"] }),
+        ],
+      }),
+    );
+    const seq = p.days.flatMap((d) => d.activities.filter((a) => a.kind === "estudo").map((a) => a.topicId));
+    expect(seq.at(-1)).toBe("b9");
+    expect(seq).not.toContain("b1");
+  });
+});

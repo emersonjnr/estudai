@@ -72,8 +72,11 @@ async function Jornada({ searchParams }: { searchParams: Promise<Record<string, 
   const sessionsOn = (d: string) => sessions.filter((s) => s.day === d);
   const name = greetingName(profile?.display_name as string | null);
 
-  const studied = planTopics.filter((t) => t.firstSession).length;
-  const total = planTopics.length;
+  // Progresso do edital: os cursos base (opcionais) ficam de fora.
+  const baseParts = new Set(planParts.filter((p) => p.base).map((p) => p.id));
+  const editalTopics = planTopics.filter((t) => !baseParts.has(t.partId));
+  const studied = editalTopics.filter((t) => t.firstSession).length;
+  const total = editalTopics.length;
   const pct = total ? Math.round((studied / total) * 100) : 0;
   const phaseNow = plan.reta && today >= plan.reta.start ? "reta" : "base";
   const retaIdx = plan.reta ? plan.days.findIndex((d) => d.date === plan.reta!.start) : -1;

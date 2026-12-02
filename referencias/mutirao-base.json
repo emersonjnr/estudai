@@ -1,0 +1,978 @@
+{
+  "$comment": "Cursos base (src/domain/base-courses.ts): 3 lotes por lição, pela aula guiada.",
+  "banca": "cesgranrio",
+  "lotes": [
+    {
+      "ref": "aula",
+      "topico": "base-logica-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-07",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-07",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-07",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-08",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-08",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-logica-08",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-computacao-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-07",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-07",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-matematica-07",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-estatistica-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-ingles-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-01",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-01",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-01",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-02",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-02",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-02",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-03",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-03",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-03",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-04",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-04",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-04",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-05",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-05",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-05",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-06",
+      "estilos": [
+        "direta",
+        "incorreta",
+        "direta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-06",
+      "estilos": [
+        "proposicoes",
+        "direta",
+        "incorreta"
+      ]
+    },
+    {
+      "ref": "aula",
+      "topico": "base-gramatica-06",
+      "estilos": [
+        "direta",
+        "direta",
+        "incorreta"
+      ]
+    }
+  ]
+}

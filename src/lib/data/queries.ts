@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/supabase/server";
+import { createAdminClient, requireUser } from "@/lib/supabase/server";
+import { syncBaseCourses } from "./base-courses";
 import { log } from "@/lib/log";
 import type { Card, StudySession, UserExam, UserPart, UserTopic } from "./types";
 
@@ -9,7 +10,7 @@ export async function getActiveExam() {
   const { supabase, userId } = await requireUser();
   const { data, error } = await supabase
     .from("user_exams")
-    .select("id, exam_id, title, exam_date")
+    .select("id, exam_id, title, exam_date, base_synced_at")
     .eq("is_current", true)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -21,10 +22,14 @@ export async function getActiveExam() {
 
 export async function getEdital() {
   const { supabase, userId, exam } = await getActiveExam();
+  // Cursos base que este edital pede (uma vez; depois só as lições novas).
+  await syncBaseCourses(supabase, createAdminClient(), userId, exam).catch((e) =>
+    log.error("base.sync_failed", { user: userId, code: String(e?.message ?? e).slice(0, 80) }),
+  );
   const [parts, topics, sessions, cards] = await Promise.all([
     supabase
       .from("user_parts")
-      .select("id, name, color, questions_count, weight, sort")
+      .select("id, name, color, questions_count, weight, sort, is_base")
       .eq("user_exam_id", exam.id)
       .order("sort")
       .returns<UserPart[]>(),

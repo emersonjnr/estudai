@@ -6,6 +6,7 @@ import { todayISO } from "@/domain/study";
 import { log } from "@/lib/log";
 import { syncAutoCards } from "./auto-cards";
 import { essayRules, type EssayRules } from "@/domain/essay";
+import { requiresMap } from "@/domain/base-courses";
 
 import { createAdminClient } from "@/lib/supabase/server";
 
@@ -33,7 +34,28 @@ export async function getJourney() {
     name: p.name,
     color: p.color,
     points: Math.max(1, (p.questions_count ?? 1) * Number(p.weight ?? 1)),
+    base: !!p.is_base,
   }));
+  // Pré-requisitos: cada assunto do edital aponta para as lições dos cursos base que ele pede.
+  const catalogIds = [...new Set(topics.map((t) => t.topic_id).filter(Boolean))] as string[];
+  const { data: cat } = catalogIds.length
+    ? await supabase.from("topics").select("id, slug, past_area, past_subtopics").in("id", catalogIds)
+    : { data: [] };
+  const catOf = new Map((cat ?? []).map((c) => [c.id as string, c]));
+  const baseParts = new Set(parts.filter((p) => p.is_base).map((p) => p.id));
+  const requires = requiresMap(
+    topics.map((t) => {
+      const c = t.topic_id ? catOf.get(t.topic_id) : undefined;
+      return {
+        id: t.id,
+        isBase: baseParts.has(t.user_part_id),
+        slug: (c?.slug as string | undefined) ?? null,
+        area: (c?.past_area as string | null | undefined) ?? null,
+        subtopics: (c?.past_subtopics as string[] | null | undefined) ?? null,
+        sort: t.sort ?? 0,
+      };
+    }),
+  );
   const sortOf = new Map(parts.map((p) => [p.id, p.sort]));
   const planTopics: PlanTopic[] = [...topics]
     .sort((a, b) => (sortOf.get(a.user_part_id) ?? 0) - (sortOf.get(b.user_part_id) ?? 0))
@@ -44,6 +66,7 @@ export async function getJourney() {
       priority: t.priority,
       firstSession: t.first_session_on,
       rev: { rev_24h: t.rev_24h, rev_7d: t.rev_7d, rev_30d: t.rev_30d },
+      requires: requires.get(t.id),
     }));
   const plan = buildPlan({
     today,

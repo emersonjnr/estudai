@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpenCheck, ClipboardCheck, Compass, Flame, Layers, Target } from "lucide-react";
+import { BookOpenCheck, ClipboardCheck, Compass, Flame, GraduationCap, Layers, PenLine, Target } from "lucide-react";
 import { getJourney } from "@/lib/data/journey";
 import { fmtMinutes } from "@/domain/plan";
 import { greetingName } from "@/domain/names";
@@ -27,9 +27,15 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
 
   const today = todayISO();
   const nowMs = new Date().getTime();
-  const dom = topics.filter((t) => t.status === "dominado").length;
-  const studying = topics.filter((t) => t.status === "estudando" || t.status === "revisar").length;
-  const domPct = topics.length ? Math.round((dom / topics.length) * 100) : 0;
+  // Cursos base são opcionais: ficam fora do progresso do edital.
+  const baseParts = new Set(parts.filter((p) => p.is_base).map((p) => p.id));
+  const baseTopics = topics.filter((t) => baseParts.has(t.user_part_id));
+  const editalTopics = topics.filter((t) => !baseParts.has(t.user_part_id));
+  const baseDone = baseTopics.filter((t) => t.first_session_on).length;
+  const hasEssay = plan.days.some((d) => d.activities.some((a) => a.kind === "redacao"));
+  const dom = editalTopics.filter((t) => t.status === "dominado").length;
+  const studying = editalTopics.filter((t) => t.status === "estudando" || t.status === "revisar").length;
+  const domPct = editalTopics.length ? Math.round((dom / editalTopics.length) * 100) : 0;
   // Mesma fila da tela de Flashcards: vencidas + novas até o teto diário.
   const due = cardsToday;
   const q = sessions.reduce((s, x) => s + x.questions_count, 0);
@@ -86,7 +92,7 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
         <h2 id="ferr-t" className="sr-only">
           Ferramentas
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className={`grid gap-4 sm:grid-cols-2 ${baseTopics.length || hasEssay ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
           <ToolCard
             href="/jornada"
             icon={Compass}
@@ -110,7 +116,7 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
             artLabel="Meu edital"
             title="Edital organizado"
             text="Partes, assuntos, prioridades, caderno e revisões de cada assunto."
-            metric={`${topics.length} assuntos · ${dom} dominados`}
+            metric={`${editalTopics.length} assuntos · ${dom} dominados`}
             cta="Abrir edital"
           />
           <ToolCard
@@ -134,6 +140,30 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
             metric="Questões inéditas e revisadas"
             cta="Ir para simulados"
           />
+          {baseTopics.length > 0 && (
+            <ToolCard
+              href="/base"
+              icon={GraduationCap}
+              art="teal"
+              artLabel="Cursos base"
+              title="Comece pela base"
+              text="Lógica, matemática, fundamentos: o que os assuntos difíceis pressupõem. Já sabe? Faça o teste rápido e pule."
+              metric={`${baseDone} de ${baseTopics.length} lições feitas`}
+              cta="Ver os cursos"
+            />
+          )}
+          {hasEssay && (
+            <ToolCard
+              href="/redacao"
+              icon={PenLine}
+              art="rosa"
+              artLabel="Redação"
+              title="Redação corrigida"
+              text="Temas no estilo da banca e correção pelos critérios do edital, com nota por critério."
+              metric="1 por semana · 4 correções por mês"
+              cta="Escrever uma redação"
+            />
+          )}
         </div>
       </section>
 
@@ -150,7 +180,7 @@ async function Central({ searchParams }: { searchParams: Promise<Record<string, 
             </Ring>
             <div>
               <h2 id="prog-t" className="text-xl font-bold">
-                {dom} de {topics.length} assuntos dominados
+                {dom} de {editalTopics.length} assuntos dominados
               </h2>
               <p className="text-sm text-muted">{studying ? `${studying} em andamento.` : "Comece pelo estudo do dia."}</p>
             </div>

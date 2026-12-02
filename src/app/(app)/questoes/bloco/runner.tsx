@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { ArrowLeft, ArrowRight, NotebookPen, Scissors, Star, Type } from "lucide-react";
 import { answerQuestion, logBlock, startBlock, toggleFavorite } from "../actions";
+import { markCourseDone } from "../../base/actions";
 import type { BlockQuestion } from "@/lib/data/questions";
 import { pace } from "@/domain/question-block";
 import { useToast } from "@/components/toast";
@@ -46,6 +47,7 @@ export function Runner({
   answer = answerQuestion,
   answerPast,
   analyze,
+  course,
 }: {
   questions: RunnerQuestion[];
   initialFavorites: string[];
@@ -54,6 +56,8 @@ export function Runner({
   answer?: AnswerFn;
   /** Bloco misto: corrige as questões de prova anterior. */
   answerPast?: AnswerFn;
+  /** Teste rápido de um curso base: no fim, oferece marcar o curso como concluído. */
+  course?: { slug: string; title: string };
   analyze?: AnalyzeFn;
 }) {
   const [analysis, setAnalysis] = useState<Record<string, TextAnalysis | string>>({});
@@ -352,6 +356,7 @@ export function Runner({
           </div>
         </article>
 
+        {finished && course && <CourseVerdict course={course} right={right} total={questions.length} />}
         {finished && (
           <section className="paper-card flex flex-col gap-3" aria-labelledby="fim-t">
             <h2 id="fim-t" className="text-xl font-extrabold">
@@ -574,5 +579,46 @@ function AnalysisView({ a }: { a: TextAnalysis }) {
         <b>Dica:</b> {a.dica}
       </p>
     </div>
+  );
+}
+
+/** Fim do teste rápido de um curso base: acertou 80% ou mais → pode pular o curso. */
+function CourseVerdict({ course, right, total }: { course: { slug: string; title: string }; right: number; total: number }) {
+  const [pending, start] = useTransition();
+  const [done, setDone] = useState(false);
+  const toast = useToast();
+  const pass = right >= Math.ceil(total * 0.8);
+  return (
+    <section className={`paper-card flex flex-col gap-2 ${pass ? "ring-2 ring-[var(--good)]" : ""}`} aria-labelledby="curso-t">
+      <h2 id="curso-t" className="text-xl font-extrabold">
+        Teste rápido de {course.title}: {right} de {total}
+      </h2>
+      {pass ? (
+        <>
+          <p>Você já domina o básico deste curso. Pode marcá-lo como concluído e seguir direto para os assuntos do edital.</p>
+          <button
+            type="button"
+            className="btn-primary self-start"
+            disabled={pending || done}
+            onClick={() =>
+              start(async () => {
+                const r = await markCourseDone(course.slug);
+                toast(r.ok ? (r.message ?? "") : r.message);
+                if (r.ok) setDone(true);
+              })
+            }
+          >
+            {done ? "Curso concluído ✓" : "Marcar o curso como concluído"}
+          </button>
+        </>
+      ) : (
+        <>
+          <p>Vale fazer o curso: são lições curtas que vão deixar os assuntos do edital bem mais fáceis.</p>
+          <Link href={`/base/${course.slug}`} className="btn-primary self-start">
+            Ir para o curso
+          </Link>
+        </>
+      )}
+    </section>
   );
 }

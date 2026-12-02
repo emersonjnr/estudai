@@ -85,6 +85,15 @@ async function Edital({ searchParams }: { searchParams: Promise<Record<string, s
                   {p.name}
                 </h2>
                 <span className="text-sm text-muted">
+                  {p.is_base && (
+                    <>
+                      Opcional · fora da prova ·{" "}
+                      <Link href="/base" className="underline">
+                        ver os cursos
+                      </Link>{" "}
+                      ·{" "}
+                    </>
+                  )}
                   {p.questions_count ? `${p.questions_count} questões · peso ${Number(p.weight)} · ` : ""}
                   {done} de {list.length} dominados
                 </span>
