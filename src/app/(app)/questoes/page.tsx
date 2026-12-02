@@ -62,7 +62,7 @@ async function Questoes({ searchParams }: { searchParams: Promise<Record<string,
       </PageHero>
 
       {tab === "resolver" && (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <section className="paper-card flex flex-col gap-5">
             {pool.length === 0 ? (
               <p className="rounded-xl border-2 border-dashed border-[var(--rule)] p-4">
@@ -79,7 +79,7 @@ async function Questoes({ searchParams }: { searchParams: Promise<Record<string,
                   </div>
                   <StartButton mode="mix" label={`Começar bloco de ${BLOCK_SIZE}`} />
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
                   <FilterStart
                     mode="parte"
                     label="Por parte do edital"
