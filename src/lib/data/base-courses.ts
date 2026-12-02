@@ -4,7 +4,7 @@ import { BASE_COURSES, coursesNeeded, courseOfSlug, lessonSlug } from "@/domain/
 import { log } from "@/lib/log";
 
 /** Muda quando entram lições novas nos cursos: quem montou antes recebe as que faltam. */
-export const BASE_COURSES_VERSION = "2026-12-02";
+export const BASE_COURSES_VERSION = "2026-12-03";
 
 const ALL_SLUGS = BASE_COURSES.flatMap((c) => c.lessons.map((l) => lessonSlug(c.slug, l.n)));
 
@@ -31,6 +31,19 @@ export async function syncBaseCourses(
 ): Promise<boolean> {
   const upToDate = exam.base_synced_at && exam.base_synced_at >= BASE_COURSES_VERSION;
   if (upToDate && !courses) return false;
+  // Uma montagem por vez: a primeira requisição reserva (marca a versão); as que chegam junto (várias partes da página
+  // carregam o edital ao mesmo tempo) não acham nada para reservar e saem. Sem isso, a parte era criada duas vezes.
+  if (!courses) {
+    let claim = supabase.from("user_exams").update({ base_synced_at: BASE_COURSES_VERSION }).eq("id", exam.id);
+    claim = exam.base_synced_at ? claim.lt("base_synced_at", BASE_COURSES_VERSION) : claim.is("base_synced_at", null);
+    const { data: got } = await claim.select("id");
+    if (!got?.length) return false;
+  }
+  const release = () =>
+    supabase
+      .from("user_exams")
+      .update({ base_synced_at: exam.base_synced_at ?? null })
+      .eq("id", exam.id);
 
   const { data: parts } = await supabase.from("user_parts").select("id, sort, is_base").eq("user_exam_id", exam.id);
   let basePart = (parts ?? []).find((p) => p.is_base);
@@ -77,6 +90,7 @@ export async function syncBaseCourses(
       .single();
     if (error || !created) {
       log.error("base.part", { user: userId, code: error?.code ?? null });
+      if (!courses) await release();
       return false;
     }
     basePart = created;
@@ -94,6 +108,7 @@ export async function syncBaseCourses(
   );
   if (ins.error) {
     log.error("base.topics", { user: userId, code: ins.error.code });
+    if (!courses) await release();
     return false;
   }
   log.info("base.sync", { user: userId, courses: wanted.length, lessons: toAdd.length });

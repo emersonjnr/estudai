@@ -12,6 +12,7 @@ import { PrimerCard } from "./primer-card";
 import { LessonCard } from "./lesson-card";
 import { getPrimerFor } from "@/lib/data/primers";
 import { QuestionsButton } from "./questions-button";
+import { baseLessonNav } from "@/lib/data/base-view";
 
 export default function TopicPage({ params, searchParams }: PageProps<"/edital/[id]">) {
   return (
@@ -33,6 +34,7 @@ async function Topic({
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [{ topic, notes, cards, sessions }, primerInfo] = await Promise.all([getTopic(id), getPrimerFor(id)]);
   if (!topic) notFound();
+  const baseNav = await baseLessonNav(topic.topic_id ?? null);
   const isNew = !topic.first_session_on;
   // Questões reais das provas anteriores ligadas a este assunto do edital.
 
@@ -46,10 +48,33 @@ async function Topic({
   return (
     <>
       <nav>
-        <Link href="/edital" className="font-semibold text-ink underline">
-          ← Meu Edital
+        <Link href={baseNav ? `/base/${baseNav.course.slug}` : "/edital"} className="font-semibold text-ink underline">
+          ← {baseNav ? baseNav.course.title : "Meu Edital"}
         </Link>
       </nav>
+      {baseNav && (
+        <section className="paper-card flex flex-wrap items-center justify-between gap-3 py-3" aria-label="Navegação do curso base">
+          <span className="text-sm">
+            <b>Curso base · {baseNav.course.title}</b>
+            <span className="text-muted">
+              {" "}
+              · lição {baseNav.index} de {baseNav.total} · {baseNav.done} feitas
+            </span>
+          </span>
+          <span className="flex gap-2">
+            {baseNav.prev && (
+              <Link href={`/edital/${baseNav.prev}`} className="btn px-3 py-1.5 text-sm">
+                ← Anterior
+              </Link>
+            )}
+            {baseNav.next && (
+              <Link href={`/edital/${baseNav.next}?primeiro=1`} className="btn-primary px-3 py-1.5 text-sm">
+                Próxima lição →
+              </Link>
+            )}
+          </span>
+        </section>
+      )}
       <header>
         <p className="text-sm text-muted">{topic.user_parts?.name}</p>
         <h1 className="font-hand text-3xl leading-tight text-ink">{topic.title}</h1>
