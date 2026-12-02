@@ -30,7 +30,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
     supabase
       .from("exams")
       .select(
-        "id, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name, slug), organizations(city), positions!inner(name, careers!inner(slug, active))",
+        "id, kind, title, exam_date, situation, registration_end, vacancies, salary_cents, structure_status, template_exam_id, note, exam_parts(count), exam_boards(name, slug), organizations(city), positions!inner(name, careers!inner(slug, active))",
       )
       .eq("positions.careers.active", true)
       .neq("situation", "cancelado"),
@@ -52,11 +52,12 @@ async function Catalog({ searchParams }: { searchParams: Promise<Record<string, 
         title: e.title as string,
         examDate: (e.exam_date as string | null) ?? null,
         situation: e.situation as string,
-        tab: examTab(e.situation as string, (e.exam_date as string | null) ?? null, today),
+        tab: examTab(e.situation as string, (e.exam_date as string | null) ?? null, today, e.kind as string),
+        track: e.kind === "trilha",
         registrationEnd: (e.registration_end as string | null) ?? null,
         vacancies: (e.vacancies as number | null) ?? null,
         salaryCents: (e.salary_cents as number | null) ?? null,
-        city: (e.organizations as unknown as { city: string } | null)?.city ?? null,
+        city: e.kind === "trilha" ? null : ((e.organizations as unknown as { city: string } | null)?.city ?? null),
         provisional: e.structure_status === "provisoria",
         structure:
           ((e.exam_parts as unknown as { count: number }[] | null)?.[0]?.count ?? 0) > 0

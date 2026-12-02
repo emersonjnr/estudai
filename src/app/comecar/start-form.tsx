@@ -13,6 +13,8 @@ export interface CatalogExam {
   examDate: string | null;
   situation: string;
   tab: ExamTab;
+  /** Trilha geral da carreira (sem edital). */
+  track: boolean;
   registrationEnd: string | null;
   vacancies: number | null;
   salaryCents: number | null;
@@ -25,12 +27,14 @@ export interface CatalogExam {
   career: string;
 }
 
-const TABS: ExamTab[] = ["abertos", "em_breve", "previstos", "concluidos"];
+const TABS: ExamTab[] = ["abertos", "em_breve", "previstos", "concluidos", "geral"];
 const TAB_HINT: Record<ExamTab, string> = {
   abertos: "Dá para se inscrever agora.",
   em_breve: "Inscrições encerradas: para quem já se inscreveu e vai fazer a prova.",
   previstos: "Anunciados, mas sem edital publicado. Comece pelo edital anterior.",
   concluidos: "Já aconteceram: ótimos para treinar com a prova anterior.",
+  geral:
+    "Sem concurso aberto na sua região? Estude a carreira com os assuntos que mais caem nas provas. Quando abrir um edital, troque e leve o seu progresso.",
 };
 const br = (iso: string | null) => (iso ? iso.split("-").reverse().join("/") : "a definir");
 const fold = (t: string) =>
@@ -53,6 +57,7 @@ function Check({ on, small = false }: { on: boolean; small?: boolean }) {
 }
 
 function StructureNote({ exam: e }: { exam: CatalogExam }) {
+  if (e.track) return <span className="text-xs font-semibold text-good">✓ Trilha pronta: os assuntos que mais caem, do mais cobrado ao menos.</span>;
   if (e.structure === "nenhuma")
     return <span className="text-xs font-semibold text-bad">⚠️ Edital ainda não estruturado: você escreve as partes e os assuntos.</span>;
   if (e.structure === "modelo" || e.provisional)
@@ -141,7 +146,7 @@ export function StartForm({
         <legend className="eyebrow float-left mb-1 text-ink">② O seu concurso</legend>
         {loadError && <p className="note-err clear-left">Não consegui carregar a lista agora. Você pode montar o seu edital à mão.</p>}
 
-        <div role="tablist" aria-label="Situação dos concursos" className="clear-left grid grid-cols-2 gap-1 rounded-xl bg-soft p-1 sm:grid-cols-4">
+        <div role="tablist" aria-label="Situação dos concursos" className="clear-left grid grid-cols-2 gap-1 rounded-xl bg-soft p-1 sm:grid-cols-5">
           {TABS.map((t) => (
             <button
               key={t}
@@ -193,7 +198,7 @@ export function StartForm({
                       e.city && `📍 ${e.city}`,
                       e.board && `Banca ${e.board}`,
                       e.tab === "abertos" && e.registrationEnd && `inscrições até ${br(e.registrationEnd)}`,
-                      `prova: ${br(e.examDate)}`,
+                      e.track ? "sem data de prova: no seu ritmo" : `prova: ${br(e.examDate)}`,
                     ]
                       .filter(Boolean)
                       .join(" · ")}
@@ -293,7 +298,7 @@ export function StartForm({
           </label>
         )}
         <label className="clear-left flex flex-col gap-1 font-semibold">
-          Data da prova {mode === "catalogo" ? "(se mudou, ajuste aqui)" : "(se já souber)"}
+          Data da prova {mode === "catalogo" && !selected?.track ? "(se mudou, ajuste aqui)" : "(se já souber)"}
           <input
             name="examDate"
             type="date"
@@ -321,7 +326,9 @@ export function StartForm({
             <input type="radio" name="keepChoice" className="mt-1 size-5" checked={keep === "substituir"} onChange={() => setKeep("substituir")} />
             <span>
               <b>Substituir</b>
-              <span className="block text-sm text-muted">O atual vai para o arquivo, com caderno e cards salvos.</span>
+              <span className="block text-sm text-muted">
+                O atual vai para o arquivo. O que você já estudou vem junto nos assuntos em comum (status, revisões, caderno e cards).
+              </span>
             </span>
           </label>
           <label className={`flex items-start gap-2 ${canAdd ? "" : "opacity-60"}`}>
