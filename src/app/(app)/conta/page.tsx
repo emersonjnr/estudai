@@ -71,7 +71,7 @@ async function Conta({ searchParams }: { searchParams: Promise<Record<string, st
         </span>
       </PageHero>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <div className="flex flex-col gap-3">
           <nav aria-label="Seções das configurações" className="paper-card flex flex-col gap-1 p-2">
             {SECTIONS.map((s) => (
