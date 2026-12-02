@@ -94,6 +94,7 @@ async function Edital({ searchParams }: { searchParams: Promise<Record<string, s
                       ·{" "}
                     </>
                   )}
+                  {!p.is_base && p.questions_count === 0 && "Opcional · fora do simulado · "}
                   {p.questions_count ? `${p.questions_count} questões · peso ${Number(p.weight)} · ` : ""}
                   {done} de {list.length} dominados
                 </span>

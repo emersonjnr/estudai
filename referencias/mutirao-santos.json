@@ -1,0 +1,146 @@
+{
+  "$comment": "Leis de Santos (texto oficial, egov.santos.sp.gov.br): referência → assunto → estilos. Banca IBAM (Prefeitura de Santos). Rodar: npm run questions:mutirao -- --plano referencias/mutirao-santos.json",
+  "banca": "ibam",
+  "lotes": [
+    {
+      "ref": "referencias/leis/santos-estatuto-1-provimento.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-1-provimento.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-2-exercicio-vacancia.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-2-exercicio-vacancia.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-3-vantagens.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-3-vantagens.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-4-ferias-licencas.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-4-ferias-licencas.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-5-deveres-penalidades.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-5-deveres-penalidades.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-6-processo-disciplinar.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-estatuto-6-processo-disciplinar.txt",
+      "topico": "santos-estatuto-servidores-lei-4623-84",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-1-disposicoes-gerais.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-1-disposicoes-gerais.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-2-carreira-direitos.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-2-carreira-direitos.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-3-alteracoes.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lc752-3-alteracoes.txt",
+      "topico": "santos-estatuto-magisterio-lc-752-2012",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-1-organizacao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-1-organizacao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-2-administracao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-2-administracao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-3-servidor.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-3-servidor.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-4-educacao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-lom-4-educacao.txt",
+      "topico": "santos-lei-organica",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    },
+    {
+      "ref": "referencias/leis/santos-pme-lei-3914-2021.txt",
+      "topico": "santos-plano-municipal-educacao-lei-3914-2021",
+      "estilos": ["lacuna_lei", "incorreta", "direta", "proposicoes"]
+    },
+    {
+      "ref": "referencias/leis/santos-pme-lei-3914-2021.txt",
+      "topico": "santos-plano-municipal-educacao-lei-3914-2021",
+      "estilos": ["direta", "proposicoes", "incorreta", "lacuna_lei"]
+    }
+  ]
+}
