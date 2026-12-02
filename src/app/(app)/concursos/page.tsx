@@ -24,7 +24,7 @@ async function Concursos() {
   const { supabase, userId } = await requireUser();
   const [access, { data: exams }] = await Promise.all([
     getAccess(supabase, userId),
-    supabase.from("user_exams").select("id, title, exam_date, active, is_current, created_at").order("created_at", { ascending: false }),
+    supabase.from("user_exams").select("id, title, exam_date, active, is_current, created_at, exams(kind)").order("created_at", { ascending: false }),
   ]);
   const max = maxActiveExams(access.level);
   const active = (exams ?? []).filter((e) => e.active);
@@ -53,6 +53,15 @@ async function Concursos() {
                 <ExamDateForm id={e.id} date={e.exam_date} min={addDays(todayISO(), 1)} compact />
                 {e.is_current && <span className="text-sm text-muted"> · aberto agora</span>}
               </span>
+              {(e.exams as unknown as { kind: string } | null)?.kind === "trilha" && (
+                <span className="mt-1 block text-sm text-muted">
+                  Trilha geral, sem edital. Abriu um concurso?{" "}
+                  <Link href="/comecar" className="font-semibold text-ink underline">
+                    Troque por ele
+                  </Link>{" "}
+                  e o que você já estudou vai junto.
+                </span>
+              )}
             </span>
             <ExamRowActions id={e.id} current={e.is_current} archived={false} />
           </article>

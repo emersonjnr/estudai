@@ -39,7 +39,9 @@
     "acervo:mapear": "tsx scripts/acervo/mapear-assuntos.mts",
     "questions:conferir": "tsx scripts/questions/conferir.mts",
     "acervo:completude": "tsx scripts/acervo/completude.mts",
-    "questions:limpar": "tsx scripts/questions/limpar.mts"
+    "questions:limpar": "tsx scripts/questions/limpar.mts",
+    "trilhas:montar": "tsx scripts/trilhas/montar.mts",
+    "smoke:trilha": "tsx scripts/smoke-trilha.mts"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.1.1",

@@ -10,6 +10,7 @@ describe("abas do catálogo", () => {
     expect(examTab("inscricoes_encerradas", "2026-12-12", TODAY)).toBe("em_breve"));
   it("prova já passou → concluídos, mesmo se a situação não foi atualizada", () =>
     expect(examTab("inscricoes_encerradas", "2026-10-18", TODAY)).toBe("concluidos"));
+  it("trilha geral → sem edital, seja qual for a situação", () => expect(examTab("previsto", null, TODAY, "trilha")).toBe("geral"));
   it("prova realizada → concluídos", () => expect(examTab("prova_realizada", null, TODAY)).toBe("concluidos"));
 });
 
