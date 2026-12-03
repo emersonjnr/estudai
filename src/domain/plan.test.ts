@@ -151,6 +151,12 @@ describe("redação no plano", () => {
     // antes da reta final (sem simulado na semana), vai para o sábado (240 min)
     expect(new Date(`${essays[0].date}T12:00:00Z`).getUTCDay()).toBe(6);
   });
+  it("com menos de 8 h por semana, redação a cada 2 semanas", () => {
+    const p = buildPlan(base({ essayMinutes: 60, examDate: "2027-02-28", weekMinutes: [0, 60, 60, 60, 60, 60, 0] }));
+    const essays = p.days.filter((d) => d.activities.some((a) => a.kind === "redacao")).map((d) => d.date);
+    expect(essays.length).toBeGreaterThanOrEqual(4);
+    for (let i = 1; i < essays.length; i++) expect(Date.parse(essays[i]) - Date.parse(essays[i - 1])).toBeGreaterThanOrEqual(10 * 864e5);
+  });
   it("sem redação no edital, nada de redação no plano", () => {
     expect(buildPlan(base()).days.some((d) => d.activities.some((a) => a.kind === "redacao"))).toBe(false);
   });
@@ -162,7 +168,7 @@ describe("cursos base no plano", () => {
     { id: "lp", name: "Português", color: "blue", points: 10 },
     { id: "ti", name: "TI", color: "green", points: 60 },
   ];
-  it("a lição base entra logo antes do primeiro assunto que depende dela, e não antes dos outros", () => {
+  it("em gotas: cada assunto que depende do curso traz UMA lição base, logo antes dele", () => {
     const p = buildPlan(
       base({
         order: "minha",
@@ -177,8 +183,47 @@ describe("cursos base no plano", () => {
       }),
     );
     const seq = p.days.flatMap((d) => d.activities.filter((a) => a.kind === "estudo").map((a) => a.topicId));
-    expect(seq).toEqual(["lp1", "b1", "b2", "java", "py"]);
-    expect(p.days.flatMap((d) => d.activities).find((a) => a.topicId === "b1")!.reason).toMatch(/prepara para “Assunto java”/);
+    expect(seq).toEqual(["lp1", "b1", "java", "b2", "py"]);
+    const acts = p.days.flatMap((d) => d.activities);
+    expect(acts.find((a) => a.topicId === "b1")!.reason).toMatch(/prepara para “Assunto java”/);
+    expect(acts.find((a) => a.topicId === "b2")!.reason).toMatch(/prepara para “Assunto py”/);
+    expect(acts.find((a) => a.topicId === "b1")!.minutes).toBe(20);
+  });
+  it("num dia de 1h, lição base (20 min) e o assunto (40 min) cabem juntos; lição base não gera revisão", () => {
+    const p = buildPlan(
+      base({
+        parts,
+        weekMinutes: [0, 60, 60, 60, 60, 60, 0],
+        topics: [topic("b1", "base"), topic("b2", "base", { firstSession: "2026-11-27" }), topic("java", "ti", { requires: ["b1"] })],
+      }),
+    );
+    const first = p.days[0].activities.filter((a) => a.kind === "estudo");
+    expect(first.map((a) => [a.topicId, a.minutes])).toEqual([
+      ["b1", 20],
+      ["java", 40],
+    ]);
+    const revs = p.days.flatMap((d) => d.activities).filter((a) => a.kind === "revisao");
+    expect(revs.every((a) => a.topicId === "java")).toBe(true);
+    expect(revs.length).toBe(3);
+  });
+  it("se o assunto não cabe junto, a lição base entra sozinha e o assunto vem no próximo dia", () => {
+    const p = buildPlan(
+      base({
+        parts,
+        weekMinutes: [0, 60, 60, 60, 60, 60, 0],
+        topics: [
+          topic("b1", "base"),
+          topic("lp0", "lp", { firstSession: "2026-11-29", rev: { rev_24h: false, rev_7d: true, rev_30d: true } }),
+          topic("java", "ti", { requires: ["b1"] }),
+        ],
+      }),
+    );
+    expect(p.days[0].activities.map((a) => [a.kind, a.topicId, a.minutes])).toEqual([
+      ["revisao", "lp0", 20],
+      ["estudo", "b1", 20],
+    ]);
+    expect(p.days[0].activities[1].reason).toMatch(/no próximo dia de estudo/);
+    expect(p.days[1].activities.map((a) => [a.topicId, a.minutes])).toEqual([["java", 60]]);
   });
   it("lição base sem dependente pendente vai para o fim, e lição já estudada não volta", () => {
     const p = buildPlan(

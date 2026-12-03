@@ -10,6 +10,9 @@
  *   flashcards de hoje, o simulado da semana (só na reta final) e, no tempo que sobra, assuntos novos.
  * - Assuntos novos seguem a ordem do edital dentro de cada parte; entre as partes, quem vale mais pontos na prova
  *   recebe mais tempo (rodízio ponderado). Se o tempo não dá, fica de fora o FINAL de cada parte, nunca o básico.
+ * - Curso base em gotas: cada assunto do edital que depende de um curso traz UMA lição base curta (BASE_MINUTES) no
+ *   mesmo dia, logo antes dele. Lição base não gera revisões de 24h/7d/30d (os cards automáticos dela fazem isso).
+ * - Com menos de 8 h por semana, a redação vem a cada 2 semanas (senão ela come 1/5 do tempo).
  */
 import { addDays, daysBetween } from "./study";
 import { SECONDS_PER_CARD } from "./flash";
@@ -108,6 +111,12 @@ export function buildPlan(input: PlanInput): Plan {
 
 export const STUDY_MINUTES: Record<"alta" | "media" | "baixa", number> = { alta: 90, media: 60, baixa: 45 };
 const REV_MINUTES: Record<RevKey, number> = { rev_24h: 20, rev_7d: 20, rev_30d: 15 };
+/** Lição de curso base no plano: a aula guiada curta + checagem. */
+export const BASE_MINUTES = 20;
+/** Menor sessão de assunto novo: num dia com pouco tempo sobrando, o assunto encaixa numa sessão menor (nunca abaixo disto). */
+export const MIN_STUDY = 30;
+/** Abaixo disto (minutos por semana), redação a cada 2 semanas. */
+export const ESSAY_BIWEEKLY_BELOW = 480;
 const REV_DAYS: Record<RevKey, number> = { rev_24h: 1, rev_7d: 7, rev_30d: 30 };
 const REV_LABEL: Record<RevKey, string> = { rev_24h: "24 horas", rev_7d: "7 dias", rev_30d: "30 dias" };
 export const RETA_DAYS = 21;
@@ -151,7 +160,8 @@ function planFor(input: PlanInput): Plan {
       if (due <= last) revQueue.push({ due: due < today ? today : due, topic: t, key });
     }
   };
-  for (const t of topics) if (t.firstSession) queueRevisions(t, t.firstSession);
+  const isBase = (id: string) => !!partById.get(id)?.base;
+  for (const t of topics) if (t.firstSession && !isBase(t.partId)) queueRevisions(t, t.firstSession);
 
   // Fila de assuntos novos por parte (ordem do edital).
   const queues = new Map<string, PlanTopic[]>();
@@ -161,7 +171,6 @@ function planFor(input: PlanInput): Plan {
   // Lição base → parte onde ela está.
   const baseHome = new Map(topics.filter((t) => partById.get(t.partId)?.base).map((t) => [t.id, t.partId]));
   const given = new Map<string, number>();
-  const isBase = (id: string) => !!partById.get(id)?.base;
   const nextPart = (): string | null => {
     const p = nextEditalPart();
     // Sem assunto do edital pendente: as lições base que sobraram (nenhum assunto pendente pedia) vêm no fim.
@@ -199,14 +208,18 @@ function planFor(input: PlanInput): Plan {
 
   // Redação: uma por semana (edital com redação), no dia com mais tempo que não seja o do simulado.
   const essayDays = new Set<string>();
+  const essayEvery14 = weekMinutes.reduce((a, b) => a + Math.max(0, b), 0) < ESSAY_BIWEEKLY_BELOW;
   if (input.essayMinutes) {
-    for (let start = today; start <= last; start = addDays(start, 7)) {
+    const step = essayEvery14 ? 14 : 7;
+    for (let start = today; start <= last; start = addDays(start, step)) {
       const week = [...Array(7)].map((_, i) => addDays(start, i)).filter((d) => d <= last && weekMinutes[weekday(d)] > 0);
       const best = week.filter((d) => !mockDays.has(d)).sort((a, b) => weekMinutes[weekday(b)] - weekMinutes[weekday(a)] || a.localeCompare(b))[0];
       if (best) essayDays.add(best);
     }
   }
 
+  // Assuntos do edital que já trouxeram a sua lição base (uma por assunto).
+  const paired = new Set<string>();
   const days: PlanDay[] = [];
   let included = 0;
   for (let date = today; date <= last; date = addDays(date, 1)) {
@@ -277,7 +290,9 @@ function planFor(input: PlanInput): Plan {
         minutes: input.essayMinutes,
         partId: null,
         topicId: null,
-        reason: "Uma redação por semana, corrigida pelos critérios do edital: é o que leva a nota até o mínimo.",
+        reason: essayEvery14
+          ? "Uma redação a cada 2 semanas (com o seu tempo semanal, toda semana tiraria espaço demais dos assuntos), corrigida pelos critérios do edital."
+          : "Uma redação por semana, corrigida pelos critérios do edital: é o que leva a nota até o mínimo.",
       });
     }
 
@@ -288,7 +303,7 @@ function planFor(input: PlanInput): Plan {
       let t = queues.get(pid)![0];
       // Pré-requisito: a 1ª lição base ainda pendente que este assunto pede entra antes dele.
       const dependent = t;
-      for (const rid of t.requires ?? []) {
+      for (const rid of paired.has(t.id) ? [] : (t.requires ?? [])) {
         const bp = baseHome.get(rid);
         const bq = bp ? queues.get(bp) : undefined;
         const k = bq?.findIndex((x) => x.id === rid) ?? -1;
@@ -298,9 +313,15 @@ function planFor(input: PlanInput): Plan {
           break;
         }
       }
-      // Nunca passa do tempo do dia: num dia de 1h, o assunto de 90 min vira uma sessão de 1h.
-      const m = Math.min(studyMinutes(t.priority), capacity);
+      const companion = t !== dependent;
+      const room = capacity - day.minutes;
+      // Se o assunto que ela prepara não cabe junto, a lição base entra sozinha (o assunto vem no próximo dia).
+      const alone = companion && day.activities.length > 0 && room < BASE_MINUTES + MIN_STUDY;
+      // Nunca passa do tempo do dia: num dia de 1h, o assunto de 90 min vira uma sessão de 1h (ou o que sobrar, se ≥ MIN_STUDY).
+      let m = Math.min(isBase(pid) ? BASE_MINUTES : studyMinutes(t.priority), capacity);
+      if (!isBase(pid) && m > room && room >= MIN_STUDY) m = room;
       if (!fits(m)) break;
+      if (companion) paired.add(dependent.id);
       const q = queues.get(pid)!;
       q.splice(q.indexOf(t), 1);
       given.set(pid, (given.get(pid) ?? 0) + m);
@@ -314,10 +335,11 @@ function planFor(input: PlanInput): Plan {
         partId: pid,
         topicId: t.id,
         reason: isBase(pid)
-          ? `Curso base: ${dependent !== t ? `prepara para “${dependent.title}”, que vem a seguir` : "fundamento que ajuda nos assuntos do edital"}. Já domina? Marque o curso como concluído em Cursos base.`
+          ? `Curso base (aula curta): ${dependent !== t ? `prepara para “${dependent.title}”, que vem ${alone ? "no próximo dia de estudo" : "logo depois"}` : "fundamento que ajuda nos assuntos do edital"}. Já domina? Marque o curso como concluído em Cursos base.`
           : `Próximo assunto de ${partName(pid)} na ordem do edital${input.order === "minha" ? " (você escolheu estudar as partes na sua ordem)" : pts && pts > 1 ? ` (a parte vale ${pts} pontos, por isso aparece mais)` : ""}${t.priority === "alta" ? ". Prioridade alta" : ""}. Começa com o primeiro contato (10–15 min de teoria rápida) e segue no Método Reverso: questões, análise dos erros e micro-resumo.`,
       });
-      queueRevisions(t, date);
+      if (!isBase(pid)) queueRevisions(t, date);
+      if (alone) break;
     }
   }
 
