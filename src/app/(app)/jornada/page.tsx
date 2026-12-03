@@ -326,7 +326,15 @@ async function Jornada({ searchParams }: { searchParams: Promise<Record<string, 
                 <li>Cada dia usa o tempo que você escolheu para aquele dia da semana.</li>
                 <li>Primeiro entram as revisões vencidas, depois os flashcards do dia e, na reta final, um simulado por semana.</li>
                 <li>No tempo que sobra entram assuntos novos, na ordem do edital. As partes que valem mais pontos aparecem com mais frequência.</li>
-                <li>Prioridade alta: 1h30 de estudo; média: 1h; baixa: 45 min.</li>
+                <li>
+                  Prioridade alta: 1h30 de estudo; média: 1h; baixa: 45 min. Num dia com menos tempo sobrando, o assunto encaixa numa sessão menor
+                  (mínimo de 30 min).
+                </li>
+                <li>
+                  Cursos base vêm em gotas: uma aula curta (20 min) no mesmo dia do assunto que ela prepara, logo antes dele. Elas não geram revisões
+                  extras: os cards automáticos cuidam disso.
+                </li>
+                <li>Redação: uma por semana; com menos de 8 h de estudo por semana, a cada 2 semanas.</li>
                 <li>Se você não fizer algo, o plano é refeito sozinho: vai para o próximo dia com tempo.</li>
               </ul>
             </details>
