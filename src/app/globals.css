@@ -374,3 +374,58 @@ html[data-movimento="reduzido"] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Tela de entrada (/entrar): hero com as cores da marca (azul-marinho, azul-caneta e amarelo marca-texto). */
+.landing-hero {
+  background:
+    radial-gradient(60% 80% at 85% 15%, rgb(244 196 48 / 0.35), transparent 60%),
+    radial-gradient(70% 90% at 10% 100%, rgb(63 194 138 / 0.25), transparent 60%),
+    linear-gradient(135deg, #0b1626 0%, #14305a 40%, #1f4fd1 100%);
+}
+.landing-glow {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(134 169 255 / 0.45), transparent 65%);
+  filter: blur(20px);
+  animation: landing-pulse 9s ease-in-out infinite;
+}
+.landing-marker {
+  background: linear-gradient(transparent 12%, #f4c430 12%, #f4c430 94%, transparent 94%);
+  color: #0b1626;
+  padding: 0 0.12em;
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.landing-marker-soft {
+  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--marker) 70%, transparent) 60%);
+  padding: 0 0.08em;
+}
+.landing-float {
+  --r: 0deg;
+  transform: rotate(var(--r));
+  animation: landing-float 6s ease-in-out infinite;
+}
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--r));
+  }
+}
+@keyframes landing-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
